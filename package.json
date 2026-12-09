@@ -1,0 +1,17 @@
+{
+  "name": "petrolhead",
+  "private": true,
+  "scripts": {
+    "build": "esbuild app.jsx --bundle --minify --outfile=app.js",
+    "dev": "esbuild app.jsx --bundle --outfile=app.js --servedir=. --watch"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
+
+
