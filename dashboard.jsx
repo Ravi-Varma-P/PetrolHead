@@ -46,6 +46,7 @@ const icons = {
   Fuel: "M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15M3 20h13M7 7h5v4H7ZM15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h0V8l-2-2",
   Service: "M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.5 1.5 0 0 0 2.1 2.1l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1Z",
   Gauge: "M12 14l4-4M4.5 16.5a9 9 0 1 1 15 0",
+  Plus: "M12 5v14M5 12h14",
 };
 
 function Icon({ name, size = 22 }) {
@@ -158,7 +159,8 @@ export default function Dashboard({ route, openAccount }) {
       </header>
 
       <main className="app-content">
-        {active === "Garage" && (
+        <div className="view-stage" key={active}>
+          {active === "Garage" && (
           <section className="garage-page">
             <div className="page-head">
               <h1>My garage</h1>
@@ -168,7 +170,7 @@ export default function Dashboard({ route, openAccount }) {
                 aria-label="Add expense"
                 onClick={() => formDialog.current.showModal()}
               >
-                +
+                <Icon name="Plus" size={20} />
               </button>
             </div>
             <div className="fleet">
@@ -417,7 +419,8 @@ export default function Dashboard({ route, openAccount }) {
               ))}
             </div>
           </section>
-        )}
+          )}
+        </div>
       </main>
 
       <nav className="dock" aria-label="Dashboard navigation">
@@ -433,7 +436,9 @@ export default function Dashboard({ route, openAccount }) {
             aria-current={name === active ? "page" : undefined}
           >
             <Icon name={name} />
-            {name === active && name}
+            <span className="dock-label">
+              <span>{name}</span>
+            </span>
           </a>
         ))}
         <button type="button" onClick={openAccount} aria-label="Profile">

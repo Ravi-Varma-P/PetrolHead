@@ -127,38 +127,148 @@ function Home() {
   );
 }
 
+const GARAGE_ROUTES = ["#garage", "#overview", "#compare"];
+const isGarageRoute = (hash) => GARAGE_ROUTES.includes(hash);
+const prefersReducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function HomePage() {
+  return (
+    <>
+      <header className="site-header">
+        <a className="brand" href="#home">
+          PetrolHead<span>.</span>
+        </a>
+      </header>
+      <Home />
+    </>
+  );
+}
+
 function App() {
   const [route, setRoute] = useState(window.location.hash);
-  const inGarage = ["#garage", "#overview", "#compare"].includes(route);
+  const [transition, setTransition] = useState(null);
+  const inGarage = isGarageRoute(route);
+  const prevInGarage = useRef(inGarage);
+  const prevTransitionDir = useRef(null);
   const account = useRef(null);
 
   useEffect(() => {
     const navigate = () => {
-      setRoute(window.location.hash);
+      const nextRoute = window.location.hash;
+      const nextInGarage = isGarageRoute(nextRoute);
+      const wasInGarage = prevInGarage.current;
+      prevInGarage.current = nextInGarage;
+
+      if (nextInGarage !== wasInGarage && !prefersReducedMotion()) {
+        setTransition({
+          dir: nextInGarage ? "to-garage" : "to-home",
+          phase: "start",
+          scrollY: nextInGarage ? window.scrollY : 0,
+        });
+      } else {
+        setTransition(null);
+      }
+
+      setRoute(nextRoute);
     };
+
     window.addEventListener("hashchange", navigate);
     return () => window.removeEventListener("hashchange", navigate);
   }, []);
 
+  useEffect(() => {
+    if (!transition || transition.phase !== "start") return;
+
+    let frameTwo = 0;
+    const frameOne = requestAnimationFrame(() => {
+      frameTwo = requestAnimationFrame(() => {
+        setTransition((current) =>
+          current && current.phase === "start"
+            ? { ...current, phase: "active" }
+            : current
+        );
+      });
+    });
+
+    return () => {
+      cancelAnimationFrame(frameOne);
+      cancelAnimationFrame(frameTwo);
+    };
+  }, [transition]);
+
+  useEffect(() => {
+    if (!transition || transition.phase !== "active") return;
+    const fallback = setTimeout(() => setTransition(null), 650);
+    return () => clearTimeout(fallback);
+  }, [transition]);
+
   useLayoutEffect(() => {
     account.current.close();
+    const currentDir = transition?.dir ?? null;
+    const finishedToHome = prevTransitionDir.current === "to-home" && currentDir === null;
+    const isToGarageUpdate = currentDir === "to-garage" || (prevTransitionDir.current === "to-garage" && currentDir === null);
+    prevTransitionDir.current = currentDir;
+
+    if (currentDir === "to-home") return;
+    if (isToGarageUpdate && transition?.phase !== "start") return;
+    if (!finishedToHome && isToGarageUpdate && transition?.phase === "start") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+
     if (route === "#features") document.getElementById("features")?.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "instant" });
-  }, [route]);
+  }, [route, transition]);
+
+  const showDashboard = inGarage || transition?.dir === "to-home";
+  const showHome = !inGarage || transition?.dir === "to-garage";
+  const isAnimatingHome = Boolean(transition);
+
+  let homeLayerClass = "home-layer";
+  if (transition?.dir === "to-garage") {
+    homeLayerClass += " is-overlay";
+    if (transition.phase === "active") homeLayerClass += " is-sliding-out";
+  } else if (transition?.dir === "to-home") {
+    homeLayerClass += " is-overlay is-offscreen-left";
+    if (transition.phase === "active") homeLayerClass += " is-active";
+  }
+
+  let dashboardLayerClass = "dashboard-layer";
+  if (transition?.dir === "to-garage") {
+    dashboardLayerClass += " is-revealing";
+    if (transition.phase === "active") dashboardLayerClass += " is-active";
+  }
+
+  function finishTransition(event) {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+    setTransition(null);
+  }
 
   return (
     <>
-      {!inGarage && (
-        <header className="site-header">
-          <a className="brand" href="#home">
-            PetrolHead<span>.</span>
-          </a>
-        </header>
+      {showDashboard && (
+        <div className={dashboardLayerClass}>
+          <Dashboard route={route} openAccount={() => account.current.showModal()} />
+        </div>
       )}
-      {inGarage ? (
-        <Dashboard route={route} openAccount={() => account.current.showModal()} />
-      ) : (
-        <Home />
+      {showHome && (
+        <div
+          className={homeLayerClass}
+          inert={transition?.dir === "to-garage"}
+          onTransitionEnd={isAnimatingHome ? finishTransition : undefined}
+        >
+          <div
+            className="home-layer-inner"
+            style={
+              transition?.dir === "to-garage" && transition.scrollY
+                ? { transform: `translateY(-${transition.scrollY}px)` }
+                : undefined
+            }
+          >
+            <HomePage />
+          </div>
+        </div>
       )}
       <dialog id="account" ref={account} aria-labelledby="account-title">
         <form method="dialog">
