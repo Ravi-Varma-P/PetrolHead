@@ -57,7 +57,7 @@ function Home() {
               src={ride.image}
               alt={ride.alt}
             />
-            <a className="garage-link" href="#garage" aria-label="Explore demo garage">
+            <a className="garage-link" href="#overview" aria-label="Explore demo garage">
               <svg viewBox="0 0 100 100" aria-hidden="true">
                 <defs>
                   <path id="badge-top" d="M 18 50 A 32 32 0 0 1 82 50" />
@@ -87,7 +87,7 @@ function Home() {
         <div className="features-inner">
           <div className="features-head">
             <h2>Your garage in numbers</h2>
-            <a className="features-cta" href="#garage">
+            <a className="features-cta" href="#overview">
               Open live demo &#8599;
             </a>
           </div>
@@ -151,7 +151,7 @@ function App() {
     <>
       {!inGarage && (
         <header className="site-header">
-          <a className="header-icon-btn" href="#garage" aria-label="Open demo garage">
+          <a className="header-icon-btn" href="#overview" aria-label="Open demo garage">
             <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M6 7h12l1 13H5L6 7Z" />
               <path d="M9 7a3 3 0 0 1 6 0" />
@@ -189,7 +189,7 @@ function App() {
             <div className="mobile-drawer" role="navigation" aria-label="Quick links">
               <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
               <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
-              <a href="#garage" onClick={() => setMenuOpen(false)}>Explore demo &#8599;</a>
+              <a href="#overview" onClick={() => setMenuOpen(false)}>Explore demo &#8599;</a>
               <button
                 type="button"
                 onClick={() => {
@@ -215,7 +215,7 @@ function App() {
         <small>Coming soon</small>
         <h2 id="account-title">Your personal garage</h2>
         <p>Accounts are coming in a future release. Explore a sample garage today.</p>
-        <a className="action" onClick={() => account.current.close()} href="#garage">
+        <a className="action" onClick={() => account.current.close()} href="#overview">
           Open demo garage &#8594;
         </a>
       </dialog>
