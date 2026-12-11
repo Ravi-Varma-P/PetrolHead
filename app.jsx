@@ -9,7 +9,8 @@ const HERO_RIDE = {
   brand: "Shelby",
   model: "Cobra 427",
   year: "1965",
-  image: "hero-roadster.png",
+  image: "hero-roadster.webp",
+  compactImage: "hero-roadster-1600.webp",
   alt: "Blue Shelby Cobra 427 roadster with white racing stripes",
 };
 
@@ -38,6 +39,12 @@ function Home() {
             <img
               className="hero-car is-flipped"
               src={ride.image}
+              srcSet={`${ride.compactImage} 1600w, ${ride.image} 2720w`}
+              sizes="(max-width: 900px) 124vw, min(94vw, 1298px)"
+              width={2720}
+              height={1530}
+              fetchPriority="high"
+              decoding="async"
               alt={ride.alt}
             />
             <a className="garage-link" href="#overview" aria-label="Explore demo garage">
@@ -122,8 +129,8 @@ function Home() {
           <p className="caption">December sample figures · Triumph Bonneville</p>
           <div className="advisor">
             <div>
-              <small>Coming soon</small>
               <h2>AI Advisor</h2>
+              <a href="#advisor-cost">Explore advisor &#8594;</a>
             </div>
             <p>We’re building a way to estimate future running costs and compare keeping your vehicle with switching to a newer model or an EV.</p>
           </div>
@@ -133,10 +140,8 @@ function Home() {
   );
 }
 
-const GARAGE_ROUTES = ["#garage", "#overview", "#compare", "#profile", "#profile-edit"];
+const GARAGE_ROUTES = ["#garage", "#overview", "#compare", "#profile", "#profile-edit", "#advisor-cost", "#advisor-replace"];
 const isGarageRoute = (hash) => GARAGE_ROUTES.includes(hash);
-const prefersReducedMotion = () =>
-  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function HomePage() {
   return (
@@ -152,46 +157,76 @@ function HomePage() {
 }
 
 function App() {
-  const [route, setRoute] = useState(window.location.hash);
-  const [transition, setTransition] = useState(null);
+  const [{ route, transition }, setNavigation] = useState(() => ({
+    route: window.location.hash,
+    transition: null,
+  }));
   const inGarage = isGarageRoute(route);
-  const prevInGarage = useRef(inGarage);
-  const prevTransitionDir = useRef(null);
+  const isSliding = transition !== null;
+  const homeLayer = useRef(null);
+  const dashboardLayer = useRef(null);
+  const positionedRoute = useRef(null);
+  const landingScrollAfterSlide = useRef(0);
   const account = useRef(null);
 
   useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const navigate = () => {
       const nextRoute = window.location.hash;
-      const nextInGarage = isGarageRoute(nextRoute);
-      const wasInGarage = prevInGarage.current;
-      prevInGarage.current = nextInGarage;
+      const documentScroll = window.scrollY;
+      const overlayScroll = homeLayer.current?.scrollTop ?? 0;
+      const animate = !motion.matches;
 
-      if (nextInGarage !== wasInGarage && !prefersReducedMotion()) {
-        setTransition({
-          dir: nextInGarage ? "to-garage" : "to-home",
-          phase: "start",
-          scrollY: nextInGarage ? window.scrollY : 0,
-        });
-      } else {
-        setTransition(null);
-      }
+      setNavigation((current) => {
+        if (current.route === nextRoute) return current;
+        const wasInGarage = isGarageRoute(current.route);
+        const nextInGarage = isGarageRoute(nextRoute);
+        if (!animate) return { route: nextRoute, transition: null };
+        if (wasInGarage === nextInGarage) return { ...current, route: nextRoute };
+        if (current.transition && !current.transition.started) {
+          return { route: nextRoute, transition: null };
+        }
 
-      setRoute(nextRoute);
+        const landingScroll = current.transition
+          ? overlayScroll
+          : wasInGarage ? 0 : documentScroll;
+
+        return {
+          route: nextRoute,
+          transition: {
+            // An in-flight reversal retargets the same overlay from its painted position.
+            fromGarage: current.transition?.fromGarage ?? wasInGarage,
+            started: current.transition?.started ?? false,
+            dashboardRoute: wasInGarage ? current.route : nextRoute,
+            landingRoute: current.transition?.landingRoute ?? (wasInGarage ? nextRoute : current.route),
+            landingScroll,
+          },
+        };
+      });
     };
 
+    const stopMotion = (event) => {
+      if (event.matches) {
+        setNavigation((current) => current.transition ? { ...current, transition: null } : current);
+      }
+    };
     window.addEventListener("hashchange", navigate);
-    return () => window.removeEventListener("hashchange", navigate);
+    motion.addEventListener("change", stopMotion);
+    return () => {
+      window.removeEventListener("hashchange", navigate);
+      motion.removeEventListener("change", stopMotion);
+    };
   }, []);
 
   useEffect(() => {
-    if (!transition || transition.phase !== "start") return;
+    if (!transition || transition.started) return;
 
     let frameTwo = 0;
     const frameOne = requestAnimationFrame(() => {
       frameTwo = requestAnimationFrame(() => {
-        setTransition((current) =>
-          current && current.phase === "start"
-            ? { ...current, phase: "active" }
+        setNavigation((current) =>
+          current.transition === transition
+            ? { ...current, transition: { ...transition, started: true } }
             : current
         );
       });
@@ -204,76 +239,77 @@ function App() {
   }, [transition]);
 
   useEffect(() => {
-    if (!transition || transition.phase !== "active") return;
-    const fallback = setTimeout(() => setTransition(null), 650);
+    if (!transition?.started) return;
+    const fallback = setTimeout(() => {
+      setNavigation((current) =>
+        current.transition === transition ? { ...current, transition: null } : current
+      );
+    }, 650);
     return () => clearTimeout(fallback);
   }, [transition]);
 
+  const landingScroll = transition?.landingScroll ?? 0;
+  const reversingToOriginalLanding = transition?.fromGarage === false && route === transition.landingRoute;
   useLayoutEffect(() => {
-    account.current.close();
-    const currentDir = transition?.dir ?? null;
-    const finishedToHome = prevTransitionDir.current === "to-home" && currentDir === null;
-    const isToGarageUpdate = currentDir === "to-garage" || (prevTransitionDir.current === "to-garage" && currentDir === null);
-    prevTransitionDir.current = currentDir;
+    const routeChanged = positionedRoute.current !== route;
+    positionedRoute.current = route;
+    if (routeChanged) {
+      account.current.close();
+      dashboardLayer.current?.querySelectorAll("dialog[open]").forEach((dialog) => dialog.close());
+    }
 
-    if (currentDir === "to-home") return;
-    if (isToGarageUpdate && transition?.phase !== "start") return;
-    if (!finishedToHome && isToGarageUpdate && transition?.phase === "start") {
-      window.scrollTo({ top: 0, behavior: "instant" });
+    if (inGarage) {
+      if (isSliding) homeLayer.current.scrollTop = landingScroll;
+      if (routeChanged) window.scrollTo({ top: 0, behavior: "instant" });
       return;
     }
 
-    if (route === "#features") document.getElementById("features")?.scrollIntoView();
-    else window.scrollTo({ top: 0, behavior: "instant" });
-  }, [route, transition]);
+    const home = homeLayer.current;
+    const features = route === "#features" ? home.querySelector("#features") : null;
+    if (isSliding) {
+      // Position a deep link inside the overlay before it becomes visible.
+      home.scrollTop = features && !reversingToOriginalLanding
+        ? features.getBoundingClientRect().top - home.getBoundingClientRect().top + home.scrollTop
+        : landingScroll;
+      landingScrollAfterSlide.current = home.scrollTop;
+      return;
+    }
 
-  const showDashboard = inGarage || transition?.dir === "to-home";
-  const showHome = !inGarage || transition?.dir === "to-garage";
-  const isAnimatingHome = Boolean(transition);
+    if (routeChanged && features) features.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: routeChanged ? 0 : landingScrollAfterSlide.current, behavior: "instant" });
+    landingScrollAfterSlide.current = 0;
+  }, [route, inGarage, isSliding, landingScroll, reversingToOriginalLanding]);
 
-  let homeLayerClass = "home-layer";
-  if (transition?.dir === "to-garage") {
-    homeLayerClass += " is-overlay";
-    if (transition.phase === "active") homeLayerClass += " is-sliding-out";
-  } else if (transition?.dir === "to-home") {
-    homeLayerClass += " is-overlay is-offscreen-left";
-    if (transition.phase === "active") homeLayerClass += " is-active";
-  }
-
-  let dashboardLayerClass = "dashboard-layer";
-  if (transition?.dir === "to-garage") {
-    dashboardLayerClass += " is-revealing";
-    if (transition.phase === "active") dashboardLayerClass += " is-active";
-  }
+  const homeIsOffscreen = transition && (transition.started ? inGarage : transition.fromGarage);
+  const homeLayerClass = "home-layer" + (isSliding ? " is-overlay" : "") +
+    (homeIsOffscreen ? " is-offscreen-left" : "");
 
   function finishTransition(event) {
-    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
-    setTransition(null);
+    if (!transition?.started || event.target !== event.currentTarget || event.propertyName !== "transform") return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const reachedDestination = inGarage ? bounds.right <= 1 : Math.abs(bounds.left) <= 1;
+    if (reachedDestination) {
+      setNavigation((current) =>
+        current.transition === transition ? { ...current, transition: null } : current
+      );
+    }
   }
 
   return (
     <>
-      {showDashboard && (
-        <div className={dashboardLayerClass}>
-          <Dashboard route={route} openAccount={() => account.current.showModal()} />
+      {(inGarage || isSliding) && (
+        <div className="dashboard-layer" ref={dashboardLayer} inert={!inGarage}>
+          <Dashboard route={inGarage ? route : transition.dashboardRoute} />
         </div>
       )}
-      {showHome && (
+      {(!inGarage || isSliding) && (
         <div
           className={homeLayerClass}
-          inert={transition?.dir === "to-garage"}
-          onTransitionEnd={isAnimatingHome ? finishTransition : undefined}
+          ref={homeLayer}
+          inert={isSliding}
+          onTransitionEnd={finishTransition}
         >
-          <div
-            className="home-layer-inner"
-            style={
-              transition?.dir === "to-garage" && transition.scrollY
-                ? { transform: `translateY(-${transition.scrollY}px)` }
-                : undefined
-            }
-          >
-            <HomePage />
-          </div>
+          <HomePage />
         </div>
       )}
       <dialog id="account" ref={account} aria-labelledby="account-title">
