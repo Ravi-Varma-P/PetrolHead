@@ -2,16 +2,17 @@
   "name": "petrolhead",
   "private": true,
   "scripts": {
-    "build": "esbuild app.jsx --bundle --minify --outfile=app.js",
-    "dev": "esbuild app.jsx --bundle --outfile=app.js --servedir=. --watch"
+    "build": "node build.mjs",
+    "dev": "node build.mjs --dev"
   },
   "dependencies": {
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
-    "esbuild": "0.25.12"
+    "@tailwindcss/postcss": "4.3.3",
+    "esbuild": "0.25.12",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.3"
   }
 }
-
-

@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 import Dashboard from "./dashboard";
+import "./app.tailwind.css";
 
 const HERO_RIDE = {
   id: "roadster",
@@ -17,9 +18,9 @@ function Home() {
 
   return (
     <main id="home">
-      <section className="hero">
+      <section className="hero tw:relative tw:overflow-x-clip tw:bg-(--paper) tw:pt-[clamp(32px,4.4vw,58px)]">
         <div className="hero-hairline" aria-hidden="true" />
-        <div className="hero-copy">
+        <div className="tw:relative tw:z-2 tw:px-5 tw:text-center">
           <h1>
             Know what your ride
             <br />
@@ -30,7 +31,8 @@ function Home() {
           </p>
         </div>
 
-        <div className="hero-stage">
+        <div className="tw:relative tw:z-2 tw:mx-auto tw:mt-[clamp(46px,6vw,84px)] tw:-mb-16 tw:w-[min(68%,940px)]
+          tw:landing-compact:-mb-11 tw:landing-compact:w-[94%]">
           <div className="stage">
             <div className="backdrop" aria-hidden="true" />
             <img
@@ -81,12 +83,16 @@ function Home() {
           </div>
         </div>
 
-        <div className="hero-horizon" aria-hidden="true" />
+        <div
+          className="tw:relative tw:z-1 tw:h-[108px] tw:bg-(--ink) tw:landing-compact:h-[76px]"
+          aria-hidden="true"
+        />
       </section>
 
       <section className="features" id="features">
-        <div className="features-inner">
-          <div className="features-head">
+        <div className="tw:mx-auto tw:max-w-[1140px]">
+          <div className="tw:flex tw:items-baseline tw:justify-between tw:gap-4
+            tw:landing-mobile:flex-col tw:landing-mobile:items-start">
             <h2>Your garage in numbers</h2>
             <a className="features-cta" href="#overview">
               Open live demo &#8599;

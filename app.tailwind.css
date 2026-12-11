@@ -1,0 +1,8 @@
+/* Shared Tailwind entry point. Keep the site's existing base styles. */
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" prefix(tw) source(none);
+@import "./landing.tailwind.css";
+@import "./dashboard.tailwind.css";
+
+@source "./app.jsx";
+@source "./dashboard.jsx";

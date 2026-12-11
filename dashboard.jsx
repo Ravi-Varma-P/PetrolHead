@@ -5,7 +5,7 @@ const vehicles = [
     brand: "Triumph",
     model: "Bonneville",
     name: "Triumph Bonneville",
-    image: "bonneville.png",
+    image: "bonneville.webp",
     mileage: 35,
     litres: 18,
     score: 84,
@@ -19,7 +19,7 @@ const vehicles = [
     brand: "Ford",
     model: "Mustang",
     name: "Ford Mustang",
-    image: "mustang.png",
+    image: "mustang.webp",
     mileage: 18,
     litres: 30,
     score: 76,
@@ -117,7 +117,7 @@ export default function Dashboard({ route, openAccount }) {
       {/* Desktop Top Navigation */}
       <header className="desktop-bar">
         <a className="desk-brand" href="#home" aria-label="PetrolHead landing page">
-          <span className="desk-logo-mark">
+          <span className="tw:inline-flex tw:text-[#e0563c]">
             <Icon name="Gauge" size={20} />
           </span>
           <strong>PetrolHead</strong>
@@ -161,47 +161,71 @@ export default function Dashboard({ route, openAccount }) {
       <main className="app-content">
         <div className="view-stage" key={active}>
           {active === "Garage" && (
-          <section className="garage-page">
-            <div className="page-head">
-              <h1>My garage</h1>
-              <button
-                type="button"
-                className="plus-btn"
-                aria-label="Add expense"
-                onClick={() => formDialog.current.showModal()}
-              >
-                <Icon name="Plus" size={20} />
-              </button>
-            </div>
-            <div className="fleet">
-              {vehicles.map((v, i) => (
-                <a
-                  href="#overview"
-                  key={v.name}
-                  className={i === selected ? "is-selected" : undefined}
-                  onClick={() => select(i)}
+            <section className="garage-page">
+              <div className="tw:mb-6 tw:flex tw:items-center tw:justify-between tw:gap-4">
+                <h1 className="tw:text-[clamp(30px,3vw,40px)] tw:font-extrabold tw:tracking-[-0.035em] tw:leading-[1.08]">
+                  My garage
+                </h1>
+                <button
+                  type="button"
+                  className="tw:inline-grid tw:size-11 tw:shrink-0 tw:place-items-center tw:rounded-full
+                    tw:[border:0] tw:bg-[#ff7155] tw:p-0 tw:text-white tw:[box-shadow:0_8px_20px_rgba(255,113,85,0.35)]
+                    tw:[transition:transform_0.16s_ease,opacity_0.16s_ease]
+                    tw:[&:hover:not(:active)]:[transform:translateY(-1px)] tw:[&:hover]:opacity-[0.94]
+                    tw:active:[transform:scale(0.94)]"
+                  aria-label="Add expense"
+                  onClick={() => formDialog.current.showModal()}
                 >
-                  <img src={v.image} alt={v.name} />
-                  <div className="fleet-meta">
-                    <strong>{v.name}</strong>
-                    <div className="fleet-specs">
-                      <span className="fuel-pill">
-                        <Icon name="Fuel" size={14} /> Petrol
-                      </span>
-                      <span className="mileage-val">{v.mileage} km/L</span>
+                  <Icon name="Plus" size={20} />
+                </button>
+              </div>
+              <div className="tw:grid tw:grid-cols-[1fr_1fr] tw:gap-[18px]
+                tw:dashboard-mobile:grid-cols-[1fr] tw:dashboard-mobile:gap-3.5">
+                {vehicles.map((v, i) => (
+                  <a
+                    href="#overview"
+                    key={v.name}
+                    className="tw:overflow-hidden tw:rounded-[22px] tw:border tw:border-[#e6e8ee] tw:bg-white
+                      tw:px-6 tw:py-5 tw:text-(--ink) tw:[box-shadow:0_6px_20px_rgba(23,31,49,0.04)]
+                      tw:[transition:transform_0.2s_ease,box-shadow_0.2s_ease,border-color_0.2s_ease]
+                      tw:[&:hover]:[transform:translateY(-2px)] tw:[&:hover]:[box-shadow:0_12px_28px_rgba(23,31,49,0.08)]
+                      tw:dashboard-mobile:border-[rgba(255,255,255,0.08)]
+                      tw:dashboard-mobile:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]
+                      tw:dashboard-mobile:[&:hover]:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]"
+                    onClick={() => select(i)}
+                  >
+                    <img
+                      className="tw:h-[clamp(180px,22vw,270px)] tw:w-full tw:object-contain tw:[transform:scale(1.08)]
+                        tw:dashboard-mobile:h-[clamp(160px,46vw,240px)]"
+                      src={v.image}
+                      alt={v.name}
+                    />
+                    <div className="tw:mt-2 tw:flex tw:items-center tw:justify-between tw:gap-3">
+                      <strong className="tw:text-[clamp(19px,1.8vw,24px)] tw:font-extrabold tw:tracking-[-0.025em]">
+                        {v.name}
+                      </strong>
+                      <div className="tw:flex tw:items-center tw:gap-3">
+                        <span className="tw:inline-flex tw:items-center tw:gap-1.5 tw:rounded-lg
+                          tw:border tw:border-[#e2e5eb] tw:px-[11px] tw:py-[5px] tw:text-[14px]
+                          tw:font-semibold tw:text-[#363d4a]">
+                          <Icon name="Fuel" size={14} /> Petrol
+                        </span>
+                        <span className="tw:text-[16px] tw:font-bold">
+                          {v.mileage} km/L
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
 
         {active === "Home" && (
           <section className="overview-page">
             <div className="overview-head">
               <h1>Garage overview</h1>
-              <div className="overview-pills">
+              <div className="tw:flex tw:items-center tw:gap-3">
                 <select
                   id="overview-vehicle-select"
                   name="vehicle"
@@ -220,8 +244,9 @@ export default function Dashboard({ route, openAccount }) {
               </div>
             </div>
 
-            <div className="bento-grid">
-              <div className="bento-main">
+            <div className="tw:grid tw:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] tw:items-stretch
+              tw:gap-5 tw:dashboard-compact:grid-cols-[1fr]">
+              <div className="tw:grid tw:gap-4">
                 <section className="detail">
                   <div className="detail-select-wrap">
                     <select
@@ -250,7 +275,7 @@ export default function Dashboard({ route, openAccount }) {
                     alt={vehicle.name}
                   />
 
-                  <div className="expense-body">
+                  <div className="tw:relative tw:z-2">
                     <span className="expense-kicker">Monthly expenses</span>
                     <strong className="expense-total">
                       {rupees.format(totalsHere.Petrol + totalsHere.Service)}
