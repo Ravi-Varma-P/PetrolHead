@@ -21499,8 +21499,99 @@
     Fuel: "M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15M3 20h13M7 7h5v4H7ZM15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h0V8l-2-2",
     Service: "M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.5 1.5 0 0 0 2.1 2.1l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1Z",
     Gauge: "M12 14l4-4M4.5 16.5a9 9 0 1 1 15 0",
-    Plus: "M12 5v14M5 12h14"
+    Plus: "M12 5v14M5 12h14",
+    Coins: "M3 7c0 1.66 3.13 3 7 3s7-1.34 7-3-3.13-3-7-3-7 1.34-7 3Zm0 4c0 1.66 3.13 3 7 3s7-1.34 7-3m-14 4c0 1.66 3.13 3 7 3 1.4 0 2.7-.18 3.8-.48M13 13.5c0 1.38 1.79 2.5 4 2.5s4-1.12 4-2.5-1.79-2.5-4-2.5-4 1.12-4 2.5Zm0 3.5c0 1.38 1.79 2.5 4 2.5s4-1.12 4-2.5",
+    Pin: "M12 21s-6-5.68-6-11a6 6 0 1 1 12 0c0 5.32-6 11-6 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+    ChevronRight: "M9 6l6 6-6 6",
+    ChevronLeft: "M15 18l-6-6 6-6",
+    Camera: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
+    Bell: "M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Zm-4.27 13a2 2 0 0 1-3.46 0"
   };
+  var PREFERENCE_CONFIG = [
+    {
+      key: "currency",
+      label: "Currency",
+      icon: "Coins",
+      options: ["INR (\u20B9)", "USD ($)", "EUR (\u20AC)"]
+    },
+    {
+      key: "distance",
+      label: "Distance",
+      icon: "Pin",
+      options: ["Kilometres", "Miles"]
+    },
+    {
+      key: "economy",
+      label: "Fuel economy",
+      icon: "Fuel",
+      options: ["km/L", "L/100km", "mpg"]
+    }
+  ];
+  function getInitials(firstName, lastName) {
+    const first = firstName.trim()[0] || "";
+    const last = lastName.trim()[0] || "";
+    return (first + last).toUpperCase() || "PH";
+  }
+  function ProfileAvatar({ firstName, lastName, photo, className }) {
+    const initials = getInitials(firstName, lastName);
+    const fullName = `${firstName} ${lastName}`.trim() || "PetrolHead user";
+    return /* @__PURE__ */ import_react.default.createElement("span", { className }, photo ? /* @__PURE__ */ import_react.default.createElement("img", { src: photo, alt: fullName }) : /* @__PURE__ */ import_react.default.createElement("span", null, initials));
+  }
+  function HeroGaugeDecoration() {
+    const ticks = Array.from({ length: 13 }, (_, i) => {
+      const angle = (-135 + i * 22.5) * (Math.PI / 180);
+      const x1 = 96 + Math.cos(angle) * 66;
+      const y1 = 96 + Math.sin(angle) * 66;
+      const x2 = 96 + Math.cos(angle) * 76;
+      const y2 = 96 + Math.sin(angle) * 76;
+      return /* @__PURE__ */ import_react.default.createElement("line", { key: i, x1, y1, x2, y2 });
+    });
+    return /* @__PURE__ */ import_react.default.createElement(
+      "svg",
+      {
+        className: "profile-hero-gauge",
+        viewBox: "0 0 160 140",
+        fill: "none",
+        "aria-hidden": "true"
+      },
+      /* @__PURE__ */ import_react.default.createElement(
+        "circle",
+        {
+          cx: "96",
+          cy: "96",
+          r: "84",
+          stroke: "currentColor",
+          strokeWidth: "1.5",
+          strokeOpacity: "0.16"
+        }
+      ),
+      /* @__PURE__ */ import_react.default.createElement("g", { stroke: "currentColor", strokeWidth: "1.6", strokeOpacity: "0.24", strokeLinecap: "round" }, ticks),
+      /* @__PURE__ */ import_react.default.createElement(
+        "line",
+        {
+          x1: "96",
+          y1: "96",
+          x2: "136",
+          y2: "48",
+          stroke: "currentColor",
+          strokeWidth: "3.2",
+          strokeOpacity: "0.24",
+          strokeLinecap: "round"
+        }
+      ),
+      /* @__PURE__ */ import_react.default.createElement(
+        "circle",
+        {
+          cx: "96",
+          cy: "96",
+          r: "8",
+          stroke: "currentColor",
+          strokeWidth: "2",
+          strokeOpacity: "0.26"
+        }
+      )
+    );
+  }
   function Icon({ name, size = 22 }) {
     return /* @__PURE__ */ import_react.default.createElement(
       "svg",
@@ -21518,11 +21609,25 @@
       /* @__PURE__ */ import_react.default.createElement("path", { d: icons[name] })
     );
   }
-  function Dashboard({ route, openAccount }) {
+  function Dashboard({ route }) {
     const [selected, select] = (0, import_react.useState)(0);
     const [logs, setLogs] = (0, import_react.useState)(() => vehicles.map((v) => v.entries));
     const [showAllHistory, setShowAllHistory] = (0, import_react.useState)(false);
+    const [profile, setProfile] = (0, import_react.useState)({
+      firstName: "Ravi",
+      lastName: "Varma",
+      photo: null
+    });
+    const [draftProfile, setDraftProfile] = (0, import_react.useState)(profile);
+    const [preferences, setPreferences] = (0, import_react.useState)({
+      currency: "INR (\u20B9)",
+      distance: "Kilometres",
+      economy: "km/L"
+    });
+    const [editingPrefKey, setEditingPrefKey] = (0, import_react.useState)(null);
     const formDialog = (0, import_react.useRef)(null);
+    const prefDialog = (0, import_react.useRef)(null);
+    const photoInput = (0, import_react.useRef)(null);
     const vehicle = vehicles[selected];
     const totals = logs.map(
       (entries) => entries.reduce(
@@ -21538,9 +21643,52 @@
     );
     const totalsHere = totals[selected];
     const countsHere = counts[selected];
-    const active = route === "#compare" ? "Compare" : route === "#overview" ? "Home" : "Garage";
+    const isEditProfile = route === "#profile-edit";
+    const active = route === "#compare" ? "Compare" : route === "#overview" ? "Home" : route === "#profile" || isEditProfile ? "Profile" : "Garage";
+    const stageKey = isEditProfile ? "ProfileEdit" : active;
     const entriesHere = logs[selected];
     const visibleEntries = showAllHistory ? entriesHere : entriesHere.slice(0, 4);
+    const editingPref = PREFERENCE_CONFIG.find((p) => p.key === editingPrefKey);
+    function openEditProfile() {
+      setDraftProfile(profile);
+      window.location.hash = "#profile-edit";
+    }
+    function handlePhotoChange(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          setDraftProfile((prev) => ({ ...prev, photo: reader.result }));
+        }
+      };
+      reader.readAsDataURL(file);
+      event.target.value = "";
+    }
+    function saveProfile(event) {
+      event.preventDefault();
+      const firstName = draftProfile.firstName.trim() || profile.firstName;
+      const lastName = draftProfile.lastName.trim() || profile.lastName;
+      setProfile({
+        firstName,
+        lastName,
+        photo: draftProfile.photo
+      });
+      window.location.hash = "#profile";
+    }
+    function cancelEditProfile() {
+      setDraftProfile(profile);
+      window.location.hash = "#profile";
+    }
+    function openPreferencePicker(key) {
+      setEditingPrefKey(key);
+      prefDialog.current?.showModal();
+    }
+    function selectPreference(key, value) {
+      setPreferences((prev) => ({ ...prev, [key]: value }));
+      prefDialog.current?.close();
+      setEditingPrefKey(null);
+    }
     function addExpense(event) {
       event.preventDefault();
       const fields = new FormData(event.currentTarget);
@@ -21557,158 +21705,308 @@
       formDialog.current.close();
       event.currentTarget.reset();
     }
-    return /* @__PURE__ */ import_react.default.createElement("div", { className: "workspace view-" + active.toLowerCase() }, /* @__PURE__ */ import_react.default.createElement("header", { className: "desktop-bar" }, /* @__PURE__ */ import_react.default.createElement("a", { className: "desk-brand", href: "#home", "aria-label": "PetrolHead landing page" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:inline-flex tw:text-[#e0563c]" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Gauge", size: 20 })), /* @__PURE__ */ import_react.default.createElement("strong", null, "PetrolHead")), /* @__PURE__ */ import_react.default.createElement("nav", { className: "desk-tabs", "aria-label": "Dashboard sections" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#overview", "aria-current": active === "Home" ? "page" : void 0 }, "Overview"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#garage", "aria-current": active === "Garage" ? "page" : void 0 }, "Garage"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#compare", "aria-current": active === "Compare" ? "page" : void 0 }, "Compare")), /* @__PURE__ */ import_react.default.createElement(
-      "button",
+    return /* @__PURE__ */ import_react.default.createElement(
+      "div",
       {
-        type: "button",
-        className: "avatar-btn",
-        onClick: openAccount,
-        "aria-label": "Profile"
+        className: "workspace view-" + active.toLowerCase() + (isEditProfile ? " is-profile-edit" : "")
       },
-      "RV"
-    )), /* @__PURE__ */ import_react.default.createElement("header", { className: "appbar" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#home", "aria-label": "PetrolHead landing page" }, "\u2190"), /* @__PURE__ */ import_react.default.createElement("strong", null, active === "Compare" ? "Compare vehicles" : "PetrolHead"), /* @__PURE__ */ import_react.default.createElement("button", { type: "button", onClick: openAccount, "aria-label": "Profile" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Profile" }))), /* @__PURE__ */ import_react.default.createElement("main", { className: "app-content" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "view-stage", key: active }, active === "Garage" && /* @__PURE__ */ import_react.default.createElement("section", { className: "garage-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:mb-6 tw:flex tw:items-center tw:justify-between tw:gap-4" }, /* @__PURE__ */ import_react.default.createElement("h1", { className: "tw:text-[clamp(30px,3vw,40px)] tw:font-extrabold tw:tracking-[-0.035em] tw:leading-[1.08]" }, "My garage"), /* @__PURE__ */ import_react.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "tw:inline-grid tw:size-11 tw:shrink-0 tw:place-items-center tw:rounded-full\n                    tw:[border:0] tw:bg-[#ff7155] tw:p-0 tw:text-white tw:[box-shadow:0_8px_20px_rgba(255,113,85,0.35)]\n                    tw:[transition:transform_0.16s_ease,opacity_0.16s_ease]\n                    tw:[&:hover:not(:active)]:[transform:translateY(-1px)] tw:[&:hover]:opacity-[0.94]\n                    tw:active:[transform:scale(0.94)]",
-        "aria-label": "Add expense",
-        onClick: () => formDialog.current.showModal()
-      },
-      /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Plus", size: 20 })
-    )), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:grid-cols-[1fr_1fr] tw:gap-[18px]\n                tw:dashboard-mobile:grid-cols-[1fr] tw:dashboard-mobile:gap-3.5" }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement(
-      "a",
-      {
-        href: "#overview",
-        key: v.name,
-        className: "tw:overflow-hidden tw:rounded-[22px] tw:border tw:border-[#e6e8ee] tw:bg-white\n                      tw:px-6 tw:py-5 tw:text-(--ink) tw:[box-shadow:0_6px_20px_rgba(23,31,49,0.04)]\n                      tw:[transition:transform_0.2s_ease,box-shadow_0.2s_ease,border-color_0.2s_ease]\n                      tw:[&:hover]:[transform:translateY(-2px)] tw:[&:hover]:[box-shadow:0_12px_28px_rgba(23,31,49,0.08)]\n                      tw:dashboard-mobile:border-[rgba(255,255,255,0.08)]\n                      tw:dashboard-mobile:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]\n                      tw:dashboard-mobile:[&:hover]:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]",
-        onClick: () => select(i)
-      },
-      /* @__PURE__ */ import_react.default.createElement(
+      /* @__PURE__ */ import_react.default.createElement("header", { className: "desktop-bar" }, /* @__PURE__ */ import_react.default.createElement("a", { className: "desk-brand", href: "#home", "aria-label": "PetrolHead landing page" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:inline-flex tw:text-[#e0563c]" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Gauge", size: 20 })), /* @__PURE__ */ import_react.default.createElement("strong", null, "PetrolHead")), /* @__PURE__ */ import_react.default.createElement("nav", { className: "desk-tabs", "aria-label": "Dashboard sections" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#overview", "aria-current": active === "Home" ? "page" : void 0 }, "Overview"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#garage", "aria-current": active === "Garage" ? "page" : void 0 }, "Garage"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#compare", "aria-current": active === "Compare" ? "page" : void 0 }, "Compare"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#profile", "aria-current": active === "Profile" ? "page" : void 0 }, "Profile")), /* @__PURE__ */ import_react.default.createElement(
+        "a",
+        {
+          href: "#profile",
+          className: "avatar-btn" + (active === "Profile" ? " is-active" : ""),
+          "aria-label": "My profile"
+        },
+        /* @__PURE__ */ import_react.default.createElement(
+          ProfileAvatar,
+          {
+            firstName: profile.firstName,
+            lastName: profile.lastName,
+            photo: profile.photo,
+            className: "avatar-btn-inner"
+          }
+        )
+      )),
+      /* @__PURE__ */ import_react.default.createElement("header", { className: "appbar" }, isEditProfile ? /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("a", { href: "#profile", "aria-label": "Back to profile" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronLeft", size: 24 })), /* @__PURE__ */ import_react.default.createElement("strong", null, "Edit profile"), /* @__PURE__ */ import_react.default.createElement("span", { "aria-hidden": "true" })) : /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("a", { href: "#home", "aria-label": "PetrolHead landing page" }, "\u2190"), /* @__PURE__ */ import_react.default.createElement("strong", null, active === "Compare" ? "Compare vehicles" : "PetrolHead"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#profile", "aria-label": "Profile" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: active === "Profile" ? "Bell" : "Profile" })))),
+      /* @__PURE__ */ import_react.default.createElement("main", { className: "app-content" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "view-stage", key: stageKey }, active === "Garage" && /* @__PURE__ */ import_react.default.createElement("section", { className: "garage-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:mb-6 tw:flex tw:items-center tw:justify-between tw:gap-4" }, /* @__PURE__ */ import_react.default.createElement("h1", { className: "tw:text-[clamp(30px,3vw,40px)] tw:font-extrabold tw:tracking-[-0.035em] tw:leading-[1.08]" }, "My garage"), /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "tw:inline-grid tw:size-11 tw:shrink-0 tw:place-items-center tw:rounded-full\n                    tw:[border:0] tw:bg-[#ff7155] tw:p-0 tw:text-white tw:[box-shadow:0_8px_20px_rgba(255,113,85,0.35)]\n                    tw:[transition:transform_0.16s_ease,opacity_0.16s_ease]\n                    tw:[&:hover:not(:active)]:[transform:translateY(-1px)] tw:[&:hover]:opacity-[0.94]\n                    tw:active:[transform:scale(0.94)]",
+          "aria-label": "Add expense",
+          onClick: () => formDialog.current.showModal()
+        },
+        /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Plus", size: 20 })
+      )), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:grid-cols-[1fr_1fr] tw:gap-[18px]\n                tw:dashboard-mobile:grid-cols-[1fr] tw:dashboard-mobile:gap-3.5" }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement(
+        "a",
+        {
+          href: "#overview",
+          key: v.name,
+          className: "tw:overflow-hidden tw:rounded-[22px] tw:border tw:border-[#e6e8ee] tw:bg-white\n                      tw:px-6 tw:py-5 tw:text-(--ink) tw:[box-shadow:0_6px_20px_rgba(23,31,49,0.04)]\n                      tw:[transition:transform_0.2s_ease,box-shadow_0.2s_ease,border-color_0.2s_ease]\n                      tw:[&:hover]:[transform:translateY(-2px)] tw:[&:hover]:[box-shadow:0_12px_28px_rgba(23,31,49,0.08)]\n                      tw:dashboard-mobile:border-[rgba(255,255,255,0.08)]\n                      tw:dashboard-mobile:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]\n                      tw:dashboard-mobile:[&:hover]:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]",
+          onClick: () => select(i)
+        },
+        /* @__PURE__ */ import_react.default.createElement(
+          "img",
+          {
+            className: "tw:h-[clamp(180px,22vw,270px)] tw:w-full tw:object-contain tw:[transform:scale(1.08)]\n                        tw:dashboard-mobile:h-[clamp(160px,46vw,240px)]",
+            src: v.image,
+            alt: v.name
+          }
+        ),
+        /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:mt-2 tw:flex tw:items-center tw:justify-between tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement("strong", { className: "tw:text-[clamp(19px,1.8vw,24px)] tw:font-extrabold tw:tracking-[-0.025em]" }, v.name), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:flex tw:items-center tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:inline-flex tw:items-center tw:gap-1.5 tw:rounded-lg\n                          tw:border tw:border-[#e2e5eb] tw:px-[11px] tw:py-[5px] tw:text-[14px]\n                          tw:font-semibold tw:text-[#363d4a]" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 14 }), " Petrol"), /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:text-[16px] tw:font-bold" }, v.mileage, " km/L")))
+      )))), active === "Home" && /* @__PURE__ */ import_react.default.createElement("section", { className: "overview-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Garage overview"), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:flex tw:items-center tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement(
+        "select",
+        {
+          id: "overview-vehicle-select",
+          name: "vehicle",
+          className: "pill-select",
+          "aria-label": "Select vehicle",
+          value: selected,
+          onChange: (e) => select(Number(e.target.value))
+        },
+        vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement("option", { key: v.name, value: i }, v.name))
+      ), /* @__PURE__ */ import_react.default.createElement("span", { className: "pill-static" }, "December 2026"))), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] tw:items-stretch\n              tw:gap-5 tw:dashboard-compact:grid-cols-[1fr]" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:gap-4" }, /* @__PURE__ */ import_react.default.createElement("section", { className: "detail" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "detail-select-wrap" }, /* @__PURE__ */ import_react.default.createElement(
+        "select",
+        {
+          id: "mobile-vehicle-select",
+          name: "mobileVehicle",
+          "aria-label": "Choose vehicle",
+          value: selected,
+          onChange: (e) => select(Number(e.target.value))
+        },
+        vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement("option", { key: v.name, value: i }, v.name))
+      )), /* @__PURE__ */ import_react.default.createElement("div", { className: "spotlight-copy" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "spotlight-brand" }, vehicle.brand), /* @__PURE__ */ import_react.default.createElement("h2", { className: "spotlight-model" }, vehicle.model)), /* @__PURE__ */ import_react.default.createElement(
         "img",
         {
-          className: "tw:h-[clamp(180px,22vw,270px)] tw:w-full tw:object-contain tw:[transform:scale(1.08)]\n                        tw:dashboard-mobile:h-[clamp(160px,46vw,240px)]",
-          src: v.image,
-          alt: v.name
+          className: "detail-img",
+          src: vehicle.image,
+          alt: vehicle.name
         }
-      ),
-      /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:mt-2 tw:flex tw:items-center tw:justify-between tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement("strong", { className: "tw:text-[clamp(19px,1.8vw,24px)] tw:font-extrabold tw:tracking-[-0.025em]" }, v.name), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:flex tw:items-center tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:inline-flex tw:items-center tw:gap-1.5 tw:rounded-lg\n                          tw:border tw:border-[#e2e5eb] tw:px-[11px] tw:py-[5px] tw:text-[14px]\n                          tw:font-semibold tw:text-[#363d4a]" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 14 }), " Petrol"), /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:text-[16px] tw:font-bold" }, v.mileage, " km/L")))
-    )))), active === "Home" && /* @__PURE__ */ import_react.default.createElement("section", { className: "overview-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Garage overview"), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:flex tw:items-center tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement(
-      "select",
-      {
-        id: "overview-vehicle-select",
-        name: "vehicle",
-        className: "pill-select",
-        "aria-label": "Select vehicle",
-        value: selected,
-        onChange: (e) => select(Number(e.target.value))
-      },
-      vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement("option", { key: v.name, value: i }, v.name))
-    ), /* @__PURE__ */ import_react.default.createElement("span", { className: "pill-static" }, "December 2026"))), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] tw:items-stretch\n              tw:gap-5 tw:dashboard-compact:grid-cols-[1fr]" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:gap-4" }, /* @__PURE__ */ import_react.default.createElement("section", { className: "detail" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "detail-select-wrap" }, /* @__PURE__ */ import_react.default.createElement(
-      "select",
-      {
-        id: "mobile-vehicle-select",
-        name: "mobileVehicle",
-        "aria-label": "Choose vehicle",
-        value: selected,
-        onChange: (e) => select(Number(e.target.value))
-      },
-      vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement("option", { key: v.name, value: i }, v.name))
-    )), /* @__PURE__ */ import_react.default.createElement("div", { className: "spotlight-copy" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "spotlight-brand" }, vehicle.brand), /* @__PURE__ */ import_react.default.createElement("h2", { className: "spotlight-model" }, vehicle.model)), /* @__PURE__ */ import_react.default.createElement(
-      "img",
-      {
-        className: "detail-img",
-        src: vehicle.image,
-        alt: vehicle.name
-      }
-    ), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:relative tw:z-2" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "expense-kicker" }, "Monthly expenses"), /* @__PURE__ */ import_react.default.createElement("strong", { className: "expense-total" }, rupees.format(totalsHere.Petrol + totalsHere.Service)), /* @__PURE__ */ import_react.default.createElement("div", { className: "mobile-lines" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 19 }), " Fuel"), /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(totalsHere.Petrol))), /* @__PURE__ */ import_react.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Service", size: 19 }), " Service"), /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(totalsHere.Service)))), /* @__PURE__ */ import_react.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "add",
-        onClick: () => formDialog.current.showModal()
-      },
-      "+ Add expense"
-    ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "split-costs" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "cost-tile" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 22 })), /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react.default.createElement("small", null, "Fuel"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(totalsHere.Petrol))), /* @__PURE__ */ import_react.default.createElement("span", { className: "tile-sub" }, vehicle.litres, " L of petrol")), /* @__PURE__ */ import_react.default.createElement("div", { className: "cost-tile" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Service", size: 22 })), /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react.default.createElement("small", null, "Service"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(totalsHere.Service))), /* @__PURE__ */ import_react.default.createElement("span", { className: "tile-sub" }, countsHere.Service, " service", " ", countsHere.Service === 1 ? "visit" : "visits")))), /* @__PURE__ */ import_react.default.createElement("section", { className: "recent" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Recent expenses"), /* @__PURE__ */ import_react.default.createElement("div", { className: "recent-list" }, visibleEntries.map(([kind, day, amount], i) => /* @__PURE__ */ import_react.default.createElement("div", { className: "line", key: `${kind}-${day}-${i}` }, /* @__PURE__ */ import_react.default.createElement("span", { className: "recent-item" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "recent-icon" }, /* @__PURE__ */ import_react.default.createElement(
-      Icon,
-      {
-        name: kind === "Service" ? "Service" : "Fuel",
-        size: 20
-      }
-    )), /* @__PURE__ */ import_react.default.createElement("span", null, /* @__PURE__ */ import_react.default.createElement("strong", null, kind), /* @__PURE__ */ import_react.default.createElement("small", null, day, " Dec"))), /* @__PURE__ */ import_react.default.createElement("b", { className: "recent-amt" }, rupees.format(amount))))), entriesHere.length > 3 ? /* @__PURE__ */ import_react.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "history-toggle",
-        onClick: () => setShowAllHistory((open) => !open)
-      },
-      showAllHistory ? "Show fewer" : "View history"
-    ) : /* @__PURE__ */ import_react.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "history-toggle",
-        onClick: () => formDialog.current.showModal()
-      },
-      "+ Log new entry"
-    ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-garage" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-garage-head" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "My garage"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#compare" }, "Compare vehicles \u2192")), /* @__PURE__ */ import_react.default.createElement("div", { className: "mini-fleet" }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement(
-      "button",
-      {
-        type: "button",
-        key: v.name,
-        className: i === selected ? "mini-card is-selected" : "mini-card",
-        onClick: () => select(i)
-      },
-      /* @__PURE__ */ import_react.default.createElement("img", { src: v.image, alt: "" }),
-      /* @__PURE__ */ import_react.default.createElement("div", { className: "mini-info" }, /* @__PURE__ */ import_react.default.createElement("strong", null, v.name), /* @__PURE__ */ import_react.default.createElement("span", null, v.mileage, " km/L"))
-    ))))), active === "Compare" && /* @__PURE__ */ import_react.default.createElement("section", { className: "compare-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "page-head compare-desktop-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Compare vehicles")), /* @__PURE__ */ import_react.default.createElement("div", { className: "comparison" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "compare-month" }, /* @__PURE__ */ import_react.default.createElement("span", { "aria-hidden": "true" }, "\u2039"), /* @__PURE__ */ import_react.default.createElement("h2", null, "December 2026"), /* @__PURE__ */ import_react.default.createElement("span", { "aria-hidden": "true" }, "\u203A")), /* @__PURE__ */ import_react.default.createElement("div", { className: "pair compare-vehicles-row" }, vehicles.map((v) => /* @__PURE__ */ import_react.default.createElement("div", { className: "compare-vehicle", key: v.name }, /* @__PURE__ */ import_react.default.createElement("img", { src: v.image, alt: v.name }), /* @__PURE__ */ import_react.default.createElement("strong", null, v.name), /* @__PURE__ */ import_react.default.createElement("span", { className: "score-pill" }, /* @__PURE__ */ import_react.default.createElement("b", null, v.score), "/100")))), [
-      ["Mileage", vehicles.map((v) => v.mileage + " km/L")],
-      ["Fuel used", vehicles.map((v) => v.litres + " L")],
-      ["Fuel cost", totals.map((t) => rupees.format(t.Petrol))],
-      ["Service", totals.map((t) => rupees.format(t.Service))]
-    ].map(([label, values]) => /* @__PURE__ */ import_react.default.createElement("div", { className: "metric", key: label }, /* @__PURE__ */ import_react.default.createElement("small", null, label), /* @__PURE__ */ import_react.default.createElement("div", { className: "pair" }, values.map((value, i) => /* @__PURE__ */ import_react.default.createElement("b", { key: i }, value))))))))), /* @__PURE__ */ import_react.default.createElement("nav", { className: "dock", "aria-label": "Dashboard navigation" }, [
-      ["Home", "#overview"],
-      ["Garage", "#garage"],
-      ["Compare", "#compare"]
-    ].map(([name, href]) => /* @__PURE__ */ import_react.default.createElement(
-      "a",
-      {
-        key: name,
-        href,
-        "aria-label": name,
-        "aria-current": name === active ? "page" : void 0
-      },
-      /* @__PURE__ */ import_react.default.createElement(Icon, { name }),
-      /* @__PURE__ */ import_react.default.createElement("span", { className: "dock-label" }, /* @__PURE__ */ import_react.default.createElement("span", null, name))
-    )), /* @__PURE__ */ import_react.default.createElement("button", { type: "button", onClick: openAccount, "aria-label": "Profile" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Profile" }))), /* @__PURE__ */ import_react.default.createElement("dialog", { ref: formDialog }, /* @__PURE__ */ import_react.default.createElement("form", { className: "expense-form", onSubmit: addExpense }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Add expense"), /* @__PURE__ */ import_react.default.createElement("p", null, vehicle.name, " \xB7 December 2026"), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "expense-kind" }, "Type", /* @__PURE__ */ import_react.default.createElement("select", { id: "expense-kind", name: "kind" }, /* @__PURE__ */ import_react.default.createElement("option", null, "Petrol"), /* @__PURE__ */ import_react.default.createElement("option", null, "Service"))), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "expense-day" }, "Day in December", /* @__PURE__ */ import_react.default.createElement(
-      "input",
-      {
-        id: "expense-day",
-        name: "day",
-        type: "number",
-        min: "1",
-        max: "31",
-        defaultValue: "9",
-        required: true
-      }
-    )), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "expense-amount" }, "Amount (\u20B9)", /* @__PURE__ */ import_react.default.createElement(
-      "input",
-      {
-        id: "expense-amount",
-        name: "amount",
-        type: "number",
-        min: ".01",
-        step: ".01",
-        required: true
-      }
-    )), /* @__PURE__ */ import_react.default.createElement("button", { className: "add" }, "Save expense"), /* @__PURE__ */ import_react.default.createElement(
-      "button",
-      {
-        type: "button",
-        className: "cancel-btn",
-        onClick: () => formDialog.current.close()
-      },
-      "Cancel"
-    ))));
+      ), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:relative tw:z-2" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "expense-kicker" }, "Monthly expenses"), /* @__PURE__ */ import_react.default.createElement("strong", { className: "expense-total" }, rupees.format(totalsHere.Petrol + totalsHere.Service)), /* @__PURE__ */ import_react.default.createElement("div", { className: "mobile-lines" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 19 }), " Fuel"), /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(totalsHere.Petrol))), /* @__PURE__ */ import_react.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Service", size: 19 }), " Service"), /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(totalsHere.Service)))), /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "add",
+          onClick: () => formDialog.current.showModal()
+        },
+        "+ Add expense"
+      ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "split-costs" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "cost-tile" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 22 })), /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react.default.createElement("small", null, "Fuel"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(totalsHere.Petrol))), /* @__PURE__ */ import_react.default.createElement("span", { className: "tile-sub" }, vehicle.litres, " L of petrol")), /* @__PURE__ */ import_react.default.createElement("div", { className: "cost-tile" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Service", size: 22 })), /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react.default.createElement("small", null, "Service"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(totalsHere.Service))), /* @__PURE__ */ import_react.default.createElement("span", { className: "tile-sub" }, countsHere.Service, " service", " ", countsHere.Service === 1 ? "visit" : "visits")))), /* @__PURE__ */ import_react.default.createElement("section", { className: "recent" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Recent expenses"), /* @__PURE__ */ import_react.default.createElement("div", { className: "recent-list" }, visibleEntries.map(([kind, day, amount], i) => /* @__PURE__ */ import_react.default.createElement("div", { className: "line", key: `${kind}-${day}-${i}` }, /* @__PURE__ */ import_react.default.createElement("span", { className: "recent-item" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "recent-icon" }, /* @__PURE__ */ import_react.default.createElement(
+        Icon,
+        {
+          name: kind === "Service" ? "Service" : "Fuel",
+          size: 20
+        }
+      )), /* @__PURE__ */ import_react.default.createElement("span", null, /* @__PURE__ */ import_react.default.createElement("strong", null, kind), /* @__PURE__ */ import_react.default.createElement("small", null, day, " Dec"))), /* @__PURE__ */ import_react.default.createElement("b", { className: "recent-amt" }, rupees.format(amount))))), entriesHere.length > 3 ? /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "history-toggle",
+          onClick: () => setShowAllHistory((open) => !open)
+        },
+        showAllHistory ? "Show fewer" : "View history"
+      ) : /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "history-toggle",
+          onClick: () => formDialog.current.showModal()
+        },
+        "+ Log new entry"
+      ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-garage" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-garage-head" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "My garage"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#compare" }, "Compare vehicles \u2192")), /* @__PURE__ */ import_react.default.createElement("div", { className: "mini-fleet" }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          key: v.name,
+          className: i === selected ? "mini-card is-selected" : "mini-card",
+          onClick: () => select(i)
+        },
+        /* @__PURE__ */ import_react.default.createElement("img", { src: v.image, alt: "" }),
+        /* @__PURE__ */ import_react.default.createElement("div", { className: "mini-info" }, /* @__PURE__ */ import_react.default.createElement("strong", null, v.name), /* @__PURE__ */ import_react.default.createElement("span", null, v.mileage, " km/L"))
+      ))))), active === "Compare" && /* @__PURE__ */ import_react.default.createElement("section", { className: "compare-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "page-head compare-desktop-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Compare vehicles")), /* @__PURE__ */ import_react.default.createElement("div", { className: "comparison" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "compare-month" }, /* @__PURE__ */ import_react.default.createElement("span", { "aria-hidden": "true" }, "\u2039"), /* @__PURE__ */ import_react.default.createElement("h2", null, "December 2026"), /* @__PURE__ */ import_react.default.createElement("span", { "aria-hidden": "true" }, "\u203A")), /* @__PURE__ */ import_react.default.createElement("div", { className: "pair compare-vehicles-row" }, vehicles.map((v) => /* @__PURE__ */ import_react.default.createElement("div", { className: "compare-vehicle", key: v.name }, /* @__PURE__ */ import_react.default.createElement("img", { src: v.image, alt: v.name }), /* @__PURE__ */ import_react.default.createElement("strong", null, v.name), /* @__PURE__ */ import_react.default.createElement("span", { className: "score-pill" }, /* @__PURE__ */ import_react.default.createElement("b", null, v.score), "/100")))), [
+        ["Mileage", vehicles.map((v) => v.mileage + " km/L")],
+        ["Fuel used", vehicles.map((v) => v.litres + " L")],
+        ["Fuel cost", totals.map((t) => rupees.format(t.Petrol))],
+        ["Service", totals.map((t) => rupees.format(t.Service))]
+      ].map(([label, values]) => /* @__PURE__ */ import_react.default.createElement("div", { className: "metric", key: label }, /* @__PURE__ */ import_react.default.createElement("small", null, label), /* @__PURE__ */ import_react.default.createElement("div", { className: "pair" }, values.map((value, i) => /* @__PURE__ */ import_react.default.createElement("b", { key: i }, value))))))), active === "Profile" && !isEditProfile && /* @__PURE__ */ import_react.default.createElement("section", { className: "profile-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "page-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "My profile")), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-hero" }, /* @__PURE__ */ import_react.default.createElement(
+        ProfileAvatar,
+        {
+          firstName: profile.firstName,
+          lastName: profile.lastName,
+          photo: profile.photo,
+          className: "profile-avatar"
+        }
+      ), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-hero-divider", "aria-hidden": "true" }), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-hero-info" }, /* @__PURE__ */ import_react.default.createElement("h2", null, `${profile.firstName} ${profile.lastName}`.trim()), /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "edit-profile-btn",
+          onClick: openEditProfile
+        },
+        "Edit profile"
+      )), /* @__PURE__ */ import_react.default.createElement(HeroGaugeDecoration, null)), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-grid" }, /* @__PURE__ */ import_react.default.createElement("section", { className: "profile-card" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-card-head" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "My garage"), /* @__PURE__ */ import_react.default.createElement("span", { className: "vehicle-count-pill" }, vehicles.length, " ", vehicles.length === 1 ? "vehicle" : "vehicles")), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-garage-list" }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement(
+        "a",
+        {
+          href: "#overview",
+          key: v.name,
+          className: "profile-garage-row",
+          onClick: () => select(i)
+        },
+        /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-garage-img-wrap" }, /* @__PURE__ */ import_react.default.createElement("img", { src: v.image, alt: v.name })),
+        /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-garage-name" }, /* @__PURE__ */ import_react.default.createElement("strong", null, v.name))
+      )))), /* @__PURE__ */ import_react.default.createElement("section", { className: "profile-card" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-card-head" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Preferences")), /* @__PURE__ */ import_react.default.createElement("div", { className: "preferences-list" }, PREFERENCE_CONFIG.map((item) => /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          key: item.key,
+          className: "preference-row",
+          onClick: () => openPreferencePicker(item.key)
+        },
+        /* @__PURE__ */ import_react.default.createElement("span", { className: "preference-label" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "preference-icon" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: item.icon, size: 22 })), /* @__PURE__ */ import_react.default.createElement("span", null, item.label)),
+        /* @__PURE__ */ import_react.default.createElement("span", { className: "preference-value" }, /* @__PURE__ */ import_react.default.createElement("span", null, preferences[item.key]), /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronRight", size: 18 }))
+      )))))), isEditProfile && /* @__PURE__ */ import_react.default.createElement("section", { className: "edit-profile-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "edit-profile-head" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#profile", className: "edit-back-link", "aria-label": "Back to profile" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronLeft", size: 22 })), /* @__PURE__ */ import_react.default.createElement("h1", null, "Edit profile")), /* @__PURE__ */ import_react.default.createElement("form", { className: "edit-profile-form", onSubmit: saveProfile }, /* @__PURE__ */ import_react.default.createElement("div", { className: "edit-avatar-block" }, /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "edit-avatar-trigger",
+          onClick: () => photoInput.current?.click(),
+          "aria-label": "Change profile photo"
+        },
+        /* @__PURE__ */ import_react.default.createElement(
+          ProfileAvatar,
+          {
+            firstName: draftProfile.firstName,
+            lastName: draftProfile.lastName,
+            photo: draftProfile.photo,
+            className: "edit-avatar-circle"
+          }
+        ),
+        /* @__PURE__ */ import_react.default.createElement("span", { className: "edit-camera-badge", "aria-hidden": "true" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Camera", size: 18 }))
+      ), /* @__PURE__ */ import_react.default.createElement(
+        "input",
+        {
+          ref: photoInput,
+          type: "file",
+          accept: "image/*",
+          className: "tw:sr-only",
+          onChange: handlePhotoChange
+        }
+      ), /* @__PURE__ */ import_react.default.createElement("div", { className: "edit-photo-actions" }, /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "change-photo-btn",
+          onClick: () => photoInput.current?.click()
+        },
+        "Change photo"
+      ), draftProfile.photo && /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "remove-photo-btn",
+          onClick: () => setDraftProfile((prev) => ({ ...prev, photo: null }))
+        },
+        "Remove"
+      ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-card edit-details-card" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Personal details"), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "profile-first-name" }, /* @__PURE__ */ import_react.default.createElement("span", null, "First name"), /* @__PURE__ */ import_react.default.createElement(
+        "input",
+        {
+          id: "profile-first-name",
+          name: "firstName",
+          type: "text",
+          value: draftProfile.firstName,
+          onChange: (e) => setDraftProfile((prev) => ({
+            ...prev,
+            firstName: e.target.value
+          })),
+          required: true
+        }
+      )), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "profile-last-name" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Last name"), /* @__PURE__ */ import_react.default.createElement(
+        "input",
+        {
+          id: "profile-last-name",
+          name: "lastName",
+          type: "text",
+          value: draftProfile.lastName,
+          onChange: (e) => setDraftProfile((prev) => ({
+            ...prev,
+            lastName: e.target.value
+          })),
+          required: true
+        }
+      ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "edit-actions" }, /* @__PURE__ */ import_react.default.createElement("button", { type: "submit", className: "save-profile-btn" }, "Save changes"), /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "cancel-profile-btn",
+          onClick: cancelEditProfile
+        },
+        "Cancel"
+      )))))),
+      /* @__PURE__ */ import_react.default.createElement("nav", { className: "dock", "aria-label": "Dashboard navigation" }, [
+        ["Home", "#overview"],
+        ["Garage", "#garage"],
+        ["Compare", "#compare"],
+        ["Profile", "#profile"]
+      ].map(([name, href]) => /* @__PURE__ */ import_react.default.createElement(
+        "a",
+        {
+          key: name,
+          href,
+          "aria-label": name,
+          "aria-current": name === active ? "page" : void 0
+        },
+        /* @__PURE__ */ import_react.default.createElement(Icon, { name }),
+        /* @__PURE__ */ import_react.default.createElement("span", { className: "dock-label" }, /* @__PURE__ */ import_react.default.createElement("span", null, name))
+      ))),
+      /* @__PURE__ */ import_react.default.createElement("dialog", { ref: prefDialog, onClose: () => setEditingPrefKey(null) }, editingPref && /* @__PURE__ */ import_react.default.createElement("div", { className: "pref-modal" }, /* @__PURE__ */ import_react.default.createElement("h2", null, editingPref.label), /* @__PURE__ */ import_react.default.createElement("p", null, "Choose your preferred ", editingPref.label.toLowerCase(), " format."), /* @__PURE__ */ import_react.default.createElement("div", { className: "pref-options" }, editingPref.options.map((option) => /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          key: option,
+          className: "pref-option-btn" + (preferences[editingPref.key] === option ? " is-selected" : ""),
+          onClick: () => selectPreference(editingPref.key, option)
+        },
+        /* @__PURE__ */ import_react.default.createElement("span", null, option),
+        preferences[editingPref.key] === option && /* @__PURE__ */ import_react.default.createElement("span", { className: "pref-check" }, "Active")
+      ))), /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "cancel-btn",
+          onClick: () => prefDialog.current?.close()
+        },
+        "Cancel"
+      ))),
+      /* @__PURE__ */ import_react.default.createElement("dialog", { ref: formDialog }, /* @__PURE__ */ import_react.default.createElement("form", { className: "expense-form", onSubmit: addExpense }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Add expense"), /* @__PURE__ */ import_react.default.createElement("p", null, vehicle.name, " \xB7 December 2026"), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "expense-kind" }, "Type", /* @__PURE__ */ import_react.default.createElement("select", { id: "expense-kind", name: "kind" }, /* @__PURE__ */ import_react.default.createElement("option", null, "Petrol"), /* @__PURE__ */ import_react.default.createElement("option", null, "Service"))), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "expense-day" }, "Day in December", /* @__PURE__ */ import_react.default.createElement(
+        "input",
+        {
+          id: "expense-day",
+          name: "day",
+          type: "number",
+          min: "1",
+          max: "31",
+          defaultValue: "9",
+          required: true
+        }
+      )), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "expense-amount" }, "Amount (\u20B9)", /* @__PURE__ */ import_react.default.createElement(
+        "input",
+        {
+          id: "expense-amount",
+          name: "amount",
+          type: "number",
+          min: ".01",
+          step: ".01",
+          required: true
+        }
+      )), /* @__PURE__ */ import_react.default.createElement("button", { className: "add" }, "Save expense"), /* @__PURE__ */ import_react.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "cancel-btn",
+          onClick: () => formDialog.current.close()
+        },
+        "Cancel"
+      )))
+    );
   }
 
   // app.jsx
@@ -21760,7 +22058,7 @@
       }
     )), /* @__PURE__ */ import_react2.default.createElement("section", { className: "features", id: "features" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "tw:mx-auto tw:max-w-[1140px]" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "tw:flex tw:items-baseline tw:justify-between tw:gap-4\n            tw:landing-mobile:flex-col tw:landing-mobile:items-start" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, "Your garage in numbers"), /* @__PURE__ */ import_react2.default.createElement("a", { className: "features-cta", href: "#overview" }, "Open live demo \u2197")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "cards" }, /* @__PURE__ */ import_react2.default.createElement("article", null, /* @__PURE__ */ import_react2.default.createElement("small", null, "Expense history"), /* @__PURE__ */ import_react2.default.createElement("strong", null, "\u20B92,400"), /* @__PURE__ */ import_react2.default.createElement("p", null, "See fuel and service costs together for each vehicle.")), /* @__PURE__ */ import_react2.default.createElement("article", null, /* @__PURE__ */ import_react2.default.createElement("small", null, "Vehicle comparison"), /* @__PURE__ */ import_react2.default.createElement("strong", null, "35 ", /* @__PURE__ */ import_react2.default.createElement("em", null, "km/L")), /* @__PURE__ */ import_react2.default.createElement("p", null, "Compare your bike\u2019s mileage with the other vehicles in your garage.")), /* @__PURE__ */ import_react2.default.createElement("article", null, /* @__PURE__ */ import_react2.default.createElement("small", null, "Fuel consumption"), /* @__PURE__ */ import_react2.default.createElement("strong", null, "18 ", /* @__PURE__ */ import_react2.default.createElement("em", null, "litres")), /* @__PURE__ */ import_react2.default.createElement("p", null, "Track how much fuel you log each month."))), /* @__PURE__ */ import_react2.default.createElement("p", { className: "caption" }, "December sample figures \xB7 Triumph Bonneville"), /* @__PURE__ */ import_react2.default.createElement("div", { className: "advisor" }, /* @__PURE__ */ import_react2.default.createElement("div", null, /* @__PURE__ */ import_react2.default.createElement("small", null, "Coming soon"), /* @__PURE__ */ import_react2.default.createElement("h2", null, "AI Advisor")), /* @__PURE__ */ import_react2.default.createElement("p", null, "We\u2019re building a way to estimate future running costs and compare keeping your vehicle with switching to a newer model or an EV.")))));
   }
-  var GARAGE_ROUTES = ["#garage", "#overview", "#compare"];
+  var GARAGE_ROUTES = ["#garage", "#overview", "#compare", "#profile", "#profile-edit"];
   var isGarageRoute = (hash) => GARAGE_ROUTES.includes(hash);
   var prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function HomePage() {

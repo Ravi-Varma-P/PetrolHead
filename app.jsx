@@ -133,7 +133,7 @@ function Home() {
   );
 }
 
-const GARAGE_ROUTES = ["#garage", "#overview", "#compare"];
+const GARAGE_ROUTES = ["#garage", "#overview", "#compare", "#profile", "#profile-edit"];
 const isGarageRoute = (hash) => GARAGE_ROUTES.includes(hash);
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
