@@ -5,7 +5,7 @@ const vehicles = [
     brand: "Triumph",
     model: "Bonneville",
     name: "Triumph Bonneville",
-    image: "bonneville.png",
+    image: "bonneville.webp",
     mileage: 35,
     litres: 18,
     score: 84,
@@ -19,7 +19,7 @@ const vehicles = [
     brand: "Ford",
     model: "Mustang",
     name: "Ford Mustang",
-    image: "mustang.png",
+    image: "mustang.webp",
     mileage: 18,
     litres: 30,
     score: 76,
@@ -46,7 +46,106 @@ const icons = {
   Fuel: "M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15M3 20h13M7 7h5v4H7ZM15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h0V8l-2-2",
   Service: "M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.5 1.5 0 0 0 2.1 2.1l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1Z",
   Gauge: "M12 14l4-4M4.5 16.5a9 9 0 1 1 15 0",
+  Plus: "M12 5v14M5 12h14",
+  Coins: "M3 7c0 1.66 3.13 3 7 3s7-1.34 7-3-3.13-3-7-3-7 1.34-7 3Zm0 4c0 1.66 3.13 3 7 3s7-1.34 7-3m-14 4c0 1.66 3.13 3 7 3 1.4 0 2.7-.18 3.8-.48M13 13.5c0 1.38 1.79 2.5 4 2.5s4-1.12 4-2.5-1.79-2.5-4-2.5-4 1.12-4 2.5Zm0 3.5c0 1.38 1.79 2.5 4 2.5s4-1.12 4-2.5",
+  Pin: "M12 21s-6-5.68-6-11a6 6 0 1 1 12 0c0 5.32-6 11-6 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
+  ChevronRight: "M9 6l6 6-6 6",
+  ChevronLeft: "M15 18l-6-6 6-6",
+  Camera: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
+  Bell: "M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Zm-4.27 13a2 2 0 0 1-3.46 0",
 };
+
+const PREFERENCE_CONFIG = [
+  {
+    key: "currency",
+    label: "Currency",
+    icon: "Coins",
+    options: ["INR (₹)", "USD ($)", "EUR (€)"],
+  },
+  {
+    key: "distance",
+    label: "Distance",
+    icon: "Pin",
+    options: ["Kilometres", "Miles"],
+  },
+  {
+    key: "economy",
+    label: "Fuel economy",
+    icon: "Fuel",
+    options: ["km/L", "L/100km", "mpg"],
+  },
+];
+
+function getInitials(firstName, lastName) {
+  const first = firstName.trim()[0] || "";
+  const last = lastName.trim()[0] || "";
+  return (first + last).toUpperCase() || "PH";
+}
+
+function ProfileAvatar({ firstName, lastName, photo, className }) {
+  const initials = getInitials(firstName, lastName);
+  const fullName = `${firstName} ${lastName}`.trim() || "PetrolHead user";
+
+  return (
+    <span className={className}>
+      {photo ? (
+        <img src={photo} alt={fullName} />
+      ) : (
+        <span>{initials}</span>
+      )}
+    </span>
+  );
+}
+
+function HeroGaugeDecoration() {
+  const ticks = Array.from({ length: 13 }, (_, i) => {
+    const angle = (-135 + i * 22.5) * (Math.PI / 180);
+    const x1 = 96 + Math.cos(angle) * 66;
+    const y1 = 96 + Math.sin(angle) * 66;
+    const x2 = 96 + Math.cos(angle) * 76;
+    const y2 = 96 + Math.sin(angle) * 76;
+    return <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} />;
+  });
+
+  return (
+    <svg
+      className="profile-hero-gauge"
+      viewBox="0 0 160 140"
+      fill="none"
+      aria-hidden="true"
+    >
+      <circle
+        cx="96"
+        cy="96"
+        r="84"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeOpacity="0.16"
+      />
+      <g stroke="currentColor" strokeWidth="1.6" strokeOpacity="0.24" strokeLinecap="round">
+        {ticks}
+      </g>
+      <line
+        x1="96"
+        y1="96"
+        x2="136"
+        y2="48"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeOpacity="0.24"
+        strokeLinecap="round"
+      />
+      <circle
+        cx="96"
+        cy="96"
+        r="8"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeOpacity="0.26"
+      />
+    </svg>
+  );
+}
 
 function Icon({ name, size = 22 }) {
   return (
@@ -66,11 +165,25 @@ function Icon({ name, size = 22 }) {
   );
 }
 
-export default function Dashboard({ route, openAccount }) {
+export default function Dashboard({ route }) {
   const [selected, select] = useState(0);
   const [logs, setLogs] = useState(() => vehicles.map((v) => v.entries));
   const [showAllHistory, setShowAllHistory] = useState(false);
+  const [profile, setProfile] = useState({
+    firstName: "Ravi",
+    lastName: "Varma",
+    photo: null,
+  });
+  const [draftProfile, setDraftProfile] = useState(profile);
+  const [preferences, setPreferences] = useState({
+    currency: "INR (₹)",
+    distance: "Kilometres",
+    economy: "km/L",
+  });
+  const [editingPrefKey, setEditingPrefKey] = useState(null);
   const formDialog = useRef(null);
+  const prefDialog = useRef(null);
+  const photoInput = useRef(null);
 
   const vehicle = vehicles[selected];
   const totals = logs.map((entries) =>
@@ -87,10 +200,65 @@ export default function Dashboard({ route, openAccount }) {
   );
   const totalsHere = totals[selected];
   const countsHere = counts[selected];
+  const isEditProfile = route === "#profile-edit";
   const active =
-    route === "#compare" ? "Compare" : route === "#overview" ? "Home" : "Garage";
+    route === "#compare"
+      ? "Compare"
+      : route === "#overview"
+        ? "Home"
+        : route === "#profile" || isEditProfile
+          ? "Profile"
+          : "Garage";
+  const stageKey = isEditProfile ? "ProfileEdit" : active;
   const entriesHere = logs[selected];
   const visibleEntries = showAllHistory ? entriesHere : entriesHere.slice(0, 4);
+  const editingPref = PREFERENCE_CONFIG.find((p) => p.key === editingPrefKey);
+
+  function openEditProfile() {
+    setDraftProfile(profile);
+    window.location.hash = "#profile-edit";
+  }
+
+  function handlePhotoChange(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setDraftProfile((prev) => ({ ...prev, photo: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+    event.target.value = "";
+  }
+
+  function saveProfile(event) {
+    event.preventDefault();
+    const firstName = draftProfile.firstName.trim() || profile.firstName;
+    const lastName = draftProfile.lastName.trim() || profile.lastName;
+    setProfile({
+      firstName,
+      lastName,
+      photo: draftProfile.photo,
+    });
+    window.location.hash = "#profile";
+  }
+
+  function cancelEditProfile() {
+    setDraftProfile(profile);
+    window.location.hash = "#profile";
+  }
+
+  function openPreferencePicker(key) {
+    setEditingPrefKey(key);
+    prefDialog.current?.showModal();
+  }
+
+  function selectPreference(key, value) {
+    setPreferences((prev) => ({ ...prev, [key]: value }));
+    prefDialog.current?.close();
+    setEditingPrefKey(null);
+  }
 
   function addExpense(event) {
     event.preventDefault();
@@ -112,11 +280,17 @@ export default function Dashboard({ route, openAccount }) {
   }
 
   return (
-    <div className={"workspace view-" + active.toLowerCase()}>
+    <div
+      className={
+        "workspace view-" +
+        active.toLowerCase() +
+        (isEditProfile ? " is-profile-edit" : "")
+      }
+    >
       {/* Desktop Top Navigation */}
       <header className="desktop-bar">
         <a className="desk-brand" href="#home" aria-label="PetrolHead landing page">
-          <span className="desk-logo-mark">
+          <span className="tw:inline-flex tw:text-[#e0563c]">
             <Icon name="Gauge" size={20} />
           </span>
           <strong>PetrolHead</strong>
@@ -132,74 +306,120 @@ export default function Dashboard({ route, openAccount }) {
           <a href="#compare" aria-current={active === "Compare" ? "page" : undefined}>
             Compare
           </a>
+          <a href="#profile" aria-current={active === "Profile" ? "page" : undefined}>
+            Profile
+          </a>
         </nav>
 
-        <button
-          type="button"
-          className="avatar-btn"
-          onClick={openAccount}
-          aria-label="Profile"
+        <a
+          href="#profile"
+          className={
+            "avatar-btn" + (active === "Profile" ? " is-active" : "")
+          }
+          aria-label="My profile"
         >
-          RV
-        </button>
+          <ProfileAvatar
+            firstName={profile.firstName}
+            lastName={profile.lastName}
+            photo={profile.photo}
+            className="avatar-btn-inner"
+          />
+        </a>
       </header>
 
       {/* Mobile Top Bar */}
       <header className="appbar">
-        <a href="#home" aria-label="PetrolHead landing page">
-          &#8592;
-        </a>
-        <strong>
-          {active === "Compare" ? "Compare vehicles" : "PetrolHead"}
-        </strong>
-        <button type="button" onClick={openAccount} aria-label="Profile">
-          <Icon name="Profile" />
-        </button>
+        {isEditProfile ? (
+          <>
+            <a href="#profile" aria-label="Back to profile">
+              <Icon name="ChevronLeft" size={24} />
+            </a>
+            <strong>Edit profile</strong>
+            <span aria-hidden="true" />
+          </>
+        ) : (
+          <>
+            <a href="#home" aria-label="PetrolHead landing page">
+              &#8592;
+            </a>
+            <strong>
+              {active === "Compare" ? "Compare vehicles" : "PetrolHead"}
+            </strong>
+            <a href="#profile" aria-label="Profile">
+              <Icon name={active === "Profile" ? "Bell" : "Profile"} />
+            </a>
+          </>
+        )}
       </header>
 
       <main className="app-content">
-        {active === "Garage" && (
-          <section className="garage-page">
-            <div className="page-head">
-              <h1>My garage</h1>
-              <button
-                type="button"
-                className="plus-btn"
-                aria-label="Add expense"
-                onClick={() => formDialog.current.showModal()}
-              >
-                +
-              </button>
-            </div>
-            <div className="fleet">
-              {vehicles.map((v, i) => (
-                <a
-                  href="#overview"
-                  key={v.name}
-                  className={i === selected ? "is-selected" : undefined}
-                  onClick={() => select(i)}
+        <div className="view-stage" key={stageKey}>
+          {active === "Garage" && (
+            <section className="garage-page">
+              <div className="tw:mb-6 tw:flex tw:items-center tw:justify-between tw:gap-4">
+                <h1 className="tw:text-[clamp(30px,3vw,40px)] tw:font-extrabold tw:tracking-[-0.035em] tw:leading-[1.08]">
+                  My garage
+                </h1>
+                <button
+                  type="button"
+                  className="tw:inline-grid tw:size-11 tw:shrink-0 tw:place-items-center tw:rounded-full
+                    tw:[border:0] tw:bg-[#ff7155] tw:p-0 tw:text-white tw:[box-shadow:0_8px_20px_rgba(255,113,85,0.35)]
+                    tw:[transition:transform_0.16s_ease,opacity_0.16s_ease]
+                    tw:[&:hover:not(:active)]:[transform:translateY(-1px)] tw:[&:hover]:opacity-[0.94]
+                    tw:active:[transform:scale(0.94)]"
+                  aria-label="Add expense"
+                  onClick={() => formDialog.current.showModal()}
                 >
-                  <img src={v.image} alt={v.name} />
-                  <div className="fleet-meta">
-                    <strong>{v.name}</strong>
-                    <div className="fleet-specs">
-                      <span className="fuel-pill">
-                        <Icon name="Fuel" size={14} /> Petrol
-                      </span>
-                      <span className="mileage-val">{v.mileage} km/L</span>
+                  <Icon name="Plus" size={20} />
+                </button>
+              </div>
+              <div className="tw:grid tw:grid-cols-[1fr_1fr] tw:gap-[18px]
+                tw:dashboard-mobile:grid-cols-[1fr] tw:dashboard-mobile:gap-3.5">
+                {vehicles.map((v, i) => (
+                  <a
+                    href="#overview"
+                    key={v.name}
+                    className="tw:overflow-hidden tw:rounded-[22px] tw:border tw:border-[#e6e8ee] tw:bg-white
+                      tw:px-6 tw:py-5 tw:text-(--ink) tw:[box-shadow:0_6px_20px_rgba(23,31,49,0.04)]
+                      tw:[transition:transform_0.2s_ease,box-shadow_0.2s_ease,border-color_0.2s_ease]
+                      tw:[&:hover]:[transform:translateY(-2px)] tw:[&:hover]:[box-shadow:0_12px_28px_rgba(23,31,49,0.08)]
+                      tw:dashboard-mobile:border-[rgba(255,255,255,0.08)]
+                      tw:dashboard-mobile:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]
+                      tw:dashboard-mobile:[&:hover]:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]"
+                    onClick={() => select(i)}
+                  >
+                    <img
+                      className="tw:h-[clamp(180px,22vw,270px)] tw:w-full tw:object-contain tw:[transform:scale(1.08)]
+                        tw:dashboard-mobile:h-[clamp(160px,46vw,240px)]"
+                      src={v.image}
+                      alt={v.name}
+                    />
+                    <div className="tw:mt-2 tw:flex tw:items-center tw:justify-between tw:gap-3">
+                      <strong className="tw:text-[clamp(19px,1.8vw,24px)] tw:font-extrabold tw:tracking-[-0.025em]">
+                        {v.name}
+                      </strong>
+                      <div className="tw:flex tw:items-center tw:gap-3">
+                        <span className="tw:inline-flex tw:items-center tw:gap-1.5 tw:rounded-lg
+                          tw:border tw:border-[#e2e5eb] tw:px-[11px] tw:py-[5px] tw:text-[14px]
+                          tw:font-semibold tw:text-[#363d4a]">
+                          <Icon name="Fuel" size={14} /> Petrol
+                        </span>
+                        <span className="tw:text-[16px] tw:font-bold">
+                          {v.mileage} km/L
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
 
         {active === "Home" && (
           <section className="overview-page">
             <div className="overview-head">
               <h1>Garage overview</h1>
-              <div className="overview-pills">
+              <div className="tw:flex tw:items-center tw:gap-3">
                 <select
                   id="overview-vehicle-select"
                   name="vehicle"
@@ -218,8 +438,9 @@ export default function Dashboard({ route, openAccount }) {
               </div>
             </div>
 
-            <div className="bento-grid">
-              <div className="bento-main">
+            <div className="tw:grid tw:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] tw:items-stretch
+              tw:gap-5 tw:dashboard-compact:grid-cols-[1fr]">
+              <div className="tw:grid tw:gap-4">
                 <section className="detail">
                   <div className="detail-select-wrap">
                     <select
@@ -248,7 +469,7 @@ export default function Dashboard({ route, openAccount }) {
                     alt={vehicle.name}
                   />
 
-                  <div className="expense-body">
+                  <div className="tw:relative tw:z-2">
                     <span className="expense-kicker">Monthly expenses</span>
                     <strong className="expense-total">
                       {rupees.format(totalsHere.Petrol + totalsHere.Service)}
@@ -417,7 +638,199 @@ export default function Dashboard({ route, openAccount }) {
               ))}
             </div>
           </section>
+          )}
+        {active === "Profile" && !isEditProfile && (
+          <section className="profile-page">
+            <div className="page-head">
+              <h1>My profile</h1>
+            </div>
+
+            <div className="profile-hero">
+              <ProfileAvatar
+                firstName={profile.firstName}
+                lastName={profile.lastName}
+                photo={profile.photo}
+                className="profile-avatar"
+              />
+              <div className="profile-hero-divider" aria-hidden="true" />
+              <div className="profile-hero-info">
+                <h2>{`${profile.firstName} ${profile.lastName}`.trim()}</h2>
+                <button
+                  type="button"
+                  className="edit-profile-btn"
+                  onClick={openEditProfile}
+                >
+                  Edit profile
+                </button>
+              </div>
+              <HeroGaugeDecoration />
+            </div>
+
+            <div className="profile-grid">
+              <section className="profile-card">
+                <div className="profile-card-head">
+                  <h2>My garage</h2>
+                  <span className="vehicle-count-pill">
+                    {vehicles.length} {vehicles.length === 1 ? "vehicle" : "vehicles"}
+                  </span>
+                </div>
+                <div className="profile-garage-list">
+                  {vehicles.map((v, i) => (
+                    <a
+                      href="#overview"
+                      key={v.name}
+                      className="profile-garage-row"
+                      onClick={() => select(i)}
+                    >
+                      <div className="profile-garage-img-wrap">
+                        <img src={v.image} alt={v.name} />
+                      </div>
+                      <div className="profile-garage-name">
+                        <strong>{v.name}</strong>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </section>
+
+              <section className="profile-card">
+                <div className="profile-card-head">
+                  <h2>Preferences</h2>
+                </div>
+                <div className="preferences-list">
+                  {PREFERENCE_CONFIG.map((item) => (
+                    <button
+                      type="button"
+                      key={item.key}
+                      className="preference-row"
+                      onClick={() => openPreferencePicker(item.key)}
+                    >
+                      <span className="preference-label">
+                        <span className="preference-icon">
+                          <Icon name={item.icon} size={22} />
+                        </span>
+                        <span>{item.label}</span>
+                      </span>
+                      <span className="preference-value">
+                        <span>{preferences[item.key]}</span>
+                        <Icon name="ChevronRight" size={18} />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </section>
+            </div>
+          </section>
         )}
+
+        {isEditProfile && (
+          <section className="edit-profile-page">
+            <div className="edit-profile-head">
+              <a href="#profile" className="edit-back-link" aria-label="Back to profile">
+                <Icon name="ChevronLeft" size={22} />
+              </a>
+              <h1>Edit profile</h1>
+            </div>
+
+            <form className="edit-profile-form" onSubmit={saveProfile}>
+              <div className="edit-avatar-block">
+                <button
+                  type="button"
+                  className="edit-avatar-trigger"
+                  onClick={() => photoInput.current?.click()}
+                  aria-label="Change profile photo"
+                >
+                  <ProfileAvatar
+                    firstName={draftProfile.firstName}
+                    lastName={draftProfile.lastName}
+                    photo={draftProfile.photo}
+                    className="edit-avatar-circle"
+                  />
+                  <span className="edit-camera-badge" aria-hidden="true">
+                    <Icon name="Camera" size={18} />
+                  </span>
+                </button>
+                <input
+                  ref={photoInput}
+                  type="file"
+                  accept="image/*"
+                  className="tw:sr-only"
+                  onChange={handlePhotoChange}
+                />
+                <div className="edit-photo-actions">
+                  <button
+                    type="button"
+                    className="change-photo-btn"
+                    onClick={() => photoInput.current?.click()}
+                  >
+                    Change photo
+                  </button>
+                  {draftProfile.photo && (
+                    <button
+                      type="button"
+                      className="remove-photo-btn"
+                      onClick={() =>
+                        setDraftProfile((prev) => ({ ...prev, photo: null }))
+                      }
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="profile-card edit-details-card">
+                <h2>Personal details</h2>
+                <label htmlFor="profile-first-name">
+                  <span>First name</span>
+                  <input
+                    id="profile-first-name"
+                    name="firstName"
+                    type="text"
+                    value={draftProfile.firstName}
+                    onChange={(e) =>
+                      setDraftProfile((prev) => ({
+                        ...prev,
+                        firstName: e.target.value,
+                      }))
+                    }
+                    required
+                  />
+                </label>
+                <label htmlFor="profile-last-name">
+                  <span>Last name</span>
+                  <input
+                    id="profile-last-name"
+                    name="lastName"
+                    type="text"
+                    value={draftProfile.lastName}
+                    onChange={(e) =>
+                      setDraftProfile((prev) => ({
+                        ...prev,
+                        lastName: e.target.value,
+                      }))
+                    }
+                    required
+                  />
+                </label>
+              </div>
+
+              <div className="edit-actions">
+                <button type="submit" className="save-profile-btn">
+                  Save changes
+                </button>
+                <button
+                  type="button"
+                  className="cancel-profile-btn"
+                  onClick={cancelEditProfile}
+                >
+                  Cancel
+                </button>
+              </div>
+            </form>
+          </section>
+        )}
+        </div>
       </main>
 
       <nav className="dock" aria-label="Dashboard navigation">
@@ -425,6 +838,7 @@ export default function Dashboard({ route, openAccount }) {
           ["Home", "#overview"],
           ["Garage", "#garage"],
           ["Compare", "#compare"],
+          ["Profile", "#profile"],
         ].map(([name, href]) => (
           <a
             key={name}
@@ -433,13 +847,46 @@ export default function Dashboard({ route, openAccount }) {
             aria-current={name === active ? "page" : undefined}
           >
             <Icon name={name} />
-            {name === active && name}
+            <span className="dock-label">
+              <span>{name}</span>
+            </span>
           </a>
         ))}
-        <button type="button" onClick={openAccount} aria-label="Profile">
-          <Icon name="Profile" />
-        </button>
       </nav>
+
+      <dialog ref={prefDialog} onClose={() => setEditingPrefKey(null)}>
+        {editingPref && (
+          <div className="pref-modal">
+            <h2>{editingPref.label}</h2>
+            <p>Choose your preferred {editingPref.label.toLowerCase()} format.</p>
+            <div className="pref-options">
+              {editingPref.options.map((option) => (
+                <button
+                  type="button"
+                  key={option}
+                  className={
+                    "pref-option-btn" +
+                    (preferences[editingPref.key] === option ? " is-selected" : "")
+                  }
+                  onClick={() => selectPreference(editingPref.key, option)}
+                >
+                  <span>{option}</span>
+                  {preferences[editingPref.key] === option && (
+                    <span className="pref-check">Active</span>
+                  )}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              className="cancel-btn"
+              onClick={() => prefDialog.current?.close()}
+            >
+              Cancel
+            </button>
+          </div>
+        )}
+      </dialog>
 
       <dialog ref={formDialog}>
         <form className="expense-form" onSubmit={addExpense}>
