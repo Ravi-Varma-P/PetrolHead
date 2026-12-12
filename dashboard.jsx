@@ -53,7 +53,73 @@ const icons = {
   ChevronLeft: "M15 18l-6-6 6-6",
   Camera: "M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
   Bell: "M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9Zm-4.27 13a2 2 0 0 1-3.46 0",
+  Calendar: "M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z",
+  ChevronDown: "M6 9l6 6 6-6",
+  ChevronUp: "M18 15l-6-6-6 6",
+  Close: "M18 6 6 18M6 6l12 12",
+  Notes: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h5",
 };
+
+const EXPENSE_CATEGORIES = [
+  "Service",
+  "Insurance",
+  "Repairs",
+  "Accessories",
+  "Parking & Tolls",
+  "Wash & Detailing",
+  "Other",
+];
+
+const DEFAULT_EXPENSE_DATE = "2026-12-11";
+
+function createInitialExpenseForm(vehicleIndex = 0) {
+  return {
+    vehicleIndex,
+    tab: "fuel",
+    date: DEFAULT_EXPENSE_DATE,
+    amount: "",
+    litres: "",
+    pricePerLitre: "",
+    calcOrder: [],
+    calculatedField: null,
+    trackMileageOpen: true,
+    odometer: "",
+    fullTank: true,
+    category: "Service",
+    expenseAmount: "",
+    moreDetailsOpen: false,
+    notes: "",
+  };
+}
+
+function formatShortDate(isoDate) {
+  if (!isoDate) return "11 Dec 2026";
+  const [year, month, day] = isoDate.split("-").map(Number);
+  if (!year || !month || !day) return isoDate;
+  const dateObj = new Date(Date.UTC(year, month - 1, day));
+  return dateObj.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+function formatDayMonth(isoDate) {
+  if (!isoDate) return "11 Dec";
+  const [year, month, day] = isoDate.split("-").map(Number);
+  if (!year || !month || !day) return "11 Dec";
+  const dateObj = new Date(Date.UTC(year, month - 1, day));
+  return dateObj.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+}
+
+function formatCalcValue(num) {
+  return String(Math.round(num * 100) / 100);
+}
 
 const PREFERENCE_CONFIG = [
   {
@@ -165,6 +231,55 @@ function Icon({ name, size = 22 }) {
   );
 }
 
+function Advisor({ route, selected, select, entries }) {
+  const [months, setMonths] = useState(12);
+  const [switchCost, setSwitchCost] = useState("");
+  const [monthlyCost, setMonthlyCost] = useState("");
+  const forecast = route === "#advisor-cost";
+  const monthTotals = new Map();
+  for (const [, , amount, meta] of entries) {
+    const month = (meta?.date || DEFAULT_EXPENSE_DATE).slice(0, 7);
+    monthTotals.set(month, (monthTotals.get(month) || 0) + amount);
+  }
+  const monthly = [...monthTotals.values()].reduce((sum, cost) => sum + cost, 0) / (monthTotals.size || 1);
+  const keep = monthly * months;
+  const replace = Number(switchCost) + Number(monthlyCost) * months;
+  const ready = [switchCost, monthlyCost].every(value => value !== "" && Number.isFinite(Number(value)) && Number(value) >= 0);
+
+  return (
+    <section className="ph-advisor">
+      <a href="#overview">&lsaquo; Garage overview</a>
+      <h1>AI Advisor</h1>
+      <nav className="advisor-options" aria-label="Advisor tools">
+        <a href="#advisor-cost" aria-current={forecast ? "page" : undefined}>Future Cost Prediction</a>
+        <a href="#advisor-replace" aria-current={!forecast ? "page" : undefined}>Keep or Replace</a>
+      </nav>
+      <div className="advisor-panel">
+        <h2>{forecast ? "Future Cost Prediction" : "Keep or Replace"}</h2>
+        <div className="advisor-fields">
+          <label>Vehicle<select value={selected} onChange={e => select(Number(e.target.value))}>
+            {vehicles.map((v, i) => <option key={v.name} value={i}>{v.name}</option>)}
+          </select></label>
+          <label>Planning period<select value={months} onChange={e => setMonths(Number(e.target.value))}>
+            {[3, 6, 12, 24, 36].map(n => <option key={n} value={n}>{n} months</option>)}
+          </select></label>
+        </div>
+        <p>Logged expenses average <b>{rupees.format(monthly)}</b> per month across {monthTotals.size} {monthTotals.size === 1 ? "month" : "months"} with entries. Partial months count as full months.</p>
+        {!forecast && <div className="advisor-fields">
+          <label>Replacement price after selling yours (INR)<input type="number" min="0" step="any" placeholder="Enter amount" value={switchCost} onChange={e => setSwitchCost(e.target.value)} /></label>
+          <label>Replacement running costs per month (INR)<input type="number" min="0" step="any" placeholder="Enter amount" value={monthlyCost} onChange={e => setMonthlyCost(e.target.value)} /></label>
+        </div>}
+        <div className="advisor-result" aria-live="polite">
+          <span>{forecast ? "Estimated running costs" : "Cost to keep"} over {months} months</span>
+          <strong>{rupees.format(keep)}</strong>
+          {!forecast && (ready ? <p>Replacing would cost <b>{rupees.format(replace)}</b> over this period. {keep === replace ? "Both options cost the same." : (keep < replace ? "Keeping" : "Replacing") + " saves " + rupees.format(Math.abs(keep - replace)) + "."}</p> : <p>Enter both replacement costs as zero or more to compare.</p>)}
+        </div>
+        <small>{forecast ? "Assumes spending continues at the recorded monthly average." : "Compares cash outlay. Financing and vehicle values at the end of the period are excluded."}</small>
+      </div>
+    </section>
+  );
+}
+
 export default function Dashboard({ route }) {
   const [selected, select] = useState(0);
   const [logs, setLogs] = useState(() => vehicles.map((v) => v.entries));
@@ -181,30 +296,50 @@ export default function Dashboard({ route }) {
     economy: "km/L",
   });
   const [editingPrefKey, setEditingPrefKey] = useState(null);
+  const [expenseForm, setExpenseForm] = useState(() => createInitialExpenseForm(0));
   const formDialog = useRef(null);
   const prefDialog = useRef(null);
   const photoInput = useRef(null);
+  const dateInputRef = useRef(null);
 
   const vehicle = vehicles[selected];
   const totals = logs.map((entries) =>
     entries.reduce(
-      (sum, [kind, , amount]) => ({ ...sum, [kind]: sum[kind] + amount }),
+      (sum, [kind, , amount]) => {
+        const bucket = kind === "Petrol" ? "Petrol" : "Service";
+        return { ...sum, [bucket]: sum[bucket] + amount };
+      },
       { Petrol: 0, Service: 0 }
     )
   );
   const counts = logs.map((entries) =>
     entries.reduce(
-      (sum, [kind]) => ({ ...sum, [kind]: sum[kind] + 1 }),
+      (sum, [kind]) => {
+        const bucket = kind === "Petrol" ? "Petrol" : "Service";
+        return { ...sum, [bucket]: sum[bucket] + 1 };
+      },
       { Petrol: 0, Service: 0 }
     )
   );
+  const litresTotals = logs.map((entries, idx) =>
+    vehicles[idx].litres +
+    entries.reduce((sum, [, , , meta]) => sum + (meta?.litres || 0), 0)
+  );
   const totalsHere = totals[selected];
   const countsHere = counts[selected];
+  const litresHere = litresTotals[selected];
+  const currencySymbol = preferences.currency.includes("$")
+    ? "$"
+    : preferences.currency.includes("€")
+      ? "€"
+      : "₹";
+  const distanceUnit = preferences.distance === "Miles" ? "mi" : "km";
   const isEditProfile = route === "#profile-edit";
+  const isAdvisor = route === "#advisor-cost" || route === "#advisor-replace";
   const active =
     route === "#compare"
       ? "Compare"
-      : route === "#overview"
+      : route === "#overview" || isAdvisor
         ? "Home"
         : route === "#profile" || isEditProfile
           ? "Profile"
@@ -260,23 +395,98 @@ export default function Dashboard({ route }) {
     setEditingPrefKey(null);
   }
 
+  function openExpenseModal() {
+    setExpenseForm(createInitialExpenseForm(selected));
+    formDialog.current?.showModal();
+  }
+
+  function updateFuelField(field, rawValue) {
+    setExpenseForm((prev) => {
+      const next = { ...prev, [field]: rawValue };
+      const cleanedOrder = prev.calcOrder.filter((k) => k !== field);
+
+      if (rawValue === "") {
+        if (prev.calculatedField && prev.calculatedField !== field) {
+          next[prev.calculatedField] = "";
+        }
+        next.calcOrder = cleanedOrder;
+        next.calculatedField = null;
+        return next;
+      }
+
+      const nextOrder = [field, ...cleanedOrder].slice(0, 2);
+      next.calcOrder = nextOrder;
+
+      if (nextOrder.length < 2) {
+        next.calculatedField = null;
+        return next;
+      }
+
+      const has = (k) => nextOrder.includes(k);
+      const a = Number(next.amount);
+      const l = Number(next.litres);
+      const p = Number(next.pricePerLitre);
+
+      if (has("amount") && has("litres")) {
+        if (a > 0 && l > 0) {
+          next.pricePerLitre = formatCalcValue(a / l);
+          next.calculatedField = "pricePerLitre";
+        } else {
+          next.calculatedField = null;
+        }
+      } else if (has("litres") && has("pricePerLitre")) {
+        if (l > 0 && p > 0) {
+          next.amount = formatCalcValue(l * p);
+          next.calculatedField = "amount";
+        } else {
+          next.calculatedField = null;
+        }
+      } else if (has("amount") && has("pricePerLitre")) {
+        if (a > 0 && p > 0) {
+          next.litres = formatCalcValue(a / p);
+          next.calculatedField = "litres";
+        } else {
+          next.calculatedField = null;
+        }
+      }
+
+      return next;
+    });
+  }
+
   function addExpense(event) {
     event.preventDefault();
-    const fields = new FormData(event.currentTarget);
-    const entry = [
-      fields.get("kind"),
-      Number(fields.get("day")),
-      Number(fields.get("amount")),
-    ];
+    const day = Number(expenseForm.date.split("-")[2]) || 11;
+    const dateLabel = formatDayMonth(expenseForm.date);
+    const isFuel = expenseForm.tab === "fuel";
+    const rawAmount = isFuel
+      ? Number(expenseForm.amount)
+      : Number(expenseForm.expenseAmount);
+
+    if (!rawAmount || rawAmount <= 0) return;
+
+    const kind = isFuel ? "Petrol" : expenseForm.category;
+    const meta = {
+      date: expenseForm.date,
+      dateLabel,
+      litres: isFuel && Number(expenseForm.litres) > 0 ? Number(expenseForm.litres) : 0,
+      odometer: expenseForm.odometer ? Number(expenseForm.odometer) : null,
+      fullTank: isFuel ? expenseForm.fullTank : false,
+      notes: !isFuel ? expenseForm.notes.trim() : "",
+    };
+
+    const entry = [kind, day, rawAmount, meta];
+    const targetIdx = expenseForm.vehicleIndex;
+
     setLogs((previous) =>
       previous.map((list, index) =>
-        index === selected
+        index === targetIdx
           ? [entry, ...list].sort((a, b) => b[1] - a[1])
           : list
       )
     );
-    formDialog.current.close();
-    event.currentTarget.reset();
+    select(targetIdx);
+    formDialog.current?.close();
   }
 
   return (
@@ -368,7 +578,7 @@ export default function Dashboard({ route }) {
                     tw:[&:hover:not(:active)]:[transform:translateY(-1px)] tw:[&:hover]:opacity-[0.94]
                     tw:active:[transform:scale(0.94)]"
                   aria-label="Add expense"
-                  onClick={() => formDialog.current.showModal()}
+                  onClick={openExpenseModal}
                 >
                   <Icon name="Plus" size={20} />
                 </button>
@@ -415,7 +625,8 @@ export default function Dashboard({ route }) {
             </section>
           )}
 
-        {active === "Home" && (
+        {isAdvisor && <Advisor route={route} selected={selected} select={select} entries={entriesHere} />}
+        {active === "Home" && !isAdvisor && (
           <section className="overview-page">
             <div className="overview-head">
               <h1>Garage overview</h1>
@@ -493,13 +704,14 @@ export default function Dashboard({ route }) {
                     <button
                       type="button"
                       className="add"
-                      onClick={() => formDialog.current.showModal()}
+                      onClick={openExpenseModal}
                     >
                       + Add expense
                     </button>
                   </div>
                 </section>
 
+                <a className="advisor-entry" href="#advisor-cost"><Icon name="Gauge" /><span><strong>AI Advisor</strong><small>Forecast costs or compare a replacement</small></span><Icon name="ChevronRight" /></a>
                 <div className="split-costs">
                   <div className="cost-tile">
                     <div className="tile-icon">
@@ -510,7 +722,7 @@ export default function Dashboard({ route }) {
                       <strong>{rupees.format(totalsHere.Petrol)}</strong>
                     </div>
                     <span className="tile-sub">
-                      {vehicle.litres} L of petrol
+                      {litresHere} L of petrol
                     </span>
                   </div>
                   <div className="cost-tile">
@@ -532,18 +744,18 @@ export default function Dashboard({ route }) {
               <section className="recent">
                 <h2>Recent expenses</h2>
                 <div className="recent-list">
-                  {visibleEntries.map(([kind, day, amount], i) => (
+                  {visibleEntries.map(([kind, day, amount, meta], i) => (
                     <div className="line" key={`${kind}-${day}-${i}`}>
                       <span className="recent-item">
                         <span className="recent-icon">
                           <Icon
-                            name={kind === "Service" ? "Service" : "Fuel"}
+                            name={kind === "Petrol" ? "Fuel" : "Service"}
                             size={20}
                           />
                         </span>
                         <span>
                           <strong>{kind}</strong>
-                          <small>{day} Dec</small>
+                          <small>{meta?.dateLabel || `${day} Dec`}</small>
                         </span>
                       </span>
                       <b className="recent-amt">{rupees.format(amount)}</b>
@@ -562,7 +774,7 @@ export default function Dashboard({ route }) {
                   <button
                     type="button"
                     className="history-toggle"
-                    onClick={() => formDialog.current.showModal()}
+                    onClick={openExpenseModal}
                   >
                     + Log new entry
                   </button>
@@ -623,7 +835,7 @@ export default function Dashboard({ route }) {
 
               {[
                 ["Mileage", vehicles.map((v) => v.mileage + " km/L")],
-                ["Fuel used", vehicles.map((v) => v.litres + " L")],
+                ["Fuel used", litresTotals.map((l) => l + " L")],
                 ["Fuel cost", totals.map((t) => rupees.format(t.Petrol))],
                 ["Service", totals.map((t) => rupees.format(t.Service))],
               ].map(([label, values]) => (
@@ -888,48 +1100,360 @@ export default function Dashboard({ route }) {
         )}
       </dialog>
 
-      <dialog ref={formDialog}>
-        <form className="expense-form" onSubmit={addExpense}>
-          <h2>Add expense</h2>
-          <p>{vehicle.name} · December 2026</p>
-          <label htmlFor="expense-kind">
-            Type
-            <select id="expense-kind" name="kind">
-              <option>Petrol</option>
-              <option>Service</option>
+      <dialog ref={formDialog} className="expense-sheet">
+        <div className="expense-sheet-handle" aria-hidden="true" />
+        <form className="expense-sheet-form" onSubmit={addExpense}>
+          <div className="expense-sheet-head">
+            <h2>Add expense</h2>
+            <button
+              type="button"
+              className="expense-sheet-close"
+              onClick={() => formDialog.current?.close()}
+              aria-label="Close"
+            >
+              <Icon name="Close" size={20} />
+            </button>
+          </div>
+
+          <label className="sheet-vehicle-box" htmlFor="expense-vehicle">
+            <img
+              src={vehicles[expenseForm.vehicleIndex].image}
+              alt=""
+              className="sheet-vehicle-thumb"
+            />
+            <select
+              id="expense-vehicle"
+              value={expenseForm.vehicleIndex}
+              onChange={(e) =>
+                setExpenseForm((prev) => ({
+                  ...prev,
+                  vehicleIndex: Number(e.target.value),
+                }))
+              }
+            >
+              {vehicles.map((v, i) => (
+                <option key={v.name} value={i}>
+                  {v.name}
+                </option>
+              ))}
             </select>
+            <span className="sheet-chevron" aria-hidden="true">
+              <Icon name="ChevronDown" size={18} />
+            </span>
           </label>
-          <label htmlFor="expense-day">
-            Day in December
-            <input
-              id="expense-day"
-              name="day"
-              type="number"
-              min="1"
-              max="31"
-              defaultValue="9"
-              required
-            />
-          </label>
-          <label htmlFor="expense-amount">
-            Amount (₹)
-            <input
-              id="expense-amount"
-              name="amount"
-              type="number"
-              min=".01"
-              step=".01"
-              required
-            />
-          </label>
-          <button className="add">Save expense</button>
-          <button
-            type="button"
-            className="cancel-btn"
-            onClick={() => formDialog.current.close()}
+
+          <div className="sheet-tabs" role="tablist" aria-label="Expense type">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={expenseForm.tab === "fuel"}
+              className={
+                "sheet-tab" + (expenseForm.tab === "fuel" ? " is-active" : "")
+              }
+              onClick={() =>
+                setExpenseForm((prev) => ({ ...prev, tab: "fuel" }))
+              }
+            >
+              Fuel fill
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={expenseForm.tab === "expense"}
+              className={
+                "sheet-tab" + (expenseForm.tab === "expense" ? " is-active" : "")
+              }
+              onClick={() =>
+                setExpenseForm((prev) => ({ ...prev, tab: "expense" }))
+              }
+            >
+              Vehicle expense
+            </button>
+          </div>
+
+          <div
+            className="sheet-date-row"
+            onClick={() => dateInputRef.current?.showPicker?.() || dateInputRef.current?.focus()}
           >
-            Cancel
-          </button>
+            <span className="sheet-date-label">
+              <Icon name="Calendar" size={19} />
+              <span>Date</span>
+            </span>
+            <span className="sheet-date-value">
+              {formatShortDate(expenseForm.date)}
+            </span>
+            <input
+              ref={dateInputRef}
+              id="expense-date"
+              type="date"
+              value={expenseForm.date}
+              aria-label="Expense date"
+              className="sheet-date-input"
+              onChange={(e) =>
+                setExpenseForm((prev) => ({ ...prev, date: e.target.value }))
+              }
+            />
+          </div>
+
+          {expenseForm.tab === "fuel" ? (
+            <div className="sheet-tab-panel">
+              <label className="sheet-field" htmlFor="fuel-amount">
+                <span className="sheet-field-top">
+                  <span>Amount ({currencySymbol})</span>
+                  {expenseForm.calculatedField === "amount" && (
+                    <span className="calculated-pill">Calculated</span>
+                  )}
+                </span>
+                <input
+                  id="fuel-amount"
+                  type="number"
+                  min="0.01"
+                  step="any"
+                  placeholder="1,020"
+                  value={expenseForm.amount}
+                  onChange={(e) => updateFuelField("amount", e.target.value)}
+                  required
+                />
+              </label>
+
+              <div className="sheet-two-col">
+                <label className="sheet-field" htmlFor="fuel-litres">
+                  <span className="sheet-field-top">
+                    <span>Litres (L)</span>
+                    {expenseForm.calculatedField === "litres" && (
+                      <span className="calculated-pill">Calculated</span>
+                    )}
+                  </span>
+                  <input
+                    id="fuel-litres"
+                    type="number"
+                    min="0.01"
+                    step="any"
+                    placeholder="10"
+                    value={expenseForm.litres}
+                    onChange={(e) => updateFuelField("litres", e.target.value)}
+                  />
+                </label>
+
+                <label className="sheet-field" htmlFor="fuel-price">
+                  <span className="sheet-field-top">
+                    <span>Price per litre ({currencySymbol})</span>
+                    {expenseForm.calculatedField === "pricePerLitre" && (
+                      <span className="calculated-pill">Calculated</span>
+                    )}
+                  </span>
+                  <input
+                    id="fuel-price"
+                    type="number"
+                    min="0.01"
+                    step="any"
+                    placeholder="102"
+                    value={expenseForm.pricePerLitre}
+                    onChange={(e) =>
+                      updateFuelField("pricePerLitre", e.target.value)
+                    }
+                  />
+                </label>
+              </div>
+
+              <p className="sheet-helper-text">
+                Enter any two to calculate the third.
+              </p>
+
+              <div className="sheet-accordion">
+                <button
+                  type="button"
+                  className="sheet-accordion-toggle"
+                  aria-expanded={expenseForm.trackMileageOpen}
+                  onClick={() =>
+                    setExpenseForm((prev) => ({
+                      ...prev,
+                      trackMileageOpen: !prev.trackMileageOpen,
+                    }))
+                  }
+                >
+                  <span className="sheet-accordion-title">
+                    <Icon name="Gauge" size={19} />
+                    <span>Track mileage</span>
+                  </span>
+                  <Icon
+                    name={expenseForm.trackMileageOpen ? "ChevronUp" : "ChevronDown"}
+                    size={18}
+                  />
+                </button>
+
+                {expenseForm.trackMileageOpen && (
+                  <div className="sheet-accordion-body">
+                    <label className="sheet-field" htmlFor="fuel-odometer">
+                      <span className="sheet-field-top">
+                        <span>Odometer ({distanceUnit})</span>
+                      </span>
+                      <input
+                        id="fuel-odometer"
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder="12,121"
+                        value={expenseForm.odometer}
+                        onChange={(e) =>
+                          setExpenseForm((prev) => ({
+                            ...prev,
+                            odometer: e.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+
+                    <div className="sheet-switch-row">
+                      <span>Filled to full tank</span>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={expenseForm.fullTank}
+                        aria-label="Filled to full tank"
+                        className={
+                          "sheet-switch" + (expenseForm.fullTank ? " is-on" : "")
+                        }
+                        onClick={() =>
+                          setExpenseForm((prev) => ({
+                            ...prev,
+                            fullTank: !prev.fullTank,
+                          }))
+                        }
+                      >
+                        <span className="sheet-switch-knob" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <button type="submit" className="sheet-submit-btn">
+                Save fuel fill
+              </button>
+            </div>
+          ) : (
+            <div className="sheet-tab-panel">
+              <label className="sheet-field sheet-select-field" htmlFor="expense-category">
+                <span className="sheet-field-top">
+                  <span>Category</span>
+                </span>
+                <div className="sheet-select-wrap">
+                  <select
+                    id="expense-category"
+                    value={expenseForm.category}
+                    onChange={(e) =>
+                      setExpenseForm((prev) => ({
+                        ...prev,
+                        category: e.target.value,
+                      }))
+                    }
+                  >
+                    {EXPENSE_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="sheet-chevron" aria-hidden="true">
+                    <Icon name="ChevronDown" size={18} />
+                  </span>
+                </div>
+              </label>
+
+              <label className="sheet-field" htmlFor="vehicle-expense-amount">
+                <span className="sheet-field-top">
+                  <span>Amount ({currencySymbol})</span>
+                </span>
+                <input
+                  id="vehicle-expense-amount"
+                  type="number"
+                  min="0.01"
+                  step="any"
+                  placeholder="1,800"
+                  value={expenseForm.expenseAmount}
+                  onChange={(e) =>
+                    setExpenseForm((prev) => ({
+                      ...prev,
+                      expenseAmount: e.target.value,
+                    }))
+                  }
+                  required
+                />
+              </label>
+
+              <div className="sheet-accordion">
+                <button
+                  type="button"
+                  className="sheet-accordion-toggle"
+                  aria-expanded={expenseForm.moreDetailsOpen}
+                  onClick={() =>
+                    setExpenseForm((prev) => ({
+                      ...prev,
+                      moreDetailsOpen: !prev.moreDetailsOpen,
+                    }))
+                  }
+                >
+                  <span className="sheet-accordion-title sheet-accordion-stack">
+                    <Icon name="Notes" size={19} />
+                    <span>
+                      <strong>More details</strong>
+                      <small>Odometer and notes</small>
+                    </span>
+                  </span>
+                  <Icon
+                    name={expenseForm.moreDetailsOpen ? "ChevronUp" : "ChevronDown"}
+                    size={18}
+                  />
+                </button>
+
+                {expenseForm.moreDetailsOpen && (
+                  <div className="sheet-accordion-body">
+                    <label className="sheet-field" htmlFor="expense-odometer">
+                      <span className="sheet-field-top">
+                        <span>Odometer ({distanceUnit})</span>
+                      </span>
+                      <input
+                        id="expense-odometer"
+                        type="number"
+                        min="0"
+                        step="1"
+                        placeholder="12,121"
+                        value={expenseForm.odometer}
+                        onChange={(e) =>
+                          setExpenseForm((prev) => ({
+                            ...prev,
+                            odometer: e.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+                    <label className="sheet-field" htmlFor="expense-notes">
+                      <span className="sheet-field-top">
+                        <span>Notes</span>
+                      </span>
+                      <input
+                        id="expense-notes"
+                        type="text"
+                        placeholder="Oil change, chain lube..."
+                        value={expenseForm.notes}
+                        onChange={(e) =>
+                          setExpenseForm((prev) => ({
+                            ...prev,
+                            notes: e.target.value,
+                          }))
+                        }
+                      />
+                    </label>
+                  </div>
+                )}
+              </div>
+
+              <button type="submit" className="sheet-submit-btn">
+                Save expense
+              </button>
+            </div>
+          )}
         </form>
       </dialog>
     </div>
