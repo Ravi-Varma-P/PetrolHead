@@ -132,7 +132,7 @@ function Home() {
               <h2>AI Advisor</h2>
               <a href="#advisor-cost">Explore advisor &#8594;</a>
             </div>
-            <p>We’re building a way to estimate future running costs and compare keeping your vehicle with switching to a newer model or an EV.</p>
+            <p>AI Advisor will help you estimate future running costs and compare keeping, repairing or replacing your vehicle.</p>
           </div>
         </div>
       </section>
@@ -140,8 +140,48 @@ function Home() {
   );
 }
 
-const GARAGE_ROUTES = ["#garage", "#overview", "#compare", "#profile", "#profile-edit", "#advisor-cost", "#advisor-replace"];
+const GARAGE_ROUTES = [
+  "#garage", "#overview", "#fuel-logs", "#service-history", "#compare", "#ev-savings",
+  "#profile", "#profile-edit", "#advisor-cost", "#advisor-replace",
+];
 const isGarageRoute = (hash) => GARAGE_ROUTES.includes(hash);
+
+const UPCOMING_TOOLS = {
+  "#advisor-cost": "AI Advisor",
+  "#advisor-replace": "AI Advisor",
+  "#ev-savings": "EV Savings Calculator",
+};
+
+function ComingSoonDialog({ tool }) {
+  const dialogRef = useRef(null);
+
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+
+  function returnToOverview() {
+    window.location.replace("#overview");
+  }
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="coming-soon"
+      aria-labelledby="coming-soon-title"
+      aria-describedby="coming-soon-message"
+      onCancel={(event) => {
+        event.preventDefault();
+        returnToOverview();
+      }}
+    >
+      <h2 id="coming-soon-title">Coming Soon</h2>
+      <p id="coming-soon-message">{tool} is in development.</p>
+      <button type="button" className="action" onClick={returnToOverview}>Back to Overview</button>
+    </dialog>
+  );
+}
 
 function HomePage() {
   return (
@@ -163,6 +203,7 @@ function App() {
   }));
   const inGarage = isGarageRoute(route);
   const isSliding = transition !== null;
+  const upcomingTool = UPCOMING_TOOLS[route];
   const homeLayer = useRef(null);
   const dashboardLayer = useRef(null);
   const positionedRoute = useRef(null);
@@ -323,6 +364,7 @@ function App() {
           Open demo garage &#8594;
         </a>
       </dialog>
+      {upcomingTool && <ComingSoonDialog tool={upcomingTool} />}
     </>
   );
 }

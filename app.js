@@ -1329,7 +1329,7 @@
           return dispatcher;
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var React3 = require_react(), Internals = {
+        var React4 = require_react(), Internals = {
           d: {
             f: noop,
             r: function() {
@@ -1347,7 +1347,7 @@
           },
           p: 0,
           findDOMNode: null
-        }, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
+        }, REACT_PORTAL_TYPE = Symbol.for("react.portal"), ReactSharedInternals = React4.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE;
         "function" === typeof Map && null != Map.prototype && "function" === typeof Map.prototype.forEach && "function" === typeof Set && null != Set.prototype && "function" === typeof Set.prototype.clear && "function" === typeof Set.prototype.forEach || console.error(
           "React depends on Map and Set built-in types. Make sure that you load a polyfill in older browsers. https://reactjs.org/link/react-polyfills"
         );
@@ -2882,7 +2882,7 @@
           "number" === type && getActiveElement(node.ownerDocument) === node || node.defaultValue === "" + value || (node.defaultValue = "" + value);
         }
         function validateOptionProps(element, props) {
-          null == props.value && ("object" === typeof props.children && null !== props.children ? React3.Children.forEach(props.children, function(child) {
+          null == props.value && ("object" === typeof props.children && null !== props.children ? React4.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
             ));
@@ -18514,14 +18514,14 @@
           ));
         }
         "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-        var Scheduler = require_scheduler(), React3 = require_react(), ReactDOM = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
+        var Scheduler = require_scheduler(), React4 = require_react(), ReactDOM = require_react_dom(), assign = Object.assign, REACT_LEGACY_ELEMENT_TYPE = Symbol.for("react.element"), REACT_ELEMENT_TYPE = Symbol.for("react.transitional.element"), REACT_PORTAL_TYPE = Symbol.for("react.portal"), REACT_FRAGMENT_TYPE = Symbol.for("react.fragment"), REACT_STRICT_MODE_TYPE = Symbol.for("react.strict_mode"), REACT_PROFILER_TYPE = Symbol.for("react.profiler"), REACT_CONSUMER_TYPE = Symbol.for("react.consumer"), REACT_CONTEXT_TYPE = Symbol.for("react.context"), REACT_FORWARD_REF_TYPE = Symbol.for("react.forward_ref"), REACT_SUSPENSE_TYPE = Symbol.for("react.suspense"), REACT_SUSPENSE_LIST_TYPE = Symbol.for("react.suspense_list"), REACT_MEMO_TYPE = Symbol.for("react.memo"), REACT_LAZY_TYPE = Symbol.for("react.lazy");
         Symbol.for("react.scope");
         var REACT_ACTIVITY_TYPE = Symbol.for("react.activity");
         Symbol.for("react.legacy_hidden");
         Symbol.for("react.tracing_marker");
         var REACT_MEMO_CACHE_SENTINEL = Symbol.for("react.memo_cache_sentinel");
         Symbol.for("react.view_transition");
-        var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React3.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
+        var MAYBE_ITERATOR_SYMBOL = Symbol.iterator, REACT_CLIENT_REFERENCE = Symbol.for("react.client.reference"), isArrayImpl = Array.isArray, ReactSharedInternals = React4.__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, ReactDOMSharedInternals = ReactDOM.__DOM_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE, NotPending = Object.freeze({
           pending: false,
           data: null,
           method: null,
@@ -21309,7 +21309,7 @@
           }
         };
         (function() {
-          var isomorphicReactPackageVersion = React3.version;
+          var isomorphicReactPackageVersion = React4.version;
           if ("19.2.8" !== isomorphicReactPackageVersion)
             throw Error(
               'Incompatible React versions: The "react" and "react-dom" packages must have the exact same version. Instead got:\n  - react:      ' + (isomorphicReactPackageVersion + "\n  - react-dom:  19.2.8\nLearn more: https://react.dev/warnings/version-mismatch")
@@ -21450,47 +21450,228 @@
   });
 
   // app.jsx
-  var import_react2 = __toESM(require_react());
+  var import_react3 = __toESM(require_react());
   var import_client = __toESM(require_client());
 
   // dashboard.jsx
-  var import_react = __toESM(require_react());
-  var vehicles = [
+  var import_react2 = __toESM(require_react());
+
+  // garage-data.js
+  var GARAGE_STORAGE_KEY = "petrolhead.garage.v1";
+  var MONTH_FORMAT = new Intl.DateTimeFormat("en-IN", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC"
+  });
+  var KM_PER_MILE = 1.609344;
+  var SERVICE_CATEGORIES = ["Service", "Repairs", "Spare parts"];
+  var EMISSIONS_SOURCE = "https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenger-vehicle";
+  var KG_CO2_PER_LITRE = { Petrol: 8.887 / 3.785411784, Diesel: 10.18 / 3.785411784 };
+  function sampleFill(day, amount, litres, odometer) {
+    return {
+      date: `2026-12-${day}`,
+      kind: "Petrol",
+      fuel: true,
+      amount,
+      litres,
+      pricePerLitre: amount / litres,
+      odometer,
+      fullTank: true
+    };
+  }
+  var sampleGarage = [
     {
+      id: "bonneville",
       brand: "Triumph",
       model: "Bonneville",
-      name: "Triumph Bonneville",
+      type: "Bike",
+      fuelType: "Petrol",
       image: "bonneville.webp",
-      mileage: 35,
-      litres: 18,
       score: 84,
+      sampleScore: true,
       entries: [
-        ["Petrol", 8, 1e3],
-        ["Service", 5, 600],
-        ["Petrol", 2, 800]
+        sampleFill("08", 1e3, 10, 12350),
+        { date: "2026-12-05", kind: "Service", amount: 600 },
+        sampleFill("02", 800, 8, 12e3)
       ]
     },
     {
+      id: "mustang",
       brand: "Ford",
       model: "Mustang",
-      name: "Ford Mustang",
+      type: "Car",
+      fuelType: "Petrol",
       image: "mustang.webp",
-      mileage: 18,
-      litres: 30,
       score: 76,
+      sampleScore: true,
       entries: [
-        ["Petrol", 7, 1500],
-        ["Service", 4, 900],
-        ["Petrol", 1, 1500]
+        sampleFill("07", 1500, 15, 30270),
+        { date: "2026-12-04", kind: "Service", amount: 900 },
+        sampleFill("01", 1500, 15, 3e4)
       ]
     }
   ];
+  function loadGarage() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(GARAGE_STORAGE_KEY));
+      if (Array.isArray(saved)) return saved;
+    } catch {
+    }
+    return sampleGarage;
+  }
+  function saveGarage(vehicles) {
+    try {
+      localStorage.setItem(GARAGE_STORAGE_KEY, JSON.stringify(vehicles));
+    } catch {
+    }
+  }
+  function todayISO() {
+    const date = /* @__PURE__ */ new Date();
+    const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 6e4);
+    return localDate.toISOString().slice(0, 10);
+  }
+  function vehicleName({ brand, model }) {
+    return `${brand} ${model}`;
+  }
+  function monthLabel(month) {
+    return MONTH_FORMAT.format(/* @__PURE__ */ new Date(`${month}-01T00:00:00Z`));
+  }
+  function mileageIntervals(entries) {
+    const fills = entries.filter((entry) => entry.fuel).reverse().sort((a, b) => a.date.localeCompare(b.date));
+    const intervals = [];
+    let start = null;
+    let previousOdometer = null;
+    let litres = 0;
+    let complete = true;
+    for (const fill of fills) {
+      if (start) {
+        litres += fill.litres || 0;
+        complete &&= fill.litres > 0 && (fill.odometer == null || fill.odometer >= previousOdometer);
+        if (fill.fullTank && complete && fill.odometer > start.odometer) {
+          intervals.push({ date: fill.date, distance: fill.odometer - start.odometer, litres });
+        }
+      }
+      if (fill.fullTank) {
+        start = fill.odometer == null ? null : fill;
+        litres = 0;
+        complete = true;
+      }
+      if (fill.odometer != null) previousOdometer = fill.odometer;
+    }
+    return intervals;
+  }
+  function getVehicleStats(entries, month) {
+    const inPeriod = (date) => !month || date.startsWith(month);
+    const stats = {
+      fuelCost: 0,
+      serviceCost: 0,
+      otherCost: 0,
+      litres: 0,
+      co2: 0,
+      missingVolume: 0,
+      fuelCount: 0,
+      serviceCount: 0,
+      pricedFuelCost: 0
+    };
+    for (const entry of entries) {
+      if (!inPeriod(entry.date)) continue;
+      if (entry.fuel) {
+        stats.fuelCount++;
+        stats.fuelCost += entry.amount;
+        if (entry.litres > 0) {
+          stats.litres += entry.litres;
+          stats.co2 += entry.litres * KG_CO2_PER_LITRE[entry.kind];
+          stats.pricedFuelCost += entry.amount;
+        } else {
+          stats.missingVolume++;
+        }
+      } else if (SERVICE_CATEGORIES.includes(entry.kind)) {
+        stats.serviceCost += entry.amount;
+        stats.serviceCount++;
+      } else {
+        stats.otherCost += entry.amount;
+      }
+    }
+    const covered = mileageIntervals(entries).filter(({ date }) => inPeriod(date));
+    const distance = covered.reduce((sum, interval) => sum + interval.distance, 0);
+    const fuel = covered.reduce((sum, interval) => sum + interval.litres, 0);
+    return {
+      ...stats,
+      mileage: fuel ? distance / fuel : null,
+      total: stats.fuelCost + stats.serviceCost + stats.otherCost,
+      averageFuelPrice: stats.litres ? stats.pricedFuelCost / stats.litres : null
+    };
+  }
+
+  // garage-tools.jsx
+  var import_react = __toESM(require_react());
   var rupees = new Intl.NumberFormat("en-IN", {
     style: "currency",
     currency: "INR",
     maximumFractionDigits: 2,
     minimumFractionDigits: 0
   });
+  var quantity = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 });
+  function VehicleOptions({ vehicles }) {
+    return vehicles.map((vehicle) => /* @__PURE__ */ import_react.default.createElement("option", { key: vehicle.id, value: vehicle.id }, vehicleName(vehicle)));
+  }
+  function NumberField({ label, value, onChange, min = 0, placeholder }) {
+    return /* @__PURE__ */ import_react.default.createElement("label", null, label, /* @__PURE__ */ import_react.default.createElement(
+      "input",
+      {
+        type: "number",
+        min,
+        step: "any",
+        placeholder,
+        value,
+        onChange: (event) => onChange(event.target.value)
+      }
+    ));
+  }
+  function validNumber(value, min = 0) {
+    return String(value).trim() !== "" && Number.isFinite(Number(value)) && Number(value) >= min;
+  }
+  function Advisor({ route, vehicle, vehicles, select }) {
+    const [months, setMonths] = (0, import_react.useState)(12);
+    const forecast = route === "#advisor-cost";
+    return /* @__PURE__ */ import_react.default.createElement("section", { className: "ph-advisor" }, /* @__PURE__ */ import_react.default.createElement("a", { className: "tool-back", href: "#overview" }, "\u2039 Garage overview"), /* @__PURE__ */ import_react.default.createElement("div", { className: "page-head tool-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "AI Advisor")), /* @__PURE__ */ import_react.default.createElement("nav", { className: "advisor-options", "aria-label": "Advisor tools" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#advisor-cost", "aria-current": forecast ? "page" : void 0 }, "Future cost prediction"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#advisor-replace", "aria-current": !forecast ? "page" : void 0 }, "Keep, repair or replace")), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-panel" }, /* @__PURE__ */ import_react.default.createElement("h2", null, forecast ? "Future cost prediction" : "Keep, repair or replace"), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-fields" }, /* @__PURE__ */ import_react.default.createElement("label", null, "Vehicle", /* @__PURE__ */ import_react.default.createElement("select", { value: vehicle.id, onChange: (event) => select(event.target.value) }, /* @__PURE__ */ import_react.default.createElement(VehicleOptions, { vehicles }))), /* @__PURE__ */ import_react.default.createElement("label", null, "Planning period", /* @__PURE__ */ import_react.default.createElement("select", { value: months, onChange: (event) => setMonths(Number(event.target.value)) }, [3, 6, 12, 24, 36].map((count) => /* @__PURE__ */ import_react.default.createElement("option", { key: count, value: count }, count, " months"))))), /* @__PURE__ */ import_react.default.createElement(CostEstimate, { key: vehicle.id, vehicle, months, forecast })));
+  }
+  function CostEstimate({ vehicle, months, forecast }) {
+    const [repairNeeded, setRepairNeeded] = (0, import_react.useState)(false);
+    const [repairCost, setRepairCost] = (0, import_react.useState)("");
+    const [switchCost, setSwitchCost] = (0, import_react.useState)("");
+    const [monthlyCost, setMonthlyCost] = (0, import_react.useState)("");
+    const loggedMonths = new Set(vehicle.entries.map((entry) => entry.date.slice(0, 7))).size;
+    if (!loggedMonths) {
+      return /* @__PURE__ */ import_react.default.createElement("p", null, "Log fuel or vehicle expenses to estimate future costs.");
+    }
+    const monthly = vehicle.entries.reduce((sum, entry) => sum + entry.amount, 0) / loggedMonths;
+    const baseCost = monthly * months;
+    const keepLabel = repairNeeded ? "Repair" : "Keep";
+    const keep = !repairNeeded || validNumber(repairCost) ? baseCost + (repairNeeded ? Number(repairCost) : 0) : null;
+    const replace = validNumber(switchCost, -Infinity) && validNumber(monthlyCost) ? Number(switchCost) + Number(monthlyCost) * months : null;
+    return /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("p", null, "Average logged spend is ", /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(monthly), " per month"), " across ", loggedMonths, " ", loggedMonths === 1 ? "month" : "months", " with entries."), !forecast && /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("label", { className: "tool-check" }, /* @__PURE__ */ import_react.default.createElement("input", { type: "checkbox", checked: repairNeeded, onChange: (event) => setRepairNeeded(event.target.checked) }), "My vehicle needs a repair"), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-fields" }, repairNeeded && /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "One-time repair cost (\u20B9)", value: repairCost, onChange: setRepairCost }), /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "Replacement price minus resale (\u20B9)", value: switchCost, onChange: setSwitchCost, min: null }), /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "Replacement running costs per month (\u20B9)", value: monthlyCost, onChange: setMonthlyCost }))), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-result", "aria-live": "polite" }, forecast ? /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("span", null, "Estimated running costs over ", months, " months"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(baseCost))) : /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("div", { className: "tool-results" }, /* @__PURE__ */ import_react.default.createElement("div", null, /* @__PURE__ */ import_react.default.createElement("span", null, keepLabel, " over ", months, " months"), /* @__PURE__ */ import_react.default.createElement("strong", null, keep == null ? "\u2014" : rupees.format(keep))), /* @__PURE__ */ import_react.default.createElement("div", null, /* @__PURE__ */ import_react.default.createElement("span", null, "Replace over ", months, " months"), /* @__PURE__ */ import_react.default.createElement("strong", null, replace == null ? "\u2014" : rupees.format(replace)))), /* @__PURE__ */ import_react.default.createElement("p", null, keep == null || replace == null ? "Enter your costs to see the lower-cost option." : Math.abs(keep - replace) < 5e-3 ? "Both options cost the same at these estimates." : `${keep < replace ? keepLabel : "Replace"} is the lower-cost option by ${rupees.format(Math.abs(keep - replace))}.`))), /* @__PURE__ */ import_react.default.createElement("small", null, forecast ? "This local estimate assumes your recorded spending continues. Each month with entries counts as one month." : "This local estimate compares cash outlay. It assumes your current running costs continue after a repair and excludes financing and end-of-period resale values."));
+  }
+  function EvSavings({ vehicles, vehicle, select, stats }) {
+    return /* @__PURE__ */ import_react.default.createElement("section", { className: "ph-advisor" }, /* @__PURE__ */ import_react.default.createElement("a", { className: "tool-back", href: "#overview" }, "\u2039 Garage overview"), /* @__PURE__ */ import_react.default.createElement("div", { className: "page-head tool-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "EV savings")), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-panel" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-fields" }, /* @__PURE__ */ import_react.default.createElement("label", null, "Current vehicle", /* @__PURE__ */ import_react.default.createElement("select", { value: vehicle.id, onChange: (event) => select(event.target.value) }, /* @__PURE__ */ import_react.default.createElement(VehicleOptions, { vehicles })))), /* @__PURE__ */ import_react.default.createElement(EvEstimate, { key: vehicle.id, stats })));
+  }
+  function EvEstimate({ stats }) {
+    const [distance, setDistance] = (0, import_react.useState)("");
+    const [mileage, setMileage] = (0, import_react.useState)(stats.mileage?.toFixed(2) ?? "");
+    const [fuelPrice, setFuelPrice] = (0, import_react.useState)(stats.averageFuelPrice?.toFixed(2) ?? "");
+    const [electricity, setElectricity] = (0, import_react.useState)("");
+    const [evUse, setEvUse] = (0, import_react.useState)("");
+    const [upfront, setUpfront] = (0, import_react.useState)("");
+    const ready = [distance, mileage, fuelPrice, evUse].every((value) => validNumber(value) && Number(value) > 0) && validNumber(electricity);
+    const fuelCost = distance / mileage * fuelPrice;
+    const evCost = distance * evUse / 100 * electricity;
+    const savings = fuelCost - evCost;
+    const hasUpfront = validNumber(upfront, -Infinity);
+    const payback = Number(upfront) / savings;
+    return /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-fields" }, /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "Annual distance (km)", value: distance, onChange: setDistance, placeholder: "10,000" }), /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "Current mileage (km/L)", value: mileage, onChange: setMileage, placeholder: "20" }), /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "Fuel price (\u20B9/L)", value: fuelPrice, onChange: setFuelPrice, placeholder: "100" }), /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "EV energy use (kWh/100 km)", value: evUse, onChange: setEvUse, placeholder: "15" }), /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "Electricity price (\u20B9/kWh)", value: electricity, onChange: setElectricity, placeholder: "8" }), /* @__PURE__ */ import_react.default.createElement(NumberField, { label: "EV price minus resale (\u20B9, optional)", value: upfront, onChange: setUpfront, min: null })), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-result", "aria-live": "polite" }, ready && Number.isFinite(fuelCost) && Number.isFinite(evCost) ? /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("div", { className: "tool-results" }, /* @__PURE__ */ import_react.default.createElement("div", null, /* @__PURE__ */ import_react.default.createElement("span", null, "Annual fuel cost"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(fuelCost))), /* @__PURE__ */ import_react.default.createElement("div", null, /* @__PURE__ */ import_react.default.createElement("span", null, "Annual charging cost"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(evCost)))), /* @__PURE__ */ import_react.default.createElement("p", null, /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(Math.abs(savings))), " ", savings < 0 ? "more per year for EV energy" : "in annual energy savings"), hasUpfront && (Number(upfront) <= 0 ? /* @__PURE__ */ import_react.default.createElement("p", null, "No additional upfront cost.") : /* @__PURE__ */ import_react.default.createElement("p", null, savings > 0 ? `Estimated payback from energy savings is ${quantity.format(payback)} ${payback === 1 ? "year" : "years"}.` : "Energy savings do not cover the upfront cost at these inputs."))) : /* @__PURE__ */ import_react.default.createElement("p", null, "Enter your distance, fuel and charging assumptions to estimate annual costs.")), /* @__PURE__ */ import_react.default.createElement("small", null, "Where available, mileage and fuel price start from your logs. Estimates use energy costs, your entered resale value and a constant annual distance."));
+  }
+
+  // dashboard.jsx
   var icons = {
     Home: "M3 11 12 3l9 8v10h-6v-7H9v7H3Z",
     Garage: "M2 15l2-7h15l3 7v5h-3v-2H5v2H2ZM3 14h18M6 16h2m8 0h2",
@@ -21499,6 +21680,7 @@
     Fuel: "M4 20V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v15M3 20h13M7 7h5v4H7ZM15 9h2a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h0V8l-2-2",
     Service: "M14.7 6.3a4 4 0 0 0-5.4 5.4l-5.6 5.6a1.5 1.5 0 0 0 2.1 2.1l5.6-5.6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.1-2.1Z",
     Gauge: "M12 14l4-4M4.5 16.5a9 9 0 1 1 15 0",
+    Bolt: "M13 2 4 14h7l-1 8 10-12h-8Z",
     Plus: "M12 5v14M5 12h14",
     Coins: "M3 7c0 1.66 3.13 3 7 3s7-1.34 7-3-3.13-3-7-3-7 1.34-7 3Zm0 4c0 1.66 3.13 3 7 3s7-1.34 7-3m-14 4c0 1.66 3.13 3 7 3 1.4 0 2.7-.18 3.8-.48M13 13.5c0 1.38 1.79 2.5 4 2.5s4-1.12 4-2.5-1.79-2.5-4-2.5-4 1.12-4 2.5Zm0 3.5c0 1.38 1.79 2.5 4 2.5s4-1.12 4-2.5",
     Pin: "M12 21s-6-5.68-6-11a6 6 0 1 1 12 0c0 5.32-6 11-6 11Zm0-8.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
@@ -21510,23 +21692,22 @@
     ChevronDown: "M6 9l6 6 6-6",
     ChevronUp: "M18 15l-6-6-6 6",
     Close: "M18 6 6 18M6 6l12 12",
+    More: "M5 12h.01M12 12h.01M19 12h.01",
     Notes: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h5"
   };
   var EXPENSE_CATEGORIES = [
-    "Service",
+    ...SERVICE_CATEGORIES,
     "Insurance",
-    "Repairs",
     "Accessories",
     "Parking & Tolls",
     "Wash & Detailing",
     "Other"
   ];
-  var DEFAULT_EXPENSE_DATE = "2026-12-11";
-  function createInitialExpenseForm(vehicleIndex = 0) {
+  function createInitialExpenseForm(vehicleId, tab = "fuel") {
     return {
-      vehicleIndex,
-      tab: "fuel",
-      date: DEFAULT_EXPENSE_DATE,
+      vehicleId,
+      tab,
+      date: todayISO(),
       amount: "",
       litres: "",
       pricePerLitre: "",
@@ -21542,7 +21723,7 @@
     };
   }
   function formatShortDate(isoDate) {
-    if (!isoDate) return "11 Dec 2026";
+    if (!isoDate) return "Choose date";
     const [year, month, day] = isoDate.split("-").map(Number);
     if (!year || !month || !day) return isoDate;
     const dateObj = new Date(Date.UTC(year, month - 1, day));
@@ -21550,17 +21731,6 @@
       day: "numeric",
       month: "short",
       year: "numeric",
-      timeZone: "UTC"
-    });
-  }
-  function formatDayMonth(isoDate) {
-    if (!isoDate) return "11 Dec";
-    const [year, month, day] = isoDate.split("-").map(Number);
-    if (!year || !month || !day) return "11 Dec";
-    const dateObj = new Date(Date.UTC(year, month - 1, day));
-    return dateObj.toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "short",
       timeZone: "UTC"
     });
   }
@@ -21595,26 +21765,26 @@
   function ProfileAvatar({ firstName, lastName, photo, className }) {
     const initials = getInitials(firstName, lastName);
     const fullName = `${firstName} ${lastName}`.trim() || "PetrolHead user";
-    return /* @__PURE__ */ import_react.default.createElement("span", { className }, photo ? /* @__PURE__ */ import_react.default.createElement("img", { src: photo, alt: fullName }) : /* @__PURE__ */ import_react.default.createElement("span", null, initials));
+    return /* @__PURE__ */ import_react2.default.createElement("span", { className }, photo ? /* @__PURE__ */ import_react2.default.createElement("img", { src: photo, alt: fullName }) : /* @__PURE__ */ import_react2.default.createElement("span", null, initials));
   }
-  function HeroGaugeDecoration() {
+  function HeroGaugeDecoration({ className = "profile-hero-gauge" }) {
     const ticks = Array.from({ length: 13 }, (_, i) => {
       const angle = (-135 + i * 22.5) * (Math.PI / 180);
       const x1 = 96 + Math.cos(angle) * 66;
       const y1 = 96 + Math.sin(angle) * 66;
       const x2 = 96 + Math.cos(angle) * 76;
       const y2 = 96 + Math.sin(angle) * 76;
-      return /* @__PURE__ */ import_react.default.createElement("line", { key: i, x1, y1, x2, y2 });
+      return /* @__PURE__ */ import_react2.default.createElement("line", { key: i, x1, y1, x2, y2 });
     });
-    return /* @__PURE__ */ import_react.default.createElement(
+    return /* @__PURE__ */ import_react2.default.createElement(
       "svg",
       {
-        className: "profile-hero-gauge",
+        className,
         viewBox: "0 0 160 140",
         fill: "none",
         "aria-hidden": "true"
       },
-      /* @__PURE__ */ import_react.default.createElement(
+      /* @__PURE__ */ import_react2.default.createElement(
         "circle",
         {
           cx: "96",
@@ -21625,8 +21795,8 @@
           strokeOpacity: "0.16"
         }
       ),
-      /* @__PURE__ */ import_react.default.createElement("g", { stroke: "currentColor", strokeWidth: "1.6", strokeOpacity: "0.24", strokeLinecap: "round" }, ticks),
-      /* @__PURE__ */ import_react.default.createElement(
+      /* @__PURE__ */ import_react2.default.createElement("g", { stroke: "currentColor", strokeWidth: "1.6", strokeOpacity: "0.24", strokeLinecap: "round" }, ticks),
+      /* @__PURE__ */ import_react2.default.createElement(
         "line",
         {
           x1: "96",
@@ -21639,7 +21809,7 @@
           strokeLinecap: "round"
         }
       ),
-      /* @__PURE__ */ import_react.default.createElement(
+      /* @__PURE__ */ import_react2.default.createElement(
         "circle",
         {
           cx: "96",
@@ -21653,7 +21823,7 @@
     );
   }
   function Icon({ name, size = 22 }) {
-    return /* @__PURE__ */ import_react.default.createElement(
+    return /* @__PURE__ */ import_react2.default.createElement(
       "svg",
       {
         viewBox: "0 0 24 24",
@@ -21666,80 +21836,179 @@
         strokeLinejoin: "round",
         "aria-hidden": "true"
       },
-      /* @__PURE__ */ import_react.default.createElement("path", { d: icons[name] })
+      /* @__PURE__ */ import_react2.default.createElement("path", { d: icons[name] })
     );
   }
-  function Advisor({ route, selected, select, entries }) {
-    const [months, setMonths] = (0, import_react.useState)(12);
-    const [switchCost, setSwitchCost] = (0, import_react.useState)("");
-    const [monthlyCost, setMonthlyCost] = (0, import_react.useState)("");
-    const forecast = route === "#advisor-cost";
-    const monthTotals = /* @__PURE__ */ new Map();
-    for (const [, , amount, meta] of entries) {
-      const month = (meta?.date || DEFAULT_EXPENSE_DATE).slice(0, 7);
-      monthTotals.set(month, (monthTotals.get(month) || 0) + amount);
+  function OverviewToolCard({ href, title, description, icon, children }) {
+    return /* @__PURE__ */ import_react2.default.createElement("a", { className: "advisor-entry overview-banner", href }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "overview-banner-badge" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: icon })), /* @__PURE__ */ import_react2.default.createElement("span", { className: "overview-banner-copy" }, /* @__PURE__ */ import_react2.default.createElement("strong", null, title), /* @__PURE__ */ import_react2.default.createElement("small", null, description)), /* @__PURE__ */ import_react2.default.createElement("span", { className: "overview-banner-arrow" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "ChevronRight", size: 16 })), children);
+  }
+  function VehicleCardActions({ vehicle, select, edit }) {
+    const [open, setOpen] = (0, import_react2.useState)(false);
+    const details = (0, import_react2.useRef)(null);
+    const trigger = (0, import_react2.useRef)(null);
+    const panelId = "garage-actions-" + vehicle.id;
+    (0, import_react2.useEffect)(() => {
+      if (!open) return;
+      function closeOutside(event) {
+        if (!details.current?.contains(event.target)) setOpen(false);
+      }
+      document.addEventListener("pointerdown", closeOutside);
+      return () => document.removeEventListener("pointerdown", closeOutside);
+    }, [open]);
+    function close() {
+      trigger.current.focus();
+      setOpen(false);
     }
-    const monthly = [...monthTotals.values()].reduce((sum, cost) => sum + cost, 0) / (monthTotals.size || 1);
-    const keep = monthly * months;
-    const replace = Number(switchCost) + Number(monthlyCost) * months;
-    const ready = [switchCost, monthlyCost].every((value) => value !== "" && Number.isFinite(Number(value)) && Number(value) >= 0);
-    return /* @__PURE__ */ import_react.default.createElement("section", { className: "ph-advisor" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#overview" }, "\u2039 Garage overview"), /* @__PURE__ */ import_react.default.createElement("h1", null, "AI Advisor"), /* @__PURE__ */ import_react.default.createElement("nav", { className: "advisor-options", "aria-label": "Advisor tools" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#advisor-cost", "aria-current": forecast ? "page" : void 0 }, "Future Cost Prediction"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#advisor-replace", "aria-current": !forecast ? "page" : void 0 }, "Keep or Replace")), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-panel" }, /* @__PURE__ */ import_react.default.createElement("h2", null, forecast ? "Future Cost Prediction" : "Keep or Replace"), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-fields" }, /* @__PURE__ */ import_react.default.createElement("label", null, "Vehicle", /* @__PURE__ */ import_react.default.createElement("select", { value: selected, onChange: (e) => select(Number(e.target.value)) }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement("option", { key: v.name, value: i }, v.name)))), /* @__PURE__ */ import_react.default.createElement("label", null, "Planning period", /* @__PURE__ */ import_react.default.createElement("select", { value: months, onChange: (e) => setMonths(Number(e.target.value)) }, [3, 6, 12, 24, 36].map((n) => /* @__PURE__ */ import_react.default.createElement("option", { key: n, value: n }, n, " months"))))), /* @__PURE__ */ import_react.default.createElement("p", null, "Logged expenses average ", /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(monthly)), " per month across ", monthTotals.size, " ", monthTotals.size === 1 ? "month" : "months", " with entries. Partial months count as full months."), !forecast && /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-fields" }, /* @__PURE__ */ import_react.default.createElement("label", null, "Replacement price after selling yours (INR)", /* @__PURE__ */ import_react.default.createElement("input", { type: "number", min: "0", step: "any", placeholder: "Enter amount", value: switchCost, onChange: (e) => setSwitchCost(e.target.value) })), /* @__PURE__ */ import_react.default.createElement("label", null, "Replacement running costs per month (INR)", /* @__PURE__ */ import_react.default.createElement("input", { type: "number", min: "0", step: "any", placeholder: "Enter amount", value: monthlyCost, onChange: (e) => setMonthlyCost(e.target.value) }))), /* @__PURE__ */ import_react.default.createElement("div", { className: "advisor-result", "aria-live": "polite" }, /* @__PURE__ */ import_react.default.createElement("span", null, forecast ? "Estimated running costs" : "Cost to keep", " over ", months, " months"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(keep)), !forecast && (ready ? /* @__PURE__ */ import_react.default.createElement("p", null, "Replacing would cost ", /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(replace)), " over this period. ", keep === replace ? "Both options cost the same." : (keep < replace ? "Keeping" : "Replacing") + " saves " + rupees.format(Math.abs(keep - replace)) + ".") : /* @__PURE__ */ import_react.default.createElement("p", null, "Enter both replacement costs as zero or more to compare."))), /* @__PURE__ */ import_react.default.createElement("small", null, forecast ? "Assumes spending continues at the recorded monthly average." : "Compares cash outlay. Financing and vehicle values at the end of the period are excluded.")));
+    return /* @__PURE__ */ import_react2.default.createElement(
+      "div",
+      {
+        className: "garage-card-details",
+        ref: details,
+        onBlur: (event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+        },
+        onKeyDown: (event) => {
+          if (open && event.key === "Escape") {
+            event.preventDefault();
+            close();
+          }
+        }
+      },
+      /* @__PURE__ */ import_react2.default.createElement(
+        "button",
+        {
+          type: "button",
+          className: "garage-more",
+          ref: trigger,
+          title: "More details",
+          "aria-label": "More details for " + vehicleName(vehicle),
+          "aria-expanded": open,
+          "aria-controls": panelId,
+          onClick: () => setOpen((value) => !value)
+        },
+        /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "More", size: 20 })
+      ),
+      /* @__PURE__ */ import_react2.default.createElement("div", { className: "garage-card-actions", id: panelId, hidden: !open }, /* @__PURE__ */ import_react2.default.createElement("a", { href: "#fuel-logs", onClick: () => {
+        select(vehicle.id);
+        setOpen(false);
+      } }, "Fuel logs"), /* @__PURE__ */ import_react2.default.createElement("a", { href: "#service-history", onClick: () => {
+        select(vehicle.id);
+        setOpen(false);
+      } }, "Service history"), /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", "aria-label": "Edit " + vehicleName(vehicle), onClick: () => {
+        close();
+        edit(vehicle);
+      } }, "Edit"))
+    );
   }
   function Dashboard({ route }) {
-    const [selected, select] = (0, import_react.useState)(0);
-    const [logs, setLogs] = (0, import_react.useState)(() => vehicles.map((v) => v.entries));
-    const [showAllHistory, setShowAllHistory] = (0, import_react.useState)(false);
-    const [profile, setProfile] = (0, import_react.useState)({
+    const [vehicles, setVehicles] = (0, import_react2.useState)(loadGarage);
+    const [selectedId, select] = (0, import_react2.useState)(() => vehicles[0]?.id);
+    const [period, setPeriod] = (0, import_react2.useState)(() => todayISO().slice(0, 7));
+    const [showAllHistory, setShowAllHistory] = (0, import_react2.useState)(false);
+    const [compareIds, setCompareIds] = (0, import_react2.useState)([]);
+    const [vehicleDraft, setVehicleDraft] = (0, import_react2.useState)(null);
+    const [confirmRemove, setConfirmRemove] = (0, import_react2.useState)(false);
+    const vehicleDialog = (0, import_react2.useRef)(null);
+    (0, import_react2.useEffect)(() => saveGarage(vehicles), [vehicles]);
+    const [profile, setProfile] = (0, import_react2.useState)({
       firstName: "Ravi",
       lastName: "Varma",
       photo: null
     });
-    const [draftProfile, setDraftProfile] = (0, import_react.useState)(profile);
-    const [preferences, setPreferences] = (0, import_react.useState)({
+    const [draftProfile, setDraftProfile] = (0, import_react2.useState)(profile);
+    const [preferences, setPreferences] = (0, import_react2.useState)({
       currency: "INR (\u20B9)",
       distance: "Kilometres",
       economy: "km/L"
     });
-    const [editingPrefKey, setEditingPrefKey] = (0, import_react.useState)(null);
-    const [expenseForm, setExpenseForm] = (0, import_react.useState)(() => createInitialExpenseForm(0));
-    const formDialog = (0, import_react.useRef)(null);
-    const prefDialog = (0, import_react.useRef)(null);
-    const photoInput = (0, import_react.useRef)(null);
-    const dateInputRef = (0, import_react.useRef)(null);
-    const vehicle = vehicles[selected];
-    const totals = logs.map(
-      (entries) => entries.reduce(
-        (sum, [kind, , amount]) => {
-          const bucket = kind === "Petrol" ? "Petrol" : "Service";
-          return { ...sum, [bucket]: sum[bucket] + amount };
-        },
-        { Petrol: 0, Service: 0 }
-      )
-    );
-    const counts = logs.map(
-      (entries) => entries.reduce(
-        (sum, [kind]) => {
-          const bucket = kind === "Petrol" ? "Petrol" : "Service";
-          return { ...sum, [bucket]: sum[bucket] + 1 };
-        },
-        { Petrol: 0, Service: 0 }
-      )
-    );
-    const litresTotals = logs.map(
-      (entries, idx) => vehicles[idx].litres + entries.reduce((sum, [, , , meta]) => sum + (meta?.litres || 0), 0)
-    );
-    const totalsHere = totals[selected];
-    const countsHere = counts[selected];
-    const litresHere = litresTotals[selected];
-    const currencySymbol = preferences.currency.includes("$") ? "$" : preferences.currency.includes("\u20AC") ? "\u20AC" : "\u20B9";
+    const [editingPrefKey, setEditingPrefKey] = (0, import_react2.useState)(null);
+    const [expenseForm, setExpenseForm] = (0, import_react2.useState)(() => createInitialExpenseForm(selectedId));
+    const formDialog = (0, import_react2.useRef)(null);
+    const prefDialog = (0, import_react2.useRef)(null);
+    const photoInput = (0, import_react2.useRef)(null);
+    const dateInputRef = (0, import_react2.useRef)(null);
+    const vehicle = vehicles.find((item) => item.id === selectedId) ?? vehicles[0];
+    const expenseVehicle = vehicles.find((item) => item.id === expenseForm.vehicleId) ?? vehicle;
+    const stats = getVehicleStats(vehicle?.entries ?? [], period);
+    const months = [.../* @__PURE__ */ new Set([period, todayISO().slice(0, 7), ...vehicles.flatMap(
+      (item) => item.entries.map((entry) => entry.date.slice(0, 7))
+    )])].sort().reverse();
+    const compared = [
+      vehicles.find((item) => item.id === compareIds[0]) ?? vehicles[0]
+    ];
+    compared.push(vehicles.find((item) => item.id === compareIds[1] && item !== compared[0]) ?? vehicles.find((item) => item !== compared[0]));
+    const comparisonMetrics = route === "#compare" && compared.every(Boolean) ? compared.map((item) => getVehicleStats(item.entries, period)) : [];
     const distanceUnit = preferences.distance === "Miles" ? "mi" : "km";
+    const distanceFactor = distanceUnit === "mi" ? KM_PER_MILE : 1;
     const isEditProfile = route === "#profile-edit";
     const isAdvisor = route === "#advisor-cost" || route === "#advisor-replace";
-    const active = route === "#compare" ? "Compare" : route === "#overview" || isAdvisor ? "Home" : route === "#profile" || isEditProfile ? "Profile" : "Garage";
-    const stageKey = isEditProfile ? "ProfileEdit" : active;
-    const entriesHere = logs[selected];
-    const visibleEntries = showAllHistory ? entriesHere : entriesHere.slice(0, 4);
+    const isEv = route === "#ev-savings";
+    const isFuelHistory = route === "#fuel-logs";
+    const isHistory = isFuelHistory || route === "#service-history";
+    const active = route === "#compare" ? "Compare" : route === "#overview" || isAdvisor || isEv ? "Home" : route === "#profile" || isEditProfile ? "Profile" : "Garage";
+    const stageKey = isEditProfile || isHistory || isEv ? route : active;
+    const monthlyEntries = vehicle?.entries.filter((entry) => entry.date.startsWith(period)) ?? [];
+    const visibleEntries = showAllHistory ? monthlyEntries : monthlyEntries.slice(0, 4);
     const editingPref = PREFERENCE_CONFIG.find((p) => p.key === editingPrefKey);
+    const periodPicker = /* @__PURE__ */ import_react2.default.createElement("select", { className: "pill-select", "aria-label": "Reporting month", value: period, onChange: (event) => setPeriod(event.target.value) }, months.map((month) => /* @__PURE__ */ import_react2.default.createElement("option", { key: month, value: month }, monthLabel(month))));
+    function showMileage(mileage) {
+      if (mileage == null) return "\u2014";
+      const unit = preferences.economy;
+      const value = unit === "L/100km" ? 100 / mileage : unit === "mpg" ? mileage * 3.785411784 / KM_PER_MILE : mileage;
+      return `${quantity.format(value)} ${unit}`;
+    }
+    function openVehicleEditor(item) {
+      setVehicleDraft(item ?? { brand: "", model: "", type: "Bike", fuelType: "Petrol", score: "" });
+      setConfirmRemove(false);
+      vehicleDialog.current.showModal();
+    }
+    function saveVehicle(event) {
+      event.preventDefault();
+      const brand = vehicleDraft.brand.trim();
+      const model = vehicleDraft.model.trim();
+      if (!brand || !model) {
+        const field = event.currentTarget.elements[!brand ? "brand" : "model"];
+        field.setCustomValidity("Enter a name.");
+        field.reportValidity();
+        return;
+      }
+      const original = vehicles.find((item) => item.id === vehicleDraft.id);
+      const sameVehicle = original?.type === vehicleDraft.type && original.brand === brand && original.model === model;
+      const sampleScore = Boolean(sameVehicle && vehicleDraft.sampleScore);
+      const score = vehicleDraft.sampleScore && !sampleScore || vehicleDraft.score === "" || vehicleDraft.score == null ? null : Number(vehicleDraft.score);
+      const next = {
+        ...vehicleDraft,
+        brand,
+        model,
+        score,
+        id: vehicleDraft.id ?? crypto.getRandomValues(new Uint32Array(4)).join("-"),
+        image: sameVehicle ? original.image : vehicleDraft.type === "Bike" ? "bike.webp" : "car.webp",
+        sampleScore,
+        entries: vehicleDraft.entries ?? []
+      };
+      setVehicles((previous) => vehicleDraft.id ? previous.map((item) => item.id === next.id ? next : item) : [...previous, next]);
+      select(next.id);
+      vehicleDialog.current.close();
+    }
+    function removeVehicle() {
+      setVehicles((previous) => previous.filter((item) => item.id !== vehicleDraft.id));
+      vehicleDialog.current.close();
+    }
+    function changeCompared(slot, id) {
+      const next = compared.map((item) => item?.id);
+      if (next[1 - slot] === id) next[1 - slot] = next[slot];
+      next[slot] = id;
+      setCompareIds(next);
+    }
+    function renderEntries(entries) {
+      return /* @__PURE__ */ import_react2.default.createElement("div", { className: "recent-list" }, entries.map((entry, index) => /* @__PURE__ */ import_react2.default.createElement("div", { className: "line entry-line", key: `${entry.date}-${index}` }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "recent-item" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "recent-icon" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: entry.fuel ? "Fuel" : "Service", size: 20 })), /* @__PURE__ */ import_react2.default.createElement("div", null, /* @__PURE__ */ import_react2.default.createElement("strong", null, entry.kind), /* @__PURE__ */ import_react2.default.createElement("small", null, [
+        formatShortDate(entry.date),
+        entry.litres > 0 && `${quantity.format(entry.litres)} L`,
+        entry.pricePerLitre > 0 && `${rupees.format(entry.pricePerLitre)}/L`,
+        entry.odometer != null && `${quantity.format(entry.odometer / distanceFactor)} ${distanceUnit}`,
+        entry.fuel && entry.fullTank && "Full tank"
+      ].filter(Boolean).join(" \xB7 ")), entry.notes && /* @__PURE__ */ import_react2.default.createElement("small", { className: "entry-notes" }, entry.notes))), /* @__PURE__ */ import_react2.default.createElement("b", { className: "recent-amt" }, rupees.format(entry.amount)))));
+    }
     function openEditProfile() {
       setDraftProfile(profile);
       window.location.hash = "#profile-edit";
@@ -21780,8 +22049,9 @@
       prefDialog.current?.close();
       setEditingPrefKey(null);
     }
-    function openExpenseModal() {
-      setExpenseForm(createInitialExpenseForm(selected));
+    function openExpenseModal(tab = "fuel") {
+      if (!vehicle) return;
+      setExpenseForm(createInitialExpenseForm(vehicle.id, tab));
       formDialog.current?.showModal();
     }
     function updateFuelField(field, rawValue) {
@@ -21833,43 +22103,38 @@
     }
     function addExpense(event) {
       event.preventDefault();
-      const day = Number(expenseForm.date.split("-")[2]) || 11;
-      const dateLabel = formatDayMonth(expenseForm.date);
       const isFuel = expenseForm.tab === "fuel";
-      const rawAmount = isFuel ? Number(expenseForm.amount) : Number(expenseForm.expenseAmount);
-      if (!rawAmount || rawAmount <= 0) return;
-      const kind = isFuel ? "Petrol" : expenseForm.category;
-      const meta = {
+      const amount = Number(isFuel ? expenseForm.amount : expenseForm.expenseAmount);
+      if (!expenseVehicle || !expenseForm.date || !Number.isFinite(amount) || amount <= 0) return;
+      const entry = {
         date: expenseForm.date,
-        dateLabel,
-        litres: isFuel && Number(expenseForm.litres) > 0 ? Number(expenseForm.litres) : 0,
-        odometer: expenseForm.odometer ? Number(expenseForm.odometer) : null,
-        fullTank: isFuel ? expenseForm.fullTank : false,
-        notes: !isFuel ? expenseForm.notes.trim() : ""
+        kind: isFuel ? expenseVehicle.fuelType : expenseForm.category,
+        fuel: isFuel,
+        amount,
+        litres: isFuel ? Number(expenseForm.litres) : 0,
+        pricePerLitre: isFuel ? Number(expenseForm.pricePerLitre) : 0,
+        odometer: expenseForm.odometer === "" ? null : Number(expenseForm.odometer) * distanceFactor,
+        fullTank: isFuel && expenseForm.fullTank,
+        notes: isFuel ? "" : expenseForm.notes.trim()
       };
-      const entry = [kind, day, rawAmount, meta];
-      const targetIdx = expenseForm.vehicleIndex;
-      setLogs(
-        (previous) => previous.map(
-          (list, index) => index === targetIdx ? [entry, ...list].sort((a, b) => b[1] - a[1]) : list
-        )
-      );
-      select(targetIdx);
+      setVehicles((previous) => previous.map((item) => item.id === expenseVehicle.id ? { ...item, entries: [entry, ...item.entries].sort((a, b) => b.date.localeCompare(a.date)) } : item));
+      select(expenseVehicle.id);
+      setPeriod(entry.date.slice(0, 7));
       formDialog.current?.close();
     }
-    return /* @__PURE__ */ import_react.default.createElement(
+    return /* @__PURE__ */ import_react2.default.createElement(
       "div",
       {
         className: "workspace view-" + active.toLowerCase() + (isEditProfile ? " is-profile-edit" : "")
       },
-      /* @__PURE__ */ import_react.default.createElement("header", { className: "desktop-bar" }, /* @__PURE__ */ import_react.default.createElement("a", { className: "desk-brand", href: "#home", "aria-label": "PetrolHead landing page" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:inline-flex tw:text-[#e0563c]" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Gauge", size: 20 })), /* @__PURE__ */ import_react.default.createElement("strong", null, "PetrolHead")), /* @__PURE__ */ import_react.default.createElement("nav", { className: "desk-tabs", "aria-label": "Dashboard sections" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#overview", "aria-current": active === "Home" ? "page" : void 0 }, "Overview"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#garage", "aria-current": active === "Garage" ? "page" : void 0 }, "Garage"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#compare", "aria-current": active === "Compare" ? "page" : void 0 }, "Compare"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#profile", "aria-current": active === "Profile" ? "page" : void 0 }, "Profile")), /* @__PURE__ */ import_react.default.createElement(
+      /* @__PURE__ */ import_react2.default.createElement("header", { className: "desktop-bar" }, /* @__PURE__ */ import_react2.default.createElement("a", { className: "desk-brand", href: "#home", "aria-label": "PetrolHead landing page" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "tw:inline-flex tw:text-[#e0563c]" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Gauge", size: 20 })), /* @__PURE__ */ import_react2.default.createElement("strong", null, "PetrolHead")), /* @__PURE__ */ import_react2.default.createElement("nav", { className: "desk-tabs", "aria-label": "Dashboard sections" }, /* @__PURE__ */ import_react2.default.createElement("a", { href: "#overview", "aria-current": active === "Home" ? "page" : void 0 }, "Overview"), /* @__PURE__ */ import_react2.default.createElement("a", { href: "#garage", "aria-current": active === "Garage" ? "page" : void 0 }, "Garage"), /* @__PURE__ */ import_react2.default.createElement("a", { href: "#compare", "aria-current": active === "Compare" ? "page" : void 0 }, "Compare"), /* @__PURE__ */ import_react2.default.createElement("a", { href: "#profile", "aria-current": active === "Profile" ? "page" : void 0 }, "Profile")), /* @__PURE__ */ import_react2.default.createElement(
         "a",
         {
           href: "#profile",
           className: "avatar-btn" + (active === "Profile" ? " is-active" : ""),
           "aria-label": "My profile"
         },
-        /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement(
           ProfileAvatar,
           {
             firstName: profile.firstName,
@@ -21879,107 +22144,89 @@
           }
         )
       )),
-      /* @__PURE__ */ import_react.default.createElement("header", { className: "appbar" }, isEditProfile ? /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("a", { href: "#profile", "aria-label": "Back to profile" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronLeft", size: 24 })), /* @__PURE__ */ import_react.default.createElement("strong", null, "Edit profile"), /* @__PURE__ */ import_react.default.createElement("span", { "aria-hidden": "true" })) : /* @__PURE__ */ import_react.default.createElement(import_react.default.Fragment, null, /* @__PURE__ */ import_react.default.createElement("a", { href: "#home", "aria-label": "PetrolHead landing page" }, "\u2190"), /* @__PURE__ */ import_react.default.createElement("strong", null, active === "Compare" ? "Compare vehicles" : "PetrolHead"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#profile", "aria-label": "Profile" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: active === "Profile" ? "Bell" : "Profile" })))),
-      /* @__PURE__ */ import_react.default.createElement("main", { className: "app-content" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "view-stage", key: stageKey }, active === "Garage" && /* @__PURE__ */ import_react.default.createElement("section", { className: "garage-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:mb-6 tw:flex tw:items-center tw:justify-between tw:gap-4" }, /* @__PURE__ */ import_react.default.createElement("h1", { className: "tw:text-[clamp(30px,3vw,40px)] tw:font-extrabold tw:tracking-[-0.035em] tw:leading-[1.08]" }, "My garage"), /* @__PURE__ */ import_react.default.createElement(
-        "button",
-        {
-          type: "button",
-          className: "tw:inline-grid tw:size-11 tw:shrink-0 tw:place-items-center tw:rounded-full\r\n                    tw:[border:0] tw:bg-[#ff7155] tw:p-0 tw:text-white tw:[box-shadow:0_8px_20px_rgba(255,113,85,0.35)]\r\n                    tw:[transition:transform_0.16s_ease,opacity_0.16s_ease]\r\n                    tw:[&:hover:not(:active)]:[transform:translateY(-1px)] tw:[&:hover]:opacity-[0.94]\r\n                    tw:active:[transform:scale(0.94)]",
-          "aria-label": "Add expense",
-          onClick: openExpenseModal
-        },
-        /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Plus", size: 20 })
-      )), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:grid-cols-[1fr_1fr] tw:gap-[18px]\r\n                tw:dashboard-mobile:grid-cols-[1fr] tw:dashboard-mobile:gap-3.5" }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement(
-        "a",
-        {
-          href: "#overview",
-          key: v.name,
-          className: "tw:overflow-hidden tw:rounded-[22px] tw:border tw:border-[#e6e8ee] tw:bg-white\r\n                      tw:px-6 tw:py-5 tw:text-(--ink) tw:[box-shadow:0_6px_20px_rgba(23,31,49,0.04)]\r\n                      tw:[transition:transform_0.2s_ease,box-shadow_0.2s_ease,border-color_0.2s_ease]\r\n                      tw:[&:hover]:[transform:translateY(-2px)] tw:[&:hover]:[box-shadow:0_12px_28px_rgba(23,31,49,0.08)]\r\n                      tw:dashboard-mobile:border-[rgba(255,255,255,0.08)]\r\n                      tw:dashboard-mobile:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]\r\n                      tw:dashboard-mobile:[&:hover]:[box-shadow:0_12px_28px_rgba(0,0,0,0.28)]",
-          onClick: () => select(i)
-        },
-        /* @__PURE__ */ import_react.default.createElement(
-          "img",
-          {
-            className: "tw:h-[clamp(180px,22vw,270px)] tw:w-full tw:object-contain tw:[transform:scale(1.08)]\r\n                        tw:dashboard-mobile:h-[clamp(160px,46vw,240px)]",
-            src: v.image,
-            alt: v.name
-          }
-        ),
-        /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:mt-2 tw:flex tw:items-center tw:justify-between tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement("strong", { className: "tw:text-[clamp(19px,1.8vw,24px)] tw:font-extrabold tw:tracking-[-0.025em]" }, v.name), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:flex tw:items-center tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:inline-flex tw:items-center tw:gap-1.5 tw:rounded-lg\r\n                          tw:border tw:border-[#e2e5eb] tw:px-[11px] tw:py-[5px] tw:text-[14px]\r\n                          tw:font-semibold tw:text-[#363d4a]" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 14 }), " Petrol"), /* @__PURE__ */ import_react.default.createElement("span", { className: "tw:text-[16px] tw:font-bold" }, v.mileage, " km/L")))
-      )))), isAdvisor && /* @__PURE__ */ import_react.default.createElement(Advisor, { route, selected, select, entries: entriesHere }), active === "Home" && !isAdvisor && /* @__PURE__ */ import_react.default.createElement("section", { className: "overview-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Garage overview"), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:flex tw:items-center tw:gap-3" }, /* @__PURE__ */ import_react.default.createElement(
+      /* @__PURE__ */ import_react2.default.createElement("header", { className: "appbar" }, isEditProfile ? /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement("a", { href: "#profile", "aria-label": "Back to profile" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "ChevronLeft", size: 24 })), /* @__PURE__ */ import_react2.default.createElement("strong", null, "Edit profile"), /* @__PURE__ */ import_react2.default.createElement("span", { "aria-hidden": "true" })) : /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement("a", { href: "#home", "aria-label": "PetrolHead landing page" }, "\u2190"), /* @__PURE__ */ import_react2.default.createElement("strong", null, active === "Compare" ? "Compare vehicles" : "PetrolHead"), /* @__PURE__ */ import_react2.default.createElement("a", { href: "#profile", "aria-label": "Profile" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: active === "Profile" ? "Bell" : "Profile" })))),
+      /* @__PURE__ */ import_react2.default.createElement("main", { className: "app-content" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "view-stage", key: stageKey }, active === "Garage" && !isHistory && /* @__PURE__ */ import_react2.default.createElement("section", { className: "garage-page" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "page-head garage-head" }, /* @__PURE__ */ import_react2.default.createElement("h1", null, "My garage"), /* @__PURE__ */ import_react2.default.createElement("div", { className: "garage-head-actions" }, vehicle && /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "secondary-action", onClick: () => openExpenseModal() }, "Add expense"), /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "garage-add garage-add-vehicle", "aria-label": "Add vehicle", onClick: () => openVehicleEditor() }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Plus", size: 20 }), " ", /* @__PURE__ */ import_react2.default.createElement("span", null, "Add vehicle")))), vehicles.length === 0 && /* @__PURE__ */ import_react2.default.createElement("div", { className: "advisor-panel" }, /* @__PURE__ */ import_react2.default.createElement("p", null, "Add a bike or car to start your garage.")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "garage-grid" }, vehicles.map((item) => /* @__PURE__ */ import_react2.default.createElement("article", { className: "garage-card", key: item.id }, /* @__PURE__ */ import_react2.default.createElement("a", { className: "garage-card-main", href: "#overview", onClick: () => select(item.id) }, /* @__PURE__ */ import_react2.default.createElement("img", { src: item.image, alt: "" }), (item.image === "bike.webp" || item.image === "car.webp") && /* @__PURE__ */ import_react2.default.createElement("small", { className: "garage-image-note" }, "Illustrative image"), /* @__PURE__ */ import_react2.default.createElement("div", { className: "garage-card-title" }, /* @__PURE__ */ import_react2.default.createElement("strong", null, vehicleName(item)), /* @__PURE__ */ import_react2.default.createElement("div", { className: "garage-card-stats" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "garage-fuel" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Fuel", size: 14 }), " ", item.fuelType), /* @__PURE__ */ import_react2.default.createElement("span", { className: "garage-mileage" }, showMileage(getVehicleStats(item.entries).mileage))))), /* @__PURE__ */ import_react2.default.createElement(VehicleCardActions, { vehicle: item, select, edit: openVehicleEditor }))))), isHistory && vehicle && /* @__PURE__ */ import_react2.default.createElement("section", { className: "ph-advisor" }, /* @__PURE__ */ import_react2.default.createElement("a", { className: "tool-back", href: "#garage" }, "\u2039 My garage"), /* @__PURE__ */ import_react2.default.createElement("div", { className: "page-head tool-head" }, /* @__PURE__ */ import_react2.default.createElement("h1", null, isFuelHistory ? "Fuel logs" : "Service history")), /* @__PURE__ */ import_react2.default.createElement("nav", { className: "advisor-options", "aria-label": "Vehicle history" }, /* @__PURE__ */ import_react2.default.createElement("a", { href: "#fuel-logs", "aria-current": isFuelHistory ? "page" : void 0 }, "Fuel logs"), /* @__PURE__ */ import_react2.default.createElement("a", { href: "#service-history", "aria-current": !isFuelHistory ? "page" : void 0 }, "Service history")), /* @__PURE__ */ import_react2.default.createElement("section", { className: "recent" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "history-head" }, /* @__PURE__ */ import_react2.default.createElement("select", { className: "pill-select", "aria-label": "History vehicle", value: vehicle.id, onChange: (event) => select(event.target.value) }, /* @__PURE__ */ import_react2.default.createElement(VehicleOptions, { vehicles })), /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "garage-add", onClick: () => openExpenseModal(isFuelHistory ? "fuel" : "expense") }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Plus", size: 20 }), " ", isFuelHistory ? "Log fuel" : "Log service")), vehicle.entries.some((entry) => isFuelHistory ? entry.fuel : SERVICE_CATEGORIES.includes(entry.kind)) ? renderEntries(vehicle.entries.filter((entry) => isFuelHistory ? entry.fuel : SERVICE_CATEGORIES.includes(entry.kind))) : /* @__PURE__ */ import_react2.default.createElement("p", { className: "tool-muted" }, isFuelHistory ? "No fuel fills logged yet." : "No service, repair or spare-part expenses logged yet."))), !vehicle && (active === "Home" || active === "Compare" || isHistory) && /* @__PURE__ */ import_react2.default.createElement("section", { className: "advisor-panel empty-tool" }, /* @__PURE__ */ import_react2.default.createElement("h1", null, isAdvisor ? "AI Advisor" : isEv ? "EV savings" : active === "Compare" ? "Compare vehicles" : isHistory ? "Vehicle history" : "Garage overview"), /* @__PURE__ */ import_react2.default.createElement("p", null, "Add a bike or car to get started."), /* @__PURE__ */ import_react2.default.createElement("a", { className: "garage-add", href: "#garage" }, "Open my garage")), isAdvisor && vehicle && /* @__PURE__ */ import_react2.default.createElement(Advisor, { route, vehicle, select, vehicles }), active === "Home" && !isAdvisor && !isEv && vehicle && /* @__PURE__ */ import_react2.default.createElement("section", { className: "overview-page" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "overview-head" }, /* @__PURE__ */ import_react2.default.createElement("h1", null, "Garage overview"), /* @__PURE__ */ import_react2.default.createElement("div", { className: "tw:flex tw:items-center tw:gap-3" }, /* @__PURE__ */ import_react2.default.createElement(
         "select",
         {
           id: "overview-vehicle-select",
           name: "vehicle",
           className: "pill-select",
           "aria-label": "Select vehicle",
-          value: selected,
-          onChange: (e) => select(Number(e.target.value))
+          value: vehicle.id,
+          onChange: (e) => select(e.target.value)
         },
-        vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement("option", { key: v.name, value: i }, v.name))
-      ), /* @__PURE__ */ import_react.default.createElement("span", { className: "pill-static" }, "December 2026"))), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)] tw:items-stretch\r\n              tw:gap-5 tw:dashboard-compact:grid-cols-[1fr]" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:grid tw:gap-4" }, /* @__PURE__ */ import_react.default.createElement("section", { className: "detail" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "detail-select-wrap" }, /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement(VehicleOptions, { vehicles })
+      ), periodPicker)), /* @__PURE__ */ import_react2.default.createElement("div", { className: "overview-grid" }, /* @__PURE__ */ import_react2.default.createElement("section", { className: "detail" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "detail-select-wrap" }, /* @__PURE__ */ import_react2.default.createElement(
         "select",
         {
           id: "mobile-vehicle-select",
           name: "mobileVehicle",
           "aria-label": "Choose vehicle",
-          value: selected,
-          onChange: (e) => select(Number(e.target.value))
+          value: vehicle.id,
+          onChange: (e) => select(e.target.value)
         },
-        vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement("option", { key: v.name, value: i }, v.name))
-      )), /* @__PURE__ */ import_react.default.createElement("div", { className: "spotlight-copy" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "spotlight-brand" }, vehicle.brand), /* @__PURE__ */ import_react.default.createElement("h2", { className: "spotlight-model" }, vehicle.model)), /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement(VehicleOptions, { vehicles })
+      ), periodPicker), /* @__PURE__ */ import_react2.default.createElement(
         "img",
         {
           className: "detail-img",
+          "data-vehicle-type": vehicle.type,
           src: vehicle.image,
-          alt: vehicle.name
+          alt: ""
         }
-      ), /* @__PURE__ */ import_react.default.createElement("div", { className: "tw:relative tw:z-2" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "expense-kicker" }, "Monthly expenses"), /* @__PURE__ */ import_react.default.createElement("strong", { className: "expense-total" }, rupees.format(totalsHere.Petrol + totalsHere.Service)), /* @__PURE__ */ import_react.default.createElement("div", { className: "mobile-lines" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 19 }), " Fuel"), /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(totalsHere.Petrol))), /* @__PURE__ */ import_react.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Service", size: 19 }), " Service"), /* @__PURE__ */ import_react.default.createElement("b", null, rupees.format(totalsHere.Service)))), /* @__PURE__ */ import_react.default.createElement(
+      ), /* @__PURE__ */ import_react2.default.createElement("div", { className: "spotlight-info" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "spotlight-copy" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "spotlight-brand" }, vehicle.brand), /* @__PURE__ */ import_react2.default.createElement("h2", { className: "spotlight-model" }, vehicle.model)), /* @__PURE__ */ import_react2.default.createElement("div", null, /* @__PURE__ */ import_react2.default.createElement("span", { className: "expense-kicker" }, "Monthly expenses"), /* @__PURE__ */ import_react2.default.createElement("strong", { className: "expense-total" }, rupees.format(stats.total)), /* @__PURE__ */ import_react2.default.createElement("div", { className: "mobile-lines" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Fuel", size: 19 }), " ", /* @__PURE__ */ import_react2.default.createElement("a", { href: "#fuel-logs" }, "Fuel")), /* @__PURE__ */ import_react2.default.createElement("b", null, rupees.format(stats.fuelCost))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Service", size: 19 }), " ", /* @__PURE__ */ import_react2.default.createElement("a", { href: "#service-history" }, "Service")), /* @__PURE__ */ import_react2.default.createElement("b", null, rupees.format(stats.serviceCost))), stats.otherCost > 0 && /* @__PURE__ */ import_react2.default.createElement("div", { className: "line" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "line-label" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Coins", size: 19 }), " Other expenses"), /* @__PURE__ */ import_react2.default.createElement("b", null, rupees.format(stats.otherCost)))), /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
           className: "add",
-          onClick: openExpenseModal
+          onClick: () => openExpenseModal()
         },
         "+ Add expense"
-      ))), /* @__PURE__ */ import_react.default.createElement("a", { className: "advisor-entry", href: "#advisor-cost" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Gauge" }), /* @__PURE__ */ import_react.default.createElement("span", null, /* @__PURE__ */ import_react.default.createElement("strong", null, "AI Advisor"), /* @__PURE__ */ import_react.default.createElement("small", null, "Forecast costs or compare a replacement")), /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronRight" })), /* @__PURE__ */ import_react.default.createElement("div", { className: "split-costs" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "cost-tile" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Fuel", size: 22 })), /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react.default.createElement("small", null, "Fuel"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(totalsHere.Petrol))), /* @__PURE__ */ import_react.default.createElement("span", { className: "tile-sub" }, litresHere, " L of petrol")), /* @__PURE__ */ import_react.default.createElement("div", { className: "cost-tile" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Service", size: 22 })), /* @__PURE__ */ import_react.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react.default.createElement("small", null, "Service"), /* @__PURE__ */ import_react.default.createElement("strong", null, rupees.format(totalsHere.Service))), /* @__PURE__ */ import_react.default.createElement("span", { className: "tile-sub" }, countsHere.Service, " service", " ", countsHere.Service === 1 ? "visit" : "visits")))), /* @__PURE__ */ import_react.default.createElement("section", { className: "recent" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Recent expenses"), /* @__PURE__ */ import_react.default.createElement("div", { className: "recent-list" }, visibleEntries.map(([kind, day, amount, meta], i) => /* @__PURE__ */ import_react.default.createElement("div", { className: "line", key: `${kind}-${day}-${i}` }, /* @__PURE__ */ import_react.default.createElement("span", { className: "recent-item" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "recent-icon" }, /* @__PURE__ */ import_react.default.createElement(
-        Icon,
+      )))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "overview-tools" }, /* @__PURE__ */ import_react2.default.createElement(
+        OverviewToolCard,
         {
-          name: kind === "Petrol" ? "Fuel" : "Service",
-          size: 20
-        }
-      )), /* @__PURE__ */ import_react.default.createElement("span", null, /* @__PURE__ */ import_react.default.createElement("strong", null, kind), /* @__PURE__ */ import_react.default.createElement("small", null, meta?.dateLabel || `${day} Dec`))), /* @__PURE__ */ import_react.default.createElement("b", { className: "recent-amt" }, rupees.format(amount))))), entriesHere.length > 3 ? /* @__PURE__ */ import_react.default.createElement(
+          href: "#advisor-cost",
+          icon: "Gauge",
+          title: "AI Advisor",
+          description: "Forecast costs or compare keeping, repairing and replacing"
+        },
+        /* @__PURE__ */ import_react2.default.createElement(HeroGaugeDecoration, { className: "overview-banner-gauge" })
+      ), /* @__PURE__ */ import_react2.default.createElement(
+        OverviewToolCard,
+        {
+          href: "#ev-savings",
+          icon: "Bolt",
+          title: "EV savings calculator",
+          description: "Estimate charging costs, annual savings and payback"
+        },
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "overview-banner-mark" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Bolt", size: 104 }))
+      ), /* @__PURE__ */ import_react2.default.createElement("div", { className: "split-costs" }, /* @__PURE__ */ import_react2.default.createElement("a", { className: "cost-tile", href: "#fuel-logs" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Fuel", size: 22 })), /* @__PURE__ */ import_react2.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react2.default.createElement("small", null, "Fuel"), /* @__PURE__ */ import_react2.default.createElement("strong", null, rupees.format(stats.fuelCost))), /* @__PURE__ */ import_react2.default.createElement("span", { className: "tile-sub" }, stats.fuelCount, " ", stats.fuelCount === 1 ? "fill" : "fills")), /* @__PURE__ */ import_react2.default.createElement("a", { className: "cost-tile", href: "#service-history" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Service", size: 22 })), /* @__PURE__ */ import_react2.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react2.default.createElement("small", null, "Service"), /* @__PURE__ */ import_react2.default.createElement("strong", null, rupees.format(stats.serviceCost))), /* @__PURE__ */ import_react2.default.createElement("span", { className: "tile-sub" }, stats.serviceCount, " ", stats.serviceCount === 1 ? "entry" : "entries")), stats.otherCost > 0 && /* @__PURE__ */ import_react2.default.createElement("div", { className: "cost-tile" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "tile-icon" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Coins", size: 22 })), /* @__PURE__ */ import_react2.default.createElement("div", { className: "tile-main" }, /* @__PURE__ */ import_react2.default.createElement("small", null, "Other expenses"), /* @__PURE__ */ import_react2.default.createElement("strong", null, rupees.format(stats.otherCost)))))), /* @__PURE__ */ import_react2.default.createElement("section", { className: "recent overview-expenses" }, /* @__PURE__ */ import_react2.default.createElement("header", { className: "overview-expenses-head overview-banner" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "overview-banner-badge" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Notes" })), /* @__PURE__ */ import_react2.default.createElement("h2", { className: "overview-banner-copy" }, "Recent expenses"), /* @__PURE__ */ import_react2.default.createElement("span", { className: "overview-banner-mark" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Notes", size: 100 }))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "overview-expenses-body" }, visibleEntries.length ? renderEntries(visibleEntries) : /* @__PURE__ */ import_react2.default.createElement("p", { className: "tool-muted" }, "No expenses this month."), monthlyEntries.length > 4 && /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "history-toggle", onClick: () => setShowAllHistory((open) => !open) }, showAllHistory ? "Show fewer" : "View all monthly expenses")))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "insights-grid" }, /* @__PURE__ */ import_react2.default.createElement("section", { className: "recent" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, "Mileage"), /* @__PURE__ */ import_react2.default.createElement("strong", { className: "insight-value" }, showMileage(stats.mileage)), /* @__PURE__ */ import_react2.default.createElement("p", { className: "tool-muted" }, stats.mileage == null ? "Log two full tanks with odometer readings and record litres for every fill between them." : "Based on full-tank intervals ending this month."), /* @__PURE__ */ import_react2.default.createElement("a", { className: "history-toggle", href: "#fuel-logs" }, "View fuel logs")), /* @__PURE__ */ import_react2.default.createElement("section", { className: "recent" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, "Environmental impact"), /* @__PURE__ */ import_react2.default.createElement("strong", { className: "insight-value" }, stats.litres > 0 ? quantity.format(stats.co2) + " kg CO\u2082" : "\u2014"), /* @__PURE__ */ import_react2.default.createElement("p", { className: "tool-muted" }, stats.litres > 0 ? "Estimated tailpipe emissions from " + quantity.format(stats.litres) + " L logged this month." : "Log a fill with litres to estimate tailpipe emissions."), stats.missingVolume > 0 && /* @__PURE__ */ import_react2.default.createElement("p", { className: "tool-muted" }, stats.missingVolume, " ", stats.missingVolume === 1 ? "fill is" : "fills are", " missing litres."), /* @__PURE__ */ import_react2.default.createElement("a", { className: "history-toggle", href: EMISSIONS_SOURCE, target: "_blank", rel: "noreferrer" }, "EPA emission factors"))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "overview-garage" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "overview-garage-head" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, "My garage"), /* @__PURE__ */ import_react2.default.createElement("a", { href: "#compare" }, "Compare vehicles \u2192")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "mini-fleet" }, vehicles.map((item) => /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
-          className: "history-toggle",
-          onClick: () => setShowAllHistory((open) => !open)
+          key: item.id,
+          className: item.id === vehicle.id ? "mini-card is-selected" : "mini-card",
+          onClick: () => select(item.id)
         },
-        showAllHistory ? "Show fewer" : "View history"
-      ) : /* @__PURE__ */ import_react.default.createElement(
-        "button",
+        /* @__PURE__ */ import_react2.default.createElement("img", { src: item.image, alt: "" }),
+        /* @__PURE__ */ import_react2.default.createElement("div", { className: "mini-info" }, /* @__PURE__ */ import_react2.default.createElement("strong", null, vehicleName(item)), /* @__PURE__ */ import_react2.default.createElement("span", null, item.type, " \xB7 ", item.fuelType))
+      ))))), isEv && vehicle && /* @__PURE__ */ import_react2.default.createElement(EvSavings, { vehicles, vehicle, select, stats: getVehicleStats(vehicle.entries) }), active === "Compare" && vehicle && /* @__PURE__ */ import_react2.default.createElement("section", { className: "compare-page" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "page-head compare-desktop-head" }, /* @__PURE__ */ import_react2.default.createElement("h1", null, "Compare vehicles")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "compare-stack" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "comparison" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "compare-month" }, periodPicker), vehicles.length < 2 && /* @__PURE__ */ import_react2.default.createElement("p", { className: "tool-muted" }, "Add another vehicle to compare costs and mileage."), /* @__PURE__ */ import_react2.default.createElement("div", { className: "pair compare-vehicles-row" }, compared.filter(Boolean).map((item, index) => /* @__PURE__ */ import_react2.default.createElement("div", { className: "compare-vehicle", key: index }, /* @__PURE__ */ import_react2.default.createElement("img", { src: item.image, alt: "" }), /* @__PURE__ */ import_react2.default.createElement(
+        "select",
         {
-          type: "button",
-          className: "history-toggle",
-          onClick: openExpenseModal
+          className: "pill-select",
+          value: item.id,
+          "aria-label": index === 0 ? "First vehicle" : "Second vehicle",
+          onChange: (event) => changeCompared(index, event.target.value)
         },
-        "+ Log new entry"
-      ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-garage" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "overview-garage-head" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "My garage"), /* @__PURE__ */ import_react.default.createElement("a", { href: "#compare" }, "Compare vehicles \u2192")), /* @__PURE__ */ import_react.default.createElement("div", { className: "mini-fleet" }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement(
-        "button",
-        {
-          type: "button",
-          key: v.name,
-          className: i === selected ? "mini-card is-selected" : "mini-card",
-          onClick: () => select(i)
-        },
-        /* @__PURE__ */ import_react.default.createElement("img", { src: v.image, alt: "" }),
-        /* @__PURE__ */ import_react.default.createElement("div", { className: "mini-info" }, /* @__PURE__ */ import_react.default.createElement("strong", null, v.name), /* @__PURE__ */ import_react.default.createElement("span", null, v.mileage, " km/L"))
-      ))))), active === "Compare" && /* @__PURE__ */ import_react.default.createElement("section", { className: "compare-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "page-head compare-desktop-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "Compare vehicles")), /* @__PURE__ */ import_react.default.createElement("div", { className: "comparison" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "compare-month" }, /* @__PURE__ */ import_react.default.createElement("span", { "aria-hidden": "true" }, "\u2039"), /* @__PURE__ */ import_react.default.createElement("h2", null, "December 2026"), /* @__PURE__ */ import_react.default.createElement("span", { "aria-hidden": "true" }, "\u203A")), /* @__PURE__ */ import_react.default.createElement("div", { className: "pair compare-vehicles-row" }, vehicles.map((v) => /* @__PURE__ */ import_react.default.createElement("div", { className: "compare-vehicle", key: v.name }, /* @__PURE__ */ import_react.default.createElement("img", { src: v.image, alt: v.name }), /* @__PURE__ */ import_react.default.createElement("strong", null, v.name), /* @__PURE__ */ import_react.default.createElement("span", { className: "score-pill" }, /* @__PURE__ */ import_react.default.createElement("b", null, v.score), "/100")))), [
-        ["Mileage", vehicles.map((v) => v.mileage + " km/L")],
-        ["Fuel used", litresTotals.map((l) => l + " L")],
-        ["Fuel cost", totals.map((t) => rupees.format(t.Petrol))],
-        ["Service", totals.map((t) => rupees.format(t.Service))]
-      ].map(([label, values]) => /* @__PURE__ */ import_react.default.createElement("div", { className: "metric", key: label }, /* @__PURE__ */ import_react.default.createElement("small", null, label), /* @__PURE__ */ import_react.default.createElement("div", { className: "pair" }, values.map((value, i) => /* @__PURE__ */ import_react.default.createElement("b", { key: i }, value))))))), active === "Profile" && !isEditProfile && /* @__PURE__ */ import_react.default.createElement("section", { className: "profile-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "page-head" }, /* @__PURE__ */ import_react.default.createElement("h1", null, "My profile")), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-hero" }, /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement(VehicleOptions, { vehicles })
+      ), /* @__PURE__ */ import_react2.default.createElement("div", { className: "compare-score" }, /* @__PURE__ */ import_react2.default.createElement("small", null, item.sampleScore ? "Sample score" : "Owner score"), /* @__PURE__ */ import_react2.default.createElement("span", { className: "score-pill" }, item.score == null ? "Unrated" : /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement("b", null, item.score), "/100")))))), comparisonMetrics.length > 0 && [
+        ["Total expenses", comparisonMetrics.map((item) => rupees.format(item.total))],
+        ["Mileage", comparisonMetrics.map((item) => showMileage(item.mileage))],
+        ["Fuel logged", comparisonMetrics.map((item) => item.litres > 0 ? quantity.format(item.litres) + " L" + (item.missingVolume ? " recorded" : "") : "\u2014")],
+        ["Fuel cost", comparisonMetrics.map((item) => rupees.format(item.fuelCost))],
+        ["Service costs", comparisonMetrics.map((item) => rupees.format(item.serviceCost))],
+        ["Other expenses", comparisonMetrics.map((item) => rupees.format(item.otherCost))]
+      ].map(([label, values]) => /* @__PURE__ */ import_react2.default.createElement("div", { className: "metric", key: label }, /* @__PURE__ */ import_react2.default.createElement("small", null, label), /* @__PURE__ */ import_react2.default.createElement("div", { className: "pair" }, values.map((value, index) => /* @__PURE__ */ import_react2.default.createElement("b", { key: index }, value))))), /* @__PURE__ */ import_react2.default.createElement("a", { className: "history-toggle score-link", href: "#garage" }, "Manage scores in My garage")))), active === "Profile" && !isEditProfile && /* @__PURE__ */ import_react2.default.createElement("section", { className: "profile-page" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "page-head" }, /* @__PURE__ */ import_react2.default.createElement("h1", null, "My profile")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-hero" }, /* @__PURE__ */ import_react2.default.createElement(
         ProfileAvatar,
         {
           firstName: profile.firstName,
@@ -21987,7 +22234,7 @@
           photo: profile.photo,
           className: "profile-avatar"
         }
-      ), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-hero-divider", "aria-hidden": "true" }), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-hero-info" }, /* @__PURE__ */ import_react.default.createElement("h2", null, `${profile.firstName} ${profile.lastName}`.trim()), /* @__PURE__ */ import_react.default.createElement(
+      ), /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-hero-divider", "aria-hidden": "true" }), /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-hero-info" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, `${profile.firstName} ${profile.lastName}`.trim()), /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -21995,17 +22242,17 @@
           onClick: openEditProfile
         },
         "Edit profile"
-      )), /* @__PURE__ */ import_react.default.createElement(HeroGaugeDecoration, null)), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-grid" }, /* @__PURE__ */ import_react.default.createElement("section", { className: "profile-card" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-card-head" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "My garage"), /* @__PURE__ */ import_react.default.createElement("span", { className: "vehicle-count-pill" }, vehicles.length, " ", vehicles.length === 1 ? "vehicle" : "vehicles")), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-garage-list" }, vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement(
+      )), /* @__PURE__ */ import_react2.default.createElement(HeroGaugeDecoration, null)), /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-grid" }, /* @__PURE__ */ import_react2.default.createElement("section", { className: "profile-card" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-card-head" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, "My garage"), /* @__PURE__ */ import_react2.default.createElement("span", { className: "vehicle-count-pill" }, vehicles.length, " ", vehicles.length === 1 ? "vehicle" : "vehicles")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-garage-list" }, vehicles.map((item) => /* @__PURE__ */ import_react2.default.createElement(
         "a",
         {
           href: "#overview",
-          key: v.name,
+          key: item.id,
           className: "profile-garage-row",
-          onClick: () => select(i)
+          onClick: () => select(item.id)
         },
-        /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-garage-img-wrap" }, /* @__PURE__ */ import_react.default.createElement("img", { src: v.image, alt: v.name })),
-        /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-garage-name" }, /* @__PURE__ */ import_react.default.createElement("strong", null, v.name))
-      )))), /* @__PURE__ */ import_react.default.createElement("section", { className: "profile-card" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-card-head" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Preferences")), /* @__PURE__ */ import_react.default.createElement("div", { className: "preferences-list" }, PREFERENCE_CONFIG.map((item) => /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-garage-img-wrap" }, /* @__PURE__ */ import_react2.default.createElement("img", { src: item.image, alt: "" })),
+        /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-garage-name" }, /* @__PURE__ */ import_react2.default.createElement("strong", null, vehicleName(item)))
+      )))), /* @__PURE__ */ import_react2.default.createElement("section", { className: "profile-card" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-card-head" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, "Preferences")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "preferences-list" }, PREFERENCE_CONFIG.map((item) => /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22013,9 +22260,9 @@
           className: "preference-row",
           onClick: () => openPreferencePicker(item.key)
         },
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "preference-label" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "preference-icon" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: item.icon, size: 22 })), /* @__PURE__ */ import_react.default.createElement("span", null, item.label)),
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "preference-value" }, /* @__PURE__ */ import_react.default.createElement("span", null, preferences[item.key]), /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronRight", size: 18 }))
-      )))))), isEditProfile && /* @__PURE__ */ import_react.default.createElement("section", { className: "edit-profile-page" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "edit-profile-head" }, /* @__PURE__ */ import_react.default.createElement("a", { href: "#profile", className: "edit-back-link", "aria-label": "Back to profile" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronLeft", size: 22 })), /* @__PURE__ */ import_react.default.createElement("h1", null, "Edit profile")), /* @__PURE__ */ import_react.default.createElement("form", { className: "edit-profile-form", onSubmit: saveProfile }, /* @__PURE__ */ import_react.default.createElement("div", { className: "edit-avatar-block" }, /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "preference-label" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "preference-icon" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: item.icon, size: 22 })), /* @__PURE__ */ import_react2.default.createElement("span", null, item.label)),
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "preference-value" }, /* @__PURE__ */ import_react2.default.createElement("span", null, preferences[item.key]), /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "ChevronRight", size: 18 }))
+      )))))), isEditProfile && /* @__PURE__ */ import_react2.default.createElement("section", { className: "edit-profile-page" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "edit-profile-head" }, /* @__PURE__ */ import_react2.default.createElement("a", { href: "#profile", className: "edit-back-link", "aria-label": "Back to profile" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "ChevronLeft", size: 22 })), /* @__PURE__ */ import_react2.default.createElement("h1", null, "Edit profile")), /* @__PURE__ */ import_react2.default.createElement("form", { className: "edit-profile-form", onSubmit: saveProfile }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "edit-avatar-block" }, /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22023,7 +22270,7 @@
           onClick: () => photoInput.current?.click(),
           "aria-label": "Change profile photo"
         },
-        /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement(
           ProfileAvatar,
           {
             firstName: draftProfile.firstName,
@@ -22032,8 +22279,8 @@
             className: "edit-avatar-circle"
           }
         ),
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "edit-camera-badge", "aria-hidden": "true" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Camera", size: 18 }))
-      ), /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "edit-camera-badge", "aria-hidden": "true" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Camera", size: 18 }))
+      ), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           ref: photoInput,
@@ -22042,7 +22289,7 @@
           className: "tw:sr-only",
           onChange: handlePhotoChange
         }
-      ), /* @__PURE__ */ import_react.default.createElement("div", { className: "edit-photo-actions" }, /* @__PURE__ */ import_react.default.createElement(
+      ), /* @__PURE__ */ import_react2.default.createElement("div", { className: "edit-photo-actions" }, /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22050,7 +22297,7 @@
           onClick: () => photoInput.current?.click()
         },
         "Change photo"
-      ), draftProfile.photo && /* @__PURE__ */ import_react.default.createElement(
+      ), draftProfile.photo && /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22058,7 +22305,7 @@
           onClick: () => setDraftProfile((prev) => ({ ...prev, photo: null }))
         },
         "Remove"
-      ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "profile-card edit-details-card" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Personal details"), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "profile-first-name" }, /* @__PURE__ */ import_react.default.createElement("span", null, "First name"), /* @__PURE__ */ import_react.default.createElement(
+      ))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "profile-card edit-details-card" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, "Personal details"), /* @__PURE__ */ import_react2.default.createElement("label", { htmlFor: "profile-first-name" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "First name"), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "profile-first-name",
@@ -22071,7 +22318,7 @@
           })),
           required: true
         }
-      )), /* @__PURE__ */ import_react.default.createElement("label", { htmlFor: "profile-last-name" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Last name"), /* @__PURE__ */ import_react.default.createElement(
+      )), /* @__PURE__ */ import_react2.default.createElement("label", { htmlFor: "profile-last-name" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Last name"), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "profile-last-name",
@@ -22084,7 +22331,7 @@
           })),
           required: true
         }
-      ))), /* @__PURE__ */ import_react.default.createElement("div", { className: "edit-actions" }, /* @__PURE__ */ import_react.default.createElement("button", { type: "submit", className: "save-profile-btn" }, "Save changes"), /* @__PURE__ */ import_react.default.createElement(
+      ))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "edit-actions" }, /* @__PURE__ */ import_react2.default.createElement("button", { type: "submit", className: "save-profile-btn" }, "Save changes"), /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22093,12 +22340,12 @@
         },
         "Cancel"
       )))))),
-      /* @__PURE__ */ import_react.default.createElement("nav", { className: "dock", "aria-label": "Dashboard navigation" }, [
+      /* @__PURE__ */ import_react2.default.createElement("nav", { className: "dock", "aria-label": "Dashboard navigation" }, [
         ["Home", "#overview"],
         ["Garage", "#garage"],
         ["Compare", "#compare"],
         ["Profile", "#profile"]
-      ].map(([name, href]) => /* @__PURE__ */ import_react.default.createElement(
+      ].map(([name, href]) => /* @__PURE__ */ import_react2.default.createElement(
         "a",
         {
           key: name,
@@ -22106,10 +22353,10 @@
           "aria-label": name,
           "aria-current": name === active ? "page" : void 0
         },
-        /* @__PURE__ */ import_react.default.createElement(Icon, { name }),
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "dock-label" }, /* @__PURE__ */ import_react.default.createElement("span", null, name))
+        /* @__PURE__ */ import_react2.default.createElement(Icon, { name }),
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "dock-label" }, /* @__PURE__ */ import_react2.default.createElement("span", null, name))
       ))),
-      /* @__PURE__ */ import_react.default.createElement("dialog", { ref: prefDialog, onClose: () => setEditingPrefKey(null) }, editingPref && /* @__PURE__ */ import_react.default.createElement("div", { className: "pref-modal" }, /* @__PURE__ */ import_react.default.createElement("h2", null, editingPref.label), /* @__PURE__ */ import_react.default.createElement("p", null, "Choose your preferred ", editingPref.label.toLowerCase(), " format."), /* @__PURE__ */ import_react.default.createElement("div", { className: "pref-options" }, editingPref.options.map((option) => /* @__PURE__ */ import_react.default.createElement(
+      /* @__PURE__ */ import_react2.default.createElement("dialog", { ref: prefDialog, onClose: () => setEditingPrefKey(null) }, editingPref && /* @__PURE__ */ import_react2.default.createElement("div", { className: "pref-modal" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, editingPref.label), /* @__PURE__ */ import_react2.default.createElement("p", null, editingPrefKey === "currency" ? "Choose your preferred currency. Demo expenses and estimates use INR." : "Choose your preferred " + editingPref.label.toLowerCase() + " format."), /* @__PURE__ */ import_react2.default.createElement("div", { className: "pref-options" }, editingPref.options.map((option) => /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22117,9 +22364,9 @@
           className: "pref-option-btn" + (preferences[editingPref.key] === option ? " is-selected" : ""),
           onClick: () => selectPreference(editingPref.key, option)
         },
-        /* @__PURE__ */ import_react.default.createElement("span", null, option),
-        preferences[editingPref.key] === option && /* @__PURE__ */ import_react.default.createElement("span", { className: "pref-check" }, "Active")
-      ))), /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement("span", null, option),
+        preferences[editingPref.key] === option && /* @__PURE__ */ import_react2.default.createElement("span", { className: "pref-check" }, "Active")
+      ))), /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22128,7 +22375,48 @@
         },
         "Cancel"
       ))),
-      /* @__PURE__ */ import_react.default.createElement("dialog", { ref: formDialog, className: "expense-sheet" }, /* @__PURE__ */ import_react.default.createElement("div", { className: "expense-sheet-handle", "aria-hidden": "true" }), /* @__PURE__ */ import_react.default.createElement("form", { className: "expense-sheet-form", onSubmit: addExpense }, /* @__PURE__ */ import_react.default.createElement("div", { className: "expense-sheet-head" }, /* @__PURE__ */ import_react.default.createElement("h2", null, "Add expense"), /* @__PURE__ */ import_react.default.createElement(
+      /* @__PURE__ */ import_react2.default.createElement("dialog", { ref: vehicleDialog, className: "expense-sheet", "aria-labelledby": "vehicle-editor-title" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "expense-sheet-handle", "aria-hidden": "true" }), vehicleDraft && /* @__PURE__ */ import_react2.default.createElement("form", { className: "expense-sheet-form", onSubmit: saveVehicle }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "expense-sheet-head" }, /* @__PURE__ */ import_react2.default.createElement("h2", { id: "vehicle-editor-title" }, confirmRemove ? "Remove vehicle?" : vehicleDraft.id ? "Edit vehicle" : "Add vehicle"), /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "expense-sheet-close", "aria-label": "Close", onClick: () => vehicleDialog.current.close() }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Close", size: 20 }))), confirmRemove ? /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement("p", { className: "tool-muted" }, "Remove ", vehicleName(vehicleDraft), " and its expense history from this browser?"), /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "sheet-submit-btn", onClick: removeVehicle }, "Remove vehicle"), /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "secondary-action", onClick: () => setConfirmRemove(false) }, "Cancel")) : /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-two-col" }, /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, "Make"), /* @__PURE__ */ import_react2.default.createElement(
+        "input",
+        {
+          name: "brand",
+          type: "text",
+          value: vehicleDraft.brand,
+          required: true,
+          maxLength: 40,
+          autoFocus: true,
+          onChange: (event) => {
+            event.target.setCustomValidity("");
+            setVehicleDraft({ ...vehicleDraft, brand: event.target.value });
+          }
+        }
+      )), /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, "Model"), /* @__PURE__ */ import_react2.default.createElement(
+        "input",
+        {
+          name: "model",
+          type: "text",
+          value: vehicleDraft.model,
+          required: true,
+          maxLength: 50,
+          onChange: (event) => {
+            event.target.setCustomValidity("");
+            setVehicleDraft({ ...vehicleDraft, model: event.target.value });
+          }
+        }
+      ))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-two-col" }, [
+        ["type", "Vehicle type", ["Bike", "Car"]],
+        ["fuelType", "Fuel type", ["Petrol", "Diesel"]]
+      ].map(([key, label, options]) => /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field", key }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, label), /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-select-wrap" }, /* @__PURE__ */ import_react2.default.createElement("select", { value: vehicleDraft[key], onChange: (event) => setVehicleDraft({ ...vehicleDraft, [key]: event.target.value }) }, options.map((option) => /* @__PURE__ */ import_react2.default.createElement("option", { key: option }, option))), /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "ChevronDown", size: 18 }))))), /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, "Owner score (0\u2013100, optional)"), /* @__PURE__ */ import_react2.default.createElement(
+        "input",
+        {
+          type: "number",
+          min: "0",
+          max: "100",
+          step: "1",
+          value: vehicleDraft.sampleScore ? "" : vehicleDraft.score ?? "",
+          onChange: (event) => setVehicleDraft({ ...vehicleDraft, score: event.target.value, sampleScore: false })
+        }
+      )), /* @__PURE__ */ import_react2.default.createElement("button", { type: "submit", className: "sheet-submit-btn" }, vehicleDraft.id ? "Save changes" : "Add vehicle"), vehicleDraft.id && /* @__PURE__ */ import_react2.default.createElement("button", { type: "button", className: "text-action", onClick: () => setConfirmRemove(true) }, "Remove vehicle")))),
+      /* @__PURE__ */ import_react2.default.createElement("dialog", { ref: formDialog, className: "expense-sheet", "aria-labelledby": "expense-title" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "expense-sheet-handle", "aria-hidden": "true" }), /* @__PURE__ */ import_react2.default.createElement("form", { className: "expense-sheet-form", onSubmit: addExpense }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "expense-sheet-head" }, /* @__PURE__ */ import_react2.default.createElement("h2", { id: "expense-title" }, "Add expense"), /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22136,26 +22424,20 @@
           onClick: () => formDialog.current?.close(),
           "aria-label": "Close"
         },
-        /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Close", size: 20 })
-      )), /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-vehicle-box", htmlFor: "expense-vehicle" }, /* @__PURE__ */ import_react.default.createElement(
-        "img",
-        {
-          src: vehicles[expenseForm.vehicleIndex].image,
-          alt: "",
-          className: "sheet-vehicle-thumb"
-        }
-      ), /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Close", size: 20 })
+      )), /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-vehicle-box", htmlFor: "expense-vehicle" }, expenseVehicle && /* @__PURE__ */ import_react2.default.createElement("img", { src: expenseVehicle.image, alt: "", className: "sheet-vehicle-thumb" }), /* @__PURE__ */ import_react2.default.createElement(
         "select",
         {
           id: "expense-vehicle",
-          value: expenseForm.vehicleIndex,
+          "aria-label": "Expense vehicle",
+          value: expenseVehicle?.id ?? "",
           onChange: (e) => setExpenseForm((prev) => ({
             ...prev,
-            vehicleIndex: Number(e.target.value)
+            vehicleId: e.target.value
           }))
         },
-        vehicles.map((v, i) => /* @__PURE__ */ import_react.default.createElement("option", { key: v.name, value: i }, v.name))
-      ), /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-chevron", "aria-hidden": "true" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronDown", size: 18 }))), /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-tabs", role: "tablist", "aria-label": "Expense type" }, /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement(VehicleOptions, { vehicles })
+      ), /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-chevron", "aria-hidden": "true" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "ChevronDown", size: 18 }))), /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-tabs", role: "tablist", "aria-label": "Expense type" }, /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22165,7 +22447,7 @@
           onClick: () => setExpenseForm((prev) => ({ ...prev, tab: "fuel" }))
         },
         "Fuel fill"
-      ), /* @__PURE__ */ import_react.default.createElement(
+      ), /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22175,27 +22457,29 @@
           onClick: () => setExpenseForm((prev) => ({ ...prev, tab: "expense" }))
         },
         "Vehicle expense"
-      )), /* @__PURE__ */ import_react.default.createElement(
+      )), /* @__PURE__ */ import_react2.default.createElement(
         "div",
         {
           className: "sheet-date-row",
           onClick: () => dateInputRef.current?.showPicker?.() || dateInputRef.current?.focus()
         },
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-date-label" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Calendar", size: 19 }), /* @__PURE__ */ import_react.default.createElement("span", null, "Date")),
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-date-value" }, formatShortDate(expenseForm.date)),
-        /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-date-label" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Calendar", size: 19 }), /* @__PURE__ */ import_react2.default.createElement("span", null, "Date")),
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-date-value" }, formatShortDate(expenseForm.date)),
+        /* @__PURE__ */ import_react2.default.createElement(
           "input",
           {
             ref: dateInputRef,
             id: "expense-date",
             type: "date",
             value: expenseForm.date,
+            max: todayISO(),
+            required: true,
             "aria-label": "Expense date",
             className: "sheet-date-input",
             onChange: (e) => setExpenseForm((prev) => ({ ...prev, date: e.target.value }))
           }
         )
-      ), expenseForm.tab === "fuel" ? /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-tab-panel" }, /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-field", htmlFor: "fuel-amount" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Amount (", currencySymbol, ")"), expenseForm.calculatedField === "amount" && /* @__PURE__ */ import_react.default.createElement("span", { className: "calculated-pill" }, "Calculated")), /* @__PURE__ */ import_react.default.createElement(
+      ), expenseForm.tab === "fuel" ? /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-tab-panel" }, /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field", htmlFor: "fuel-amount" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Amount (\u20B9)"), expenseForm.calculatedField === "amount" && /* @__PURE__ */ import_react2.default.createElement("span", { className: "calculated-pill" }, "Calculated")), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "fuel-amount",
@@ -22207,7 +22491,7 @@
           onChange: (e) => updateFuelField("amount", e.target.value),
           required: true
         }
-      )), /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-two-col" }, /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-field", htmlFor: "fuel-litres" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Litres (L)"), expenseForm.calculatedField === "litres" && /* @__PURE__ */ import_react.default.createElement("span", { className: "calculated-pill" }, "Calculated")), /* @__PURE__ */ import_react.default.createElement(
+      )), /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-two-col" }, /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field", htmlFor: "fuel-litres" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Litres (L)"), expenseForm.calculatedField === "litres" && /* @__PURE__ */ import_react2.default.createElement("span", { className: "calculated-pill" }, "Calculated")), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "fuel-litres",
@@ -22218,7 +22502,7 @@
           value: expenseForm.litres,
           onChange: (e) => updateFuelField("litres", e.target.value)
         }
-      )), /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-field", htmlFor: "fuel-price" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Price per litre (", currencySymbol, ")"), expenseForm.calculatedField === "pricePerLitre" && /* @__PURE__ */ import_react.default.createElement("span", { className: "calculated-pill" }, "Calculated")), /* @__PURE__ */ import_react.default.createElement(
+      )), /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field", htmlFor: "fuel-price" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Price per litre (\u20B9)"), expenseForm.calculatedField === "pricePerLitre" && /* @__PURE__ */ import_react2.default.createElement("span", { className: "calculated-pill" }, "Calculated")), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "fuel-price",
@@ -22229,7 +22513,7 @@
           value: expenseForm.pricePerLitre,
           onChange: (e) => updateFuelField("pricePerLitre", e.target.value)
         }
-      ))), /* @__PURE__ */ import_react.default.createElement("p", { className: "sheet-helper-text" }, "Enter any two to calculate the third."), /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-accordion" }, /* @__PURE__ */ import_react.default.createElement(
+      ))), /* @__PURE__ */ import_react2.default.createElement("p", { className: "sheet-helper-text" }, "Enter any two to calculate the third."), /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-accordion" }, /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22240,15 +22524,15 @@
             trackMileageOpen: !prev.trackMileageOpen
           }))
         },
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-accordion-title" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Gauge", size: 19 }), /* @__PURE__ */ import_react.default.createElement("span", null, "Track mileage")),
-        /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-accordion-title" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Gauge", size: 19 }), /* @__PURE__ */ import_react2.default.createElement("span", null, "Track mileage")),
+        /* @__PURE__ */ import_react2.default.createElement(
           Icon,
           {
             name: expenseForm.trackMileageOpen ? "ChevronUp" : "ChevronDown",
             size: 18
           }
         )
-      ), expenseForm.trackMileageOpen && /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-accordion-body" }, /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-field", htmlFor: "fuel-odometer" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Odometer (", distanceUnit, ")")), /* @__PURE__ */ import_react.default.createElement(
+      ), expenseForm.trackMileageOpen && /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-accordion-body" }, /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field", htmlFor: "fuel-odometer" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Odometer (", distanceUnit, ")")), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "fuel-odometer",
@@ -22262,7 +22546,7 @@
             odometer: e.target.value
           }))
         }
-      )), /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-switch-row" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Filled to full tank"), /* @__PURE__ */ import_react.default.createElement(
+      )), /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-switch-row" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Filled to full tank"), /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22275,8 +22559,8 @@
             fullTank: !prev.fullTank
           }))
         },
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-switch-knob" })
-      )))), /* @__PURE__ */ import_react.default.createElement("button", { type: "submit", className: "sheet-submit-btn" }, "Save fuel fill")) : /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-tab-panel" }, /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-field sheet-select-field", htmlFor: "expense-category" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Category")), /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-select-wrap" }, /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-switch-knob" })
+      )))), /* @__PURE__ */ import_react2.default.createElement("button", { type: "submit", className: "sheet-submit-btn" }, "Save fuel fill")) : /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-tab-panel" }, /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field sheet-select-field", htmlFor: "expense-category" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Category")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-select-wrap" }, /* @__PURE__ */ import_react2.default.createElement(
         "select",
         {
           id: "expense-category",
@@ -22286,8 +22570,8 @@
             category: e.target.value
           }))
         },
-        EXPENSE_CATEGORIES.map((cat) => /* @__PURE__ */ import_react.default.createElement("option", { key: cat, value: cat }, cat))
-      ), /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-chevron", "aria-hidden": "true" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "ChevronDown", size: 18 })))), /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-field", htmlFor: "vehicle-expense-amount" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Amount (", currencySymbol, ")")), /* @__PURE__ */ import_react.default.createElement(
+        (route === "#service-history" ? SERVICE_CATEGORIES : EXPENSE_CATEGORIES).map((cat) => /* @__PURE__ */ import_react2.default.createElement("option", { key: cat, value: cat }, cat))
+      ), /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-chevron", "aria-hidden": "true" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "ChevronDown", size: 18 })))), /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field", htmlFor: "vehicle-expense-amount" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Amount (\u20B9)")), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "vehicle-expense-amount",
@@ -22302,7 +22586,7 @@
           })),
           required: true
         }
-      )), /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-accordion" }, /* @__PURE__ */ import_react.default.createElement(
+      )), /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-accordion" }, /* @__PURE__ */ import_react2.default.createElement(
         "button",
         {
           type: "button",
@@ -22313,15 +22597,15 @@
             moreDetailsOpen: !prev.moreDetailsOpen
           }))
         },
-        /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-accordion-title sheet-accordion-stack" }, /* @__PURE__ */ import_react.default.createElement(Icon, { name: "Notes", size: 19 }), /* @__PURE__ */ import_react.default.createElement("span", null, /* @__PURE__ */ import_react.default.createElement("strong", null, "More details"), /* @__PURE__ */ import_react.default.createElement("small", null, "Odometer and notes"))),
-        /* @__PURE__ */ import_react.default.createElement(
+        /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-accordion-title sheet-accordion-stack" }, /* @__PURE__ */ import_react2.default.createElement(Icon, { name: "Notes", size: 19 }), /* @__PURE__ */ import_react2.default.createElement("span", null, /* @__PURE__ */ import_react2.default.createElement("strong", null, "More details"), /* @__PURE__ */ import_react2.default.createElement("small", null, "Odometer and notes"))),
+        /* @__PURE__ */ import_react2.default.createElement(
           Icon,
           {
             name: expenseForm.moreDetailsOpen ? "ChevronUp" : "ChevronDown",
             size: 18
           }
         )
-      ), expenseForm.moreDetailsOpen && /* @__PURE__ */ import_react.default.createElement("div", { className: "sheet-accordion-body" }, /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-field", htmlFor: "expense-odometer" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Odometer (", distanceUnit, ")")), /* @__PURE__ */ import_react.default.createElement(
+      ), expenseForm.moreDetailsOpen && /* @__PURE__ */ import_react2.default.createElement("div", { className: "sheet-accordion-body" }, /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field", htmlFor: "expense-odometer" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Odometer (", distanceUnit, ")")), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "expense-odometer",
@@ -22335,7 +22619,7 @@
             odometer: e.target.value
           }))
         }
-      )), /* @__PURE__ */ import_react.default.createElement("label", { className: "sheet-field", htmlFor: "expense-notes" }, /* @__PURE__ */ import_react.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react.default.createElement("span", null, "Notes")), /* @__PURE__ */ import_react.default.createElement(
+      )), /* @__PURE__ */ import_react2.default.createElement("label", { className: "sheet-field", htmlFor: "expense-notes" }, /* @__PURE__ */ import_react2.default.createElement("span", { className: "sheet-field-top" }, /* @__PURE__ */ import_react2.default.createElement("span", null, "Notes")), /* @__PURE__ */ import_react2.default.createElement(
         "input",
         {
           id: "expense-notes",
@@ -22347,7 +22631,7 @@
             notes: e.target.value
           }))
         }
-      )))), /* @__PURE__ */ import_react.default.createElement("button", { type: "submit", className: "sheet-submit-btn" }, "Save expense"))))
+      )))), /* @__PURE__ */ import_react2.default.createElement("button", { type: "submit", className: "sheet-submit-btn" }, "Save expense"))))
     );
   }
 
@@ -22363,7 +22647,7 @@
   };
   function Home() {
     const ride = HERO_RIDE;
-    return /* @__PURE__ */ import_react2.default.createElement("main", { id: "home" }, /* @__PURE__ */ import_react2.default.createElement("section", { className: "hero tw:relative tw:overflow-x-clip tw:bg-(--paper) tw:pt-[clamp(32px,4.4vw,58px)]" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "hero-hairline", "aria-hidden": "true" }), /* @__PURE__ */ import_react2.default.createElement("div", { className: "tw:relative tw:z-2 tw:px-5 tw:text-center" }, /* @__PURE__ */ import_react2.default.createElement("h1", null, "Know what your ride", /* @__PURE__ */ import_react2.default.createElement("br", null), "really costs."), /* @__PURE__ */ import_react2.default.createElement("p", { className: "hero-subtitle" }, "Fuel and service tracking for Indian bike and car owners.")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "tw:relative tw:z-2 tw:mx-auto tw:mt-[clamp(46px,6vw,84px)] tw:-mb-16 tw:w-[min(68%,940px)]\r\n          tw:landing-compact:-mb-11 tw:landing-compact:w-[94%]" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "stage" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "backdrop", "aria-hidden": "true" }), /* @__PURE__ */ import_react2.default.createElement(
+    return /* @__PURE__ */ import_react3.default.createElement("main", { id: "home" }, /* @__PURE__ */ import_react3.default.createElement("section", { className: "hero tw:relative tw:overflow-x-clip tw:bg-(--paper) tw:pt-[clamp(32px,4.4vw,58px)]" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "hero-hairline", "aria-hidden": "true" }), /* @__PURE__ */ import_react3.default.createElement("div", { className: "tw:relative tw:z-2 tw:px-5 tw:text-center" }, /* @__PURE__ */ import_react3.default.createElement("h1", null, "Know what your ride", /* @__PURE__ */ import_react3.default.createElement("br", null), "really costs."), /* @__PURE__ */ import_react3.default.createElement("p", { className: "hero-subtitle" }, "Fuel and service tracking for Indian bike and car owners.")), /* @__PURE__ */ import_react3.default.createElement("div", { className: "tw:relative tw:z-2 tw:mx-auto tw:mt-[clamp(46px,6vw,84px)] tw:-mb-16 tw:w-[min(68%,940px)]\r\n          tw:landing-compact:-mb-11 tw:landing-compact:w-[94%]" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "stage" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "backdrop", "aria-hidden": "true" }), /* @__PURE__ */ import_react3.default.createElement(
       "img",
       {
         className: "hero-car is-flipped",
@@ -22376,7 +22660,7 @@
         decoding: "async",
         alt: ride.alt
       }
-    ), /* @__PURE__ */ import_react2.default.createElement("a", { className: "garage-link", href: "#overview", "aria-label": "Explore demo garage" }, /* @__PURE__ */ import_react2.default.createElement("svg", { className: "garage-link-ring", viewBox: "0 0 120 120", "aria-hidden": "true" }, /* @__PURE__ */ import_react2.default.createElement(
+    ), /* @__PURE__ */ import_react3.default.createElement("a", { className: "garage-link", href: "#overview", "aria-label": "Explore demo garage" }, /* @__PURE__ */ import_react3.default.createElement("svg", { className: "garage-link-ring", viewBox: "0 0 120 120", "aria-hidden": "true" }, /* @__PURE__ */ import_react3.default.createElement(
       "circle",
       {
         cx: "60",
@@ -22388,7 +22672,7 @@
         strokeDasharray: "6.5 4.69",
         strokeLinecap: "round"
       }
-    )), /* @__PURE__ */ import_react2.default.createElement("svg", { className: "garage-link-text", viewBox: "0 0 100 100", "aria-hidden": "true" }, /* @__PURE__ */ import_react2.default.createElement("defs", null, /* @__PURE__ */ import_react2.default.createElement("path", { id: "badge-top", d: "M 18 50 A 32 32 0 0 1 82 50" }), /* @__PURE__ */ import_react2.default.createElement("path", { id: "badge-bottom", d: "M 82 50 A 32 32 0 0 1 18 50" })), /* @__PURE__ */ import_react2.default.createElement("text", { textAnchor: "middle", fill: "currentColor", fontSize: "8.2", letterSpacing: "2.1" }, /* @__PURE__ */ import_react2.default.createElement("textPath", { href: "#badge-top", startOffset: "50%" }, "EXPLORE DEMO"), /* @__PURE__ */ import_react2.default.createElement("textPath", { href: "#badge-bottom", startOffset: "50%" }, "PETROLHEAD"))), /* @__PURE__ */ import_react2.default.createElement("svg", { className: "garage-link-core", viewBox: "0 0 100 100", "aria-hidden": "true" }, /* @__PURE__ */ import_react2.default.createElement("circle", { cx: "50", cy: "50", r: "44", fill: "none", stroke: "#ebe5db", strokeWidth: "0.9" }), /* @__PURE__ */ import_react2.default.createElement(
+    )), /* @__PURE__ */ import_react3.default.createElement("svg", { className: "garage-link-text", viewBox: "0 0 100 100", "aria-hidden": "true" }, /* @__PURE__ */ import_react3.default.createElement("defs", null, /* @__PURE__ */ import_react3.default.createElement("path", { id: "badge-top", d: "M 18 50 A 32 32 0 0 1 82 50" }), /* @__PURE__ */ import_react3.default.createElement("path", { id: "badge-bottom", d: "M 82 50 A 32 32 0 0 1 18 50" })), /* @__PURE__ */ import_react3.default.createElement("text", { textAnchor: "middle", fill: "currentColor", fontSize: "8.2", letterSpacing: "2.1" }, /* @__PURE__ */ import_react3.default.createElement("textPath", { href: "#badge-top", startOffset: "50%" }, "EXPLORE DEMO"), /* @__PURE__ */ import_react3.default.createElement("textPath", { href: "#badge-bottom", startOffset: "50%" }, "PETROLHEAD"))), /* @__PURE__ */ import_react3.default.createElement("svg", { className: "garage-link-core", viewBox: "0 0 100 100", "aria-hidden": "true" }, /* @__PURE__ */ import_react3.default.createElement("circle", { cx: "50", cy: "50", r: "44", fill: "none", stroke: "#ebe5db", strokeWidth: "0.9" }), /* @__PURE__ */ import_react3.default.createElement(
       "path",
       {
         className: "garage-link-arrow",
@@ -22399,32 +22683,76 @@
         strokeLinecap: "round",
         strokeLinejoin: "round"
       }
-    ))))), /* @__PURE__ */ import_react2.default.createElement(
+    ))))), /* @__PURE__ */ import_react3.default.createElement(
       "div",
       {
         className: "tw:relative tw:z-1 tw:h-[108px] tw:bg-(--ink) tw:landing-compact:h-[76px]",
         "aria-hidden": "true"
       }
-    )), /* @__PURE__ */ import_react2.default.createElement("section", { className: "features", id: "features" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "tw:mx-auto tw:max-w-[1140px]" }, /* @__PURE__ */ import_react2.default.createElement("div", { className: "tw:flex tw:items-baseline tw:justify-between tw:gap-4\r\n            tw:landing-mobile:flex-col tw:landing-mobile:items-start" }, /* @__PURE__ */ import_react2.default.createElement("h2", null, "Your garage in numbers"), /* @__PURE__ */ import_react2.default.createElement("a", { className: "features-cta", href: "#overview" }, "Open live demo \u2197")), /* @__PURE__ */ import_react2.default.createElement("div", { className: "cards" }, /* @__PURE__ */ import_react2.default.createElement("article", null, /* @__PURE__ */ import_react2.default.createElement("small", null, "Expense history"), /* @__PURE__ */ import_react2.default.createElement("strong", null, "\u20B92,400"), /* @__PURE__ */ import_react2.default.createElement("p", null, "See fuel and service costs together for each vehicle.")), /* @__PURE__ */ import_react2.default.createElement("article", null, /* @__PURE__ */ import_react2.default.createElement("small", null, "Vehicle comparison"), /* @__PURE__ */ import_react2.default.createElement("strong", null, "35 ", /* @__PURE__ */ import_react2.default.createElement("em", null, "km/L")), /* @__PURE__ */ import_react2.default.createElement("p", null, "Compare your bike\u2019s mileage with the other vehicles in your garage.")), /* @__PURE__ */ import_react2.default.createElement("article", null, /* @__PURE__ */ import_react2.default.createElement("small", null, "Fuel consumption"), /* @__PURE__ */ import_react2.default.createElement("strong", null, "18 ", /* @__PURE__ */ import_react2.default.createElement("em", null, "litres")), /* @__PURE__ */ import_react2.default.createElement("p", null, "Track how much fuel you log each month."))), /* @__PURE__ */ import_react2.default.createElement("p", { className: "caption" }, "December sample figures \xB7 Triumph Bonneville"), /* @__PURE__ */ import_react2.default.createElement("div", { className: "advisor" }, /* @__PURE__ */ import_react2.default.createElement("div", null, /* @__PURE__ */ import_react2.default.createElement("h2", null, "AI Advisor"), /* @__PURE__ */ import_react2.default.createElement("a", { href: "#advisor-cost" }, "Explore advisor \u2192")), /* @__PURE__ */ import_react2.default.createElement("p", null, "We\u2019re building a way to estimate future running costs and compare keeping your vehicle with switching to a newer model or an EV.")))));
+    )), /* @__PURE__ */ import_react3.default.createElement("section", { className: "features", id: "features" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "tw:mx-auto tw:max-w-[1140px]" }, /* @__PURE__ */ import_react3.default.createElement("div", { className: "tw:flex tw:items-baseline tw:justify-between tw:gap-4\r\n            tw:landing-mobile:flex-col tw:landing-mobile:items-start" }, /* @__PURE__ */ import_react3.default.createElement("h2", null, "Your garage in numbers"), /* @__PURE__ */ import_react3.default.createElement("a", { className: "features-cta", href: "#overview" }, "Open live demo \u2197")), /* @__PURE__ */ import_react3.default.createElement("div", { className: "cards" }, /* @__PURE__ */ import_react3.default.createElement("article", null, /* @__PURE__ */ import_react3.default.createElement("small", null, "Expense history"), /* @__PURE__ */ import_react3.default.createElement("strong", null, "\u20B92,400"), /* @__PURE__ */ import_react3.default.createElement("p", null, "See fuel and service costs together for each vehicle.")), /* @__PURE__ */ import_react3.default.createElement("article", null, /* @__PURE__ */ import_react3.default.createElement("small", null, "Vehicle comparison"), /* @__PURE__ */ import_react3.default.createElement("strong", null, "35 ", /* @__PURE__ */ import_react3.default.createElement("em", null, "km/L")), /* @__PURE__ */ import_react3.default.createElement("p", null, "Compare your bike\u2019s mileage with the other vehicles in your garage.")), /* @__PURE__ */ import_react3.default.createElement("article", null, /* @__PURE__ */ import_react3.default.createElement("small", null, "Fuel consumption"), /* @__PURE__ */ import_react3.default.createElement("strong", null, "18 ", /* @__PURE__ */ import_react3.default.createElement("em", null, "litres")), /* @__PURE__ */ import_react3.default.createElement("p", null, "Track how much fuel you log each month."))), /* @__PURE__ */ import_react3.default.createElement("p", { className: "caption" }, "December sample figures \xB7 Triumph Bonneville"), /* @__PURE__ */ import_react3.default.createElement("div", { className: "advisor" }, /* @__PURE__ */ import_react3.default.createElement("div", null, /* @__PURE__ */ import_react3.default.createElement("h2", null, "AI Advisor"), /* @__PURE__ */ import_react3.default.createElement("a", { href: "#advisor-cost" }, "Explore advisor \u2192")), /* @__PURE__ */ import_react3.default.createElement("p", null, "AI Advisor will help you estimate future running costs and compare keeping, repairing or replacing your vehicle.")))));
   }
-  var GARAGE_ROUTES = ["#garage", "#overview", "#compare", "#profile", "#profile-edit", "#advisor-cost", "#advisor-replace"];
+  var GARAGE_ROUTES = [
+    "#garage",
+    "#overview",
+    "#fuel-logs",
+    "#service-history",
+    "#compare",
+    "#ev-savings",
+    "#profile",
+    "#profile-edit",
+    "#advisor-cost",
+    "#advisor-replace"
+  ];
   var isGarageRoute = (hash) => GARAGE_ROUTES.includes(hash);
+  var UPCOMING_TOOLS = {
+    "#advisor-cost": "AI Advisor",
+    "#advisor-replace": "AI Advisor",
+    "#ev-savings": "EV Savings Calculator"
+  };
+  function ComingSoonDialog({ tool }) {
+    const dialogRef = (0, import_react3.useRef)(null);
+    (0, import_react3.useLayoutEffect)(() => {
+      const dialog = dialogRef.current;
+      dialog.showModal();
+      return () => dialog.close();
+    }, []);
+    function returnToOverview() {
+      window.location.replace("#overview");
+    }
+    return /* @__PURE__ */ import_react3.default.createElement(
+      "dialog",
+      {
+        ref: dialogRef,
+        className: "coming-soon",
+        "aria-labelledby": "coming-soon-title",
+        "aria-describedby": "coming-soon-message",
+        onCancel: (event) => {
+          event.preventDefault();
+          returnToOverview();
+        }
+      },
+      /* @__PURE__ */ import_react3.default.createElement("h2", { id: "coming-soon-title" }, "Coming Soon"),
+      /* @__PURE__ */ import_react3.default.createElement("p", { id: "coming-soon-message" }, tool, " is in development."),
+      /* @__PURE__ */ import_react3.default.createElement("button", { type: "button", className: "action", onClick: returnToOverview }, "Back to Overview")
+    );
+  }
   function HomePage() {
-    return /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, /* @__PURE__ */ import_react2.default.createElement("header", { className: "site-header" }, /* @__PURE__ */ import_react2.default.createElement("a", { className: "brand", href: "#home" }, "PetrolHead", /* @__PURE__ */ import_react2.default.createElement("span", null, "."))), /* @__PURE__ */ import_react2.default.createElement(Home, null));
+    return /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, /* @__PURE__ */ import_react3.default.createElement("header", { className: "site-header" }, /* @__PURE__ */ import_react3.default.createElement("a", { className: "brand", href: "#home" }, "PetrolHead", /* @__PURE__ */ import_react3.default.createElement("span", null, "."))), /* @__PURE__ */ import_react3.default.createElement(Home, null));
   }
   function App() {
-    const [{ route, transition }, setNavigation] = (0, import_react2.useState)(() => ({
+    const [{ route, transition }, setNavigation] = (0, import_react3.useState)(() => ({
       route: window.location.hash,
       transition: null
     }));
     const inGarage = isGarageRoute(route);
     const isSliding = transition !== null;
-    const homeLayer = (0, import_react2.useRef)(null);
-    const dashboardLayer = (0, import_react2.useRef)(null);
-    const positionedRoute = (0, import_react2.useRef)(null);
-    const landingScrollAfterSlide = (0, import_react2.useRef)(0);
-    const account = (0, import_react2.useRef)(null);
-    (0, import_react2.useEffect)(() => {
+    const upcomingTool = UPCOMING_TOOLS[route];
+    const homeLayer = (0, import_react3.useRef)(null);
+    const dashboardLayer = (0, import_react3.useRef)(null);
+    const positionedRoute = (0, import_react3.useRef)(null);
+    const landingScrollAfterSlide = (0, import_react3.useRef)(0);
+    const account = (0, import_react3.useRef)(null);
+    (0, import_react3.useEffect)(() => {
       const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const navigate = () => {
         const nextRoute = window.location.hash;
@@ -22466,7 +22794,7 @@
         motion.removeEventListener("change", stopMotion);
       };
     }, []);
-    (0, import_react2.useEffect)(() => {
+    (0, import_react3.useEffect)(() => {
       if (!transition || transition.started) return;
       let frameTwo = 0;
       const frameOne = requestAnimationFrame(() => {
@@ -22481,7 +22809,7 @@
         cancelAnimationFrame(frameTwo);
       };
     }, [transition]);
-    (0, import_react2.useEffect)(() => {
+    (0, import_react3.useEffect)(() => {
       if (!transition?.started) return;
       const fallback = setTimeout(() => {
         setNavigation(
@@ -22492,7 +22820,7 @@
     }, [transition]);
     const landingScroll = transition?.landingScroll ?? 0;
     const reversingToOriginalLanding = transition?.fromGarage === false && route === transition.landingRoute;
-    (0, import_react2.useLayoutEffect)(() => {
+    (0, import_react3.useLayoutEffect)(() => {
       const routeChanged = positionedRoute.current !== route;
       positionedRoute.current = route;
       if (routeChanged) {
@@ -22527,7 +22855,7 @@
         );
       }
     }
-    return /* @__PURE__ */ import_react2.default.createElement(import_react2.default.Fragment, null, (inGarage || isSliding) && /* @__PURE__ */ import_react2.default.createElement("div", { className: "dashboard-layer", ref: dashboardLayer, inert: !inGarage }, /* @__PURE__ */ import_react2.default.createElement(Dashboard, { route: inGarage ? route : transition.dashboardRoute })), (!inGarage || isSliding) && /* @__PURE__ */ import_react2.default.createElement(
+    return /* @__PURE__ */ import_react3.default.createElement(import_react3.default.Fragment, null, (inGarage || isSliding) && /* @__PURE__ */ import_react3.default.createElement("div", { className: "dashboard-layer", ref: dashboardLayer, inert: !inGarage }, /* @__PURE__ */ import_react3.default.createElement(Dashboard, { route: inGarage ? route : transition.dashboardRoute })), (!inGarage || isSliding) && /* @__PURE__ */ import_react3.default.createElement(
       "div",
       {
         className: homeLayerClass,
@@ -22535,10 +22863,10 @@
         inert: isSliding,
         onTransitionEnd: finishTransition
       },
-      /* @__PURE__ */ import_react2.default.createElement(HomePage, null)
-    ), /* @__PURE__ */ import_react2.default.createElement("dialog", { id: "account", ref: account, "aria-labelledby": "account-title" }, /* @__PURE__ */ import_react2.default.createElement("form", { method: "dialog" }, /* @__PURE__ */ import_react2.default.createElement("button", { "aria-label": "Close" }, "\xD7")), /* @__PURE__ */ import_react2.default.createElement("small", null, "Coming soon"), /* @__PURE__ */ import_react2.default.createElement("h2", { id: "account-title" }, "Your personal garage"), /* @__PURE__ */ import_react2.default.createElement("p", null, "Accounts are coming in a future release. Explore a sample garage today."), /* @__PURE__ */ import_react2.default.createElement("a", { className: "action", onClick: () => account.current.close(), href: "#overview" }, "Open demo garage \u2192")));
+      /* @__PURE__ */ import_react3.default.createElement(HomePage, null)
+    ), /* @__PURE__ */ import_react3.default.createElement("dialog", { id: "account", ref: account, "aria-labelledby": "account-title" }, /* @__PURE__ */ import_react3.default.createElement("form", { method: "dialog" }, /* @__PURE__ */ import_react3.default.createElement("button", { "aria-label": "Close" }, "\xD7")), /* @__PURE__ */ import_react3.default.createElement("small", null, "Coming soon"), /* @__PURE__ */ import_react3.default.createElement("h2", { id: "account-title" }, "Your personal garage"), /* @__PURE__ */ import_react3.default.createElement("p", null, "Accounts are coming in a future release. Explore a sample garage today."), /* @__PURE__ */ import_react3.default.createElement("a", { className: "action", onClick: () => account.current.close(), href: "#overview" }, "Open demo garage \u2192")), upcomingTool && /* @__PURE__ */ import_react3.default.createElement(ComingSoonDialog, { tool: upcomingTool }));
   }
-  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ import_react2.default.createElement(App, null));
+  (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ import_react3.default.createElement(App, null));
 })();
 /*! Bundled license information:
 

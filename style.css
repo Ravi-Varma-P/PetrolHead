@@ -13,6 +13,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -41,25 +42,8 @@ body {
   transition: transform 0.58s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.home-layer.is-sliding-out {
-  transform: translate3d(-100%, 0, 0);
-}
-
 .home-layer.is-offscreen-left {
   transform: translate3d(-100%, 0, 0);
-}
-
-.home-layer.is-offscreen-left.is-active {
-  transform: translate3d(0, 0, 0);
-}
-
-.dashboard-layer.is-revealing {
-  opacity: 0.78;
-}
-
-.dashboard-layer.is-revealing.is-active {
-  opacity: 1;
-  transition: opacity 0.48s ease;
 }
 
 h1,
@@ -110,8 +94,7 @@ small {
     scroll-behavior: auto;
   }
 
-  .home-layer.is-overlay,
-.dashboard-layer.is-revealing.is-active {
+  .home-layer.is-overlay {
     transition: none;
   }
 }
